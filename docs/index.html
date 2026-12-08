@@ -1,0 +1,1469 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Gospel of Iscariot Judas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f1e7; --panel:#fffdf8; --ink:#2a2420; --muted:#6f645a; --line:#e3d9c8;
+  --accent:#8a5a14; --accent-soft:#f1e3c6; --gold:#c9962b;
+  --hl-gold:#fbe7a6; --hl-green:#cfeccf; --hl-rose:#f7d0d6;
+  --book:#2f6f5e; --echo:#7a6a9a; --lost:#a39a90;
+  --judas:#c0392b; --judas-soft:#fbe3df; --jesus:#2c5d8f; --disc:#6b7a3a;
+  --shadow:0 1px 3px rgba(60,40,10,.08),0 6px 20px rgba(60,40,10,.06);
+  --serif:'Cormorant Garamond',Georgia,serif; --sans:'Inter',system-ui,sans-serif; --fs:1;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#17140f; --panel:#211c16; --ink:#efe6d6; --muted:#a99b88; --line:#3a3127;
+  --accent:#e0b25c; --accent-soft:#3a2e1a; --gold:#e0b25c;
+  --hl-gold:#5a4a1a; --hl-green:#22452a; --hl-rose:#552a33; --book:#6cc3a8; --echo:#b6a6dc; --lost:#7d7469;
+  --judas:#ef8576; --judas-soft:#3d221e; --jesus:#7fb2e5; --disc:#b5c47a; --shadow:none;}}
+:root[data-theme="dark"]{
+  --bg:#17140f; --panel:#211c16; --ink:#efe6d6; --muted:#a99b88; --line:#3a3127;
+  --accent:#e0b25c; --accent-soft:#3a2e1a; --gold:#e0b25c;
+  --hl-gold:#5a4a1a; --hl-green:#22452a; --hl-rose:#552a33; --book:#6cc3a8; --echo:#b6a6dc; --lost:#7d7469;
+  --judas:#ef8576; --judas-soft:#3d221e; --jesus:#7fb2e5; --disc:#b5c47a; --shadow:none;}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:calc(16px*var(--fs));line-height:1.6}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:var(--accent)}
+header.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar{max-width:1280px;margin:0 auto;display:flex;align-items:center;gap:10px;padding:10px 16px;flex-wrap:wrap}
+.brand{font-family:var(--serif);font-weight:700;font-size:1.45em;margin-right:auto;white-space:nowrap}
+.tabs{display:flex;gap:3px;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:3px;flex-wrap:wrap}
+.tabs button{border:0;background:none;padding:6px 12px;border-radius:999px;font-size:.85em;color:var(--muted)}
+.tabs button.on{background:var(--accent);color:var(--panel)}
+.tools{display:flex;gap:6px;align-items:center}
+.ibtn{border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:6px 10px;font-size:.85em;display:inline-flex;align-items:center;gap:6px}
+.ibtn:hover{border-color:var(--accent)}
+.ibtn.primary{background:var(--accent);color:var(--panel);border-color:var(--accent);font-weight:600}
+.hero{max-width:1280px;margin:0 auto;padding:34px 16px 10px}
+.hero h1{font-family:var(--serif);font-size:clamp(2.1em,5vw,3.4em);line-height:1.05;margin:0 0 10px;font-weight:700}
+.hero p{max-width:780px;color:var(--muted);margin:0 0 14px;font-size:1.05em}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:.8em;color:var(--muted)}
+.dl{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 14px}.dl a{text-decoration:none}
+.dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.wrap{max-width:1280px;margin:0 auto;padding:12px 16px 80px;display:grid;grid-template-columns:270px 1fr;gap:28px}
+@media(max-width:900px){.wrap{grid-template-columns:1fr}.side{position:static!important;max-height:none!important}}
+.side{position:sticky;top:70px;align-self:start;max-height:calc(100vh - 90px);overflow:auto;padding-right:4px}
+.search{width:100%;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink);font:inherit;font-size:.9em;margin-bottom:10px}
+.filters{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.chip{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:4px 10px;font-size:.78em;color:var(--muted)}
+.chip.on{background:var(--accent-soft);color:var(--ink);border-color:var(--accent)}
+.chip.jd.on{background:var(--judas-soft);border-color:var(--judas)}
+.toc a{display:flex;gap:10px;padding:7px 10px;border-radius:10px;text-decoration:none;color:var(--ink);font-size:.9em;align-items:baseline}
+.toc a:hover,.toc a.cur{background:var(--panel)}
+.toc a.cur{box-shadow:inset 3px 0 0 var(--accent)}
+.toc .n{font-family:var(--serif);font-weight:700;color:var(--accent);min-width:28px}
+.toc .c{margin-left:auto;font-size:.75em;color:var(--muted)}
+.chapter{margin-bottom:46px;scroll-margin-top:80px}
+.ch-head{display:flex;align-items:flex-end;gap:16px;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:14px}
+.ch-num{font-family:var(--serif);font-size:3em;line-height:.9;color:var(--gold);font-weight:700}
+.ch-head h2{font-family:var(--serif);font-size:1.9em;margin:0;line-height:1.1}
+.ch-head .sub{color:var(--muted);font-size:.9em}
+.ch-intro{font-family:var(--serif);font-style:italic;font-size:1.2em;color:var(--muted);margin:0 0 16px}
+.verse{background:var(--panel);border:1px solid var(--line);border-radius:14px;margin-bottom:12px;box-shadow:var(--shadow);transition:background .2s,border-color .2s;scroll-margin-top:80px;position:relative}
+.verse.hl-gold{background:var(--hl-gold)} .verse.hl-green{background:var(--hl-green)} .verse.hl-rose{background:var(--hl-rose)}
+.verse.key{border-color:var(--gold);border-width:2px}
+.verse.lost{border-style:dashed;opacity:.85}
+.verse.jd{box-shadow:inset 5px 0 0 var(--judas),var(--shadow)}
+body.judasmark .verse.jd .vtext{background:linear-gradient(transparent 62%,var(--judas-soft) 62%);}
+.vrow{display:grid;grid-template-columns:auto 1fr auto;gap:14px;padding:14px 16px 14px 20px;align-items:start}
+@media(max-width:560px){.vrow{grid-template-columns:1fr auto}.vref{grid-column:1/-1;flex-direction:row!important;flex-wrap:wrap}}
+.vref{display:flex;flex-direction:column;gap:6px;align-items:flex-start;min-width:96px}
+.ref{font-weight:600;font-size:.8em;color:var(--accent);background:var(--accent-soft);border-radius:6px;padding:2px 8px;white-space:nowrap}
+.pg{font-size:.72em;color:var(--book);text-decoration:none;border:1px solid currentColor;border-radius:6px;padding:1px 7px;white-space:nowrap;display:inline-block;margin:0 3px 3px 0}
+.pg:hover{background:var(--book);color:var(--panel)}
+.spk{display:flex;gap:4px;flex-wrap:wrap}
+.who{font-size:.66em;font-weight:600;letter-spacing:.04em;text-transform:uppercase;border-radius:999px;padding:1px 7px;color:#fff}
+.who.judas{background:var(--judas)} .who.jesus{background:var(--jesus)} .who.disciples{background:var(--disc)} .who.narrator{background:var(--muted)}
+.vtext{font-family:var(--serif);font-size:1.32em;line-height:1.45;cursor:pointer}
+.verse.lost .vtext{color:var(--lost);font-style:italic}
+.keytag{font-family:var(--sans);font-size:.55em;font-weight:600;color:var(--gold);letter-spacing:.08em;text-transform:uppercase;display:block;margin-bottom:2px}
+.vact{display:flex;gap:2px;align-items:center}
+.vact button{border:0;background:none;padding:5px;border-radius:8px;color:var(--muted);font-size:1.05em;line-height:1}
+.vact button:hover{background:var(--accent-soft);color:var(--ink)}
+.chev{display:inline-block;transition:transform .2s}
+.verse.open .chev{transform:rotate(180deg)}
+.hlpick{display:none;gap:4px;padding:4px;border:1px solid var(--line);border-radius:10px;background:var(--panel);position:absolute;right:0;top:32px;z-index:5;box-shadow:var(--shadow)}
+.hlpick.show{display:flex}
+.hlpick span{width:22px;height:22px;border-radius:6px;cursor:pointer;border:1px solid var(--line);text-align:center;font-size:12px;line-height:20px}
+.hlwrap{position:relative}
+.vbody{display:none;padding:0 16px 16px 20px;border-top:1px dashed var(--line);margin:0 16px}
+.verse.open .vbody{display:block}
+.sec{margin-top:14px}
+.sec h4{font-size:.72em;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 6px;font-weight:600}
+.story{font-size:1.05em;line-height:1.7}
+.story p{margin:0 0 .6em}
+.insight{border-left:3px solid var(--book);padding:4px 0 4px 12px;font-size:.95em}
+.comps{display:grid;gap:8px}
+.comp{border:1px solid var(--line);border-radius:10px;padding:9px 12px;background:var(--bg);transition:background .2s}
+.comp.hl{background:var(--hl-gold)}
+.comp .ch{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:4px}
+.comp b{font-size:.86em}
+.comp q{font-family:var(--serif);font-size:1.1em;quotes:none;font-style:italic;display:block}
+.links{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.links a{font-size:.72em;text-decoration:none;border-radius:6px;padding:2px 8px;background:var(--accent-soft);color:var(--ink);white-space:nowrap}
+.links a:hover{background:var(--accent);color:var(--panel)}
+.chl{margin-left:auto;border:0;background:none;color:var(--muted);padding:2px 4px;border-radius:6px}
+.chl:hover{background:var(--accent-soft)}
+.badge{font-size:.68em;font-weight:600;padding:1px 7px;border-radius:999px;color:var(--panel)}
+.badge.book{background:var(--book)} .badge.echo{background:var(--echo)} .badge.goj{background:var(--judas)}
+.badge.full{background:var(--accent);display:inline-block;margin-top:2px}
+/* read-as-one-text mode */
+body.flow .verse{background:none;border:0;box-shadow:none;margin:0 0 .5em;border-radius:0}
+body.flow .verse.jd::before{display:none}
+body.flow .vrow{display:block;padding:0 4px}
+body.flow .vref,body.flow .vact,body.flow .keytag{display:none}
+body.flow .vtext{cursor:pointer}
+body.flow .verse.lost .vtext{color:var(--muted);font-style:italic}
+body.flow .verse.open{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 0;margin:.6em 0}
+/* Telugu / Google Translate */
+#gt{position:absolute;left:-9999px;top:0}
+iframe.skiptranslate,.goog-te-banner-frame,#goog-gt-tt,.goog-te-balloon-frame{display:none!important}
+body{top:0!important}
+.goog-text-highlight{background:none!important;box-shadow:none!important}
+.ibtn.te{font-weight:600}
+.ibtn.te.on{background:var(--accent);color:var(--panel);border-color:var(--accent)}
+.note{width:100%;min-height:54px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;font-size:.9em;padding:8px}
+.empty{color:var(--muted);text-align:center;padding:40px}
+.view{display:none}.view.on{display:block}
+.pwrap{max-width:1180px;margin:0 auto;padding:12px 16px 80px}
+.lead{color:var(--muted);max-width:820px;font-size:1.05em}
+h2.ptitle{font-family:var(--serif);font-size:2.1em;margin:22px 0 6px;line-height:1.1}
+h3.stitle{font-family:var(--serif);font-size:1.6em;margin:30px 0 10px}
+.table{width:100%;border-collapse:separate;border-spacing:0;background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;font-size:.92em}
+.table th,.table td{padding:12px;border-bottom:1px solid var(--line);vertical-align:top;text-align:left}
+.table th{background:var(--accent-soft);font-size:.76em;letter-spacing:.08em;text-transform:uppercase}
+.table tr:last-child td{border-bottom:0}
+.table tr.goj td{background:color-mix(in srgb,var(--judas) 10%,var(--panel))}
+.srcname{font-family:var(--serif);font-weight:700;font-size:1.3em;display:block}
+.scroll{overflow-x:auto}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.card h3{font-family:var(--serif);margin:0 0 4px;font-size:1.35em}
+.facts{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin:18px 0 26px}
+.fact{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px}
+.fact .k{font-size:.72em;text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
+.fact .v{font-family:var(--serif);font-size:1.3em;font-weight:600;line-height:1.2;margin:4px 0}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0 6px}
+.flow span{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:6px 10px;font-size:.86em}
+.flow i{color:var(--muted);font-style:normal}
+/* event (judas life / relationship / history) */
+.ev{display:grid;grid-template-columns:120px 1fr;gap:18px;position:relative;padding-bottom:18px}
+.ev:before{content:"";position:absolute;left:59px;top:34px;bottom:0;width:2px;background:var(--line)}
+.ev:last-child:before{display:none}
+.ev .when{text-align:center}
+.ev .when b{display:inline-block;background:var(--accent);color:var(--panel);border-radius:999px;padding:4px 10px;font-size:.8em;position:relative;z-index:1}
+.ev .when small{display:block;color:var(--muted);font-size:.75em;margin-top:4px}
+.ev .body{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;box-shadow:var(--shadow)}
+.ev .body.hl{background:var(--hl-gold)}
+.ev h4{font-family:var(--serif);font-size:1.45em;margin:0 0 6px;line-height:1.15;display:flex;gap:8px;align-items:flex-start}
+.ev h4 .chl{margin-left:auto;font-size:.6em}
+.ev .tell{font-size:1.03em;line-height:1.7}
+.ev .tell p{margin:0 0 .6em}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}
+@media(max-width:760px){.two{grid-template-columns:1fr}.ev{grid-template-columns:1fr}.ev:before{display:none}.ev .when{text-align:left}}
+.col h5{margin:0 0 6px;font-size:.72em;letter-spacing:.1em;text-transform:uppercase}
+.col.bible h5{color:var(--book)} .col.goj h5{color:var(--judas)}
+.col.goj .gojbox{border:1px solid var(--judas);border-radius:10px;padding:9px 12px;background:var(--judas-soft)}
+.col.goj .gojbox b{font-size:.86em}
+.col.goj .gojbox q{font-family:var(--serif);font-size:1.1em;font-style:italic;quotes:none;display:block}
+.col.goj .gojbox a.jump{font-size:.75em}
+.meter{display:flex;align-items:center;gap:8px;font-size:.78em;color:var(--muted);margin-top:8px}
+.meter .track{flex:1;height:8px;border-radius:999px;background:var(--line);position:relative;overflow:hidden}
+.meter .fill{position:absolute;left:0;top:0;bottom:0;border-radius:999px}
+.steps{counter-reset:s;display:grid;gap:10px;margin:10px 0}
+.steps div{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px 12px 52px;position:relative}
+.steps div:before{counter-increment:s;content:counter(s);position:absolute;left:14px;top:12px;width:26px;height:26px;border-radius:50%;background:var(--gold);color:#1a140c;font-weight:700;text-align:center;line-height:26px;font-size:.85em}
+/* presentation */
+#present{position:fixed;inset:0;background:#0f0c08;color:#f3ead9;z-index:100;display:none;flex-direction:column}
+#present.on{display:flex}
+#present .pbar{display:flex;align-items:center;gap:8px;padding:12px 18px;font-size:.85em;color:#bca98c;flex-wrap:wrap}
+#present .pbar button{background:#2a2219;border:1px solid #3d3224;color:#f3ead9;border-radius:8px;padding:5px 10px}
+#present .pbar button.on{background:#e0b25c;color:#1a140c}
+#present .stage{flex:1;display:flex;align-items:center;justify-content:center;padding:20px 6vw;overflow:auto}
+#present .slide{max-width:1100px;width:100%}
+.s-ref{color:#e0b25c;font-weight:600;letter-spacing:.06em;font-size:clamp(.9em,1.6vw,1.2em)}
+.s-text{font-family:var(--serif);font-size:clamp(1.7em,4vw,3.2em);line-height:1.2;margin:.3em 0 .5em}
+.s-jd .s-text{border-left:6px solid #ef8576;padding-left:18px}
+.s-story{font-size:clamp(1em,1.8vw,1.35em);color:#d8cbb4;line-height:1.55;max-width:900px}
+.s-story p{margin:0 0 .5em}
+.s-comp{margin-top:22px;display:grid;gap:10px}
+.s-comp div{border-left:3px solid #6cc3a8;padding:4px 14px;font-family:var(--serif);font-size:clamp(1em,1.8vw,1.35em);font-style:italic;color:#e9dfcc}
+.s-comp b{font-family:var(--sans);font-style:normal;font-size:.7em;color:#6cc3a8;display:block}
+.s-title .num{font-family:var(--serif);font-size:clamp(3em,9vw,7em);color:#e0b25c;line-height:1}
+.s-title h2{font-family:var(--serif);font-size:clamp(2.2em,6vw,4.6em);margin:.1em 0}
+.s-title p{font-size:clamp(1em,2vw,1.4em);color:#bca98c;max-width:800px}
+#present .prog{height:3px;background:#2a2219}#present .prog i{display:block;height:100%;background:#e0b25c;transition:width .3s}
+.s-lost .s-text{color:#8d8273;font-style:italic}
+.s-key{display:inline-block;background:#e0b25c;color:#1a140c;font-size:.7em;font-weight:700;padding:2px 10px;border-radius:999px;margin-left:10px;letter-spacing:.06em}
+.s-who{display:inline-block;background:#ef8576;color:#1a140c;font-size:.7em;font-weight:700;padding:2px 10px;border-radius:999px;margin-left:10px}
+.kbd{font-size:.75em;color:#8d8273;margin-left:auto}
+@media(max-width:700px){.kbd{display:none}#pPos{margin-right:auto}}
+/* gnostic page */
+.gq{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin:14px 0}
+.gq div{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;font-family:var(--serif);font-size:1.25em;line-height:1.25}
+.gq div b{display:block;font-family:var(--sans);font-size:.55em;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:4px}
+.ladder{display:grid;grid-template-columns:44px 1fr 44px;gap:10px;margin:16px 0}
+.ladder .arrow{display:flex;flex-direction:column;align-items:center;justify-content:space-between;font-size:.7em;color:var(--muted);text-align:center;writing-mode:vertical-rl;letter-spacing:.12em;text-transform:uppercase;border-radius:999px;padding:12px 0}
+.ladder .arrow.down{background:linear-gradient(var(--accent-soft),color-mix(in srgb,var(--judas) 25%,var(--panel)))}
+.ladder .arrow.up{background:linear-gradient(color-mix(in srgb,var(--gold) 40%,var(--panel)),var(--accent-soft));transform:rotate(180deg)}
+.rungs{display:grid;gap:8px}
+.rung{border:1px solid var(--line);border-radius:14px;background:var(--panel);cursor:pointer;transition:transform .15s,box-shadow .15s;overflow:hidden}
+.rung:hover{transform:translateX(3px);box-shadow:var(--shadow)}
+.rung .rh{display:flex;align-items:center;gap:12px;padding:12px 14px}
+.rung .lv{font-family:var(--serif);font-size:1.7em;font-weight:700;width:34px;text-align:center;color:var(--gold)}
+.rung .nm{font-family:var(--serif);font-size:1.35em;font-weight:700;line-height:1.1}
+.rung .tg{font-size:.82em;color:var(--muted)}
+.rung .rb{display:none;padding:0 16px 14px 60px}
+.rung.open .rb{display:block}
+.rung.boundary{border-style:dashed;border-color:var(--judas)}
+.rung[data-zone="heaven"]{background:color-mix(in srgb,var(--gold) 12%,var(--panel))}
+.rung[data-zone="earth"]{background:color-mix(in srgb,var(--judas) 7%,var(--panel))}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+@media(max-width:640px){.vs{grid-template-columns:1fr}.ladder{grid-template-columns:1fr}.ladder .arrow{display:none}.rung .rb{padding-left:16px}}
+.vs div{border-radius:10px;padding:9px 12px;font-size:.94em}
+.vs .g{background:var(--judas-soft);border:1px solid var(--judas)}
+.vs .c{background:color-mix(in srgb,var(--jesus) 12%,var(--panel));border:1px solid var(--jesus)}
+.vs b{display:block;font-size:.72em;letter-spacing:.1em;text-transform:uppercase;margin-bottom:2px}
+.vs .g b{color:var(--judas)} .vs .c b{color:var(--jesus)}
+.yt{font-size:.74em;text-decoration:none;border-radius:6px;padding:2px 8px;background:#c4302b;color:#fff;white-space:nowrap;display:inline-block;margin:0 3px 3px 0}
+.yt:hover{opacity:.85}
+.goto{font-size:.74em;text-decoration:none;border-radius:6px;padding:2px 8px;background:var(--judas-soft);color:var(--judas);border:1px solid var(--judas);white-space:nowrap;display:inline-block;margin:0 3px 3px 0}
+.cmp{width:100%;border-collapse:separate;border-spacing:0 8px}
+.cmp th{font-size:.76em;letter-spacing:.1em;text-transform:uppercase;text-align:left;padding:4px 12px}
+.cmp th.c{color:var(--jesus)} .cmp th.g{color:var(--judas)}
+.cmp td{background:var(--panel);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px;vertical-align:top}
+.cmp td:first-child{border-left:1px solid var(--line);border-radius:12px 0 0 12px;font-family:var(--serif);font-weight:700;font-size:1.2em;width:22%}
+.cmp td:last-child{border-right:1px solid var(--line);border-radius:0 12px 12px 0}
+.cmp td.c{border-left:4px solid var(--jesus)} .cmp td.g{border-left:4px solid var(--judas)}
+.cmp .meta{margin-top:6px}
+body.reveal .cmp td.g:not(.shown) .txt{filter:blur(7px);cursor:pointer;user-select:none}
+body.reveal .cmp td.g:not(.shown):after{content:"tap to reveal";display:block;font-size:.72em;color:var(--judas)}
+@media(max-width:720px){.cmp,.cmp tbody,.cmp tr,.cmp td{display:block;width:100%!important}.cmp thead{display:none}.cmp td{border-radius:0!important;border-left:1px solid var(--line)}.cmp td:first-child{border-radius:12px 12px 0 0!important}.cmp td:last-child{border-radius:0 0 12px 12px!important;border-right:1px solid var(--line)}.cmp td.c:before{content:"The Church";font-size:.7em;color:var(--jesus);font-weight:600;display:block;text-transform:uppercase;letter-spacing:.1em}.cmp td.g:before{content:"The Gnostics";font-size:.7em;color:var(--judas);font-weight:600;display:block;text-transform:uppercase;letter-spacing:.1em}}
+.quiz{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.qz{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px}
+.qz p{font-family:var(--serif);font-size:1.2em;line-height:1.3;margin:0 0 10px}
+.qz .btns{display:flex;gap:6px}
+.qz button{flex:1;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:6px;font-size:.85em}
+.qz.ok{border-color:#3a8a4a;background:color-mix(in srgb,#3a8a4a 12%,var(--panel))}
+.qz.no{border-color:var(--judas);background:var(--judas-soft)}
+.qz .res{font-size:.85em;margin-top:8px;display:none}
+.qz.ok .res,.qz.no .res{display:block}
+.score{font-family:var(--serif);font-size:1.3em;margin:8px 0}
+.grp{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.grp .card .dt{font-size:.78em;color:var(--gold);font-weight:600;letter-spacing:.05em}
+.src{font-size:.8em;color:var(--muted);margin-top:30px;border-top:1px solid var(--line);padding-top:12px}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 16px;border-radius:999px;font-size:.85em;opacity:0;transition:opacity .2s;pointer-events:none;z-index:200}
+.toast.show{opacity:1}
+</style>
+</head>
+<body class="judasmark">
+<header class="top">
+ <div class="bar">
+  <div class="brand">The Gospel of Iscariot Judas</div>
+  <nav class="tabs" id="tabs">
+   <button data-v="read" class="on">The Gospel</button>
+   <button data-v="life">Judas's Story</button>
+   <button data-v="bond">Judas &amp; Jesus</button>
+   <button data-v="gnostic">Gnostics vs Church</button>
+   <button data-v="compare">Four Portraits</button>
+   <button data-v="history">History</button>
+   <button data-v="who">Who's Who</button>
+   <button data-v="about">About</button>
+  </nav>
+  <div class="tools">
+   <button class="ibtn te notranslate" id="teBtn" translate="no" title="Translate this whole page into Telugu">అ తెలుగు</button>
+   <div id="gt"></div>
+   <button class="ibtn" id="fsDown" title="Smaller text">A−</button>
+   <button class="ibtn" id="fsUp" title="Larger text">A+</button>
+   <button class="ibtn" id="theme" title="Light / dark">◐</button>
+   <button class="ibtn primary" id="presentBtn" title="Presentation mode">▶ Present</button>
+  </div>
+ </div>
+</header>
+
+<section class="view on" id="v-read">
+ <div class="hero">
+  <h1>The Betrayer's Gospel</h1>
+  <p>Seventeen centuries ago someone buried a book in an Egyptian tomb. It tells the last week of Jesus' life in a startling way: Judas is not the villain. He is the only friend who truly understands Jesus. Tap any verse to hear its story.</p>
+  <div class="dl">
+   <a class="ibtn primary" href="Gospel_of_Judas_English.pdf" download>⬇ Pamphlet · English PDF</a>
+   <a class="ibtn primary notranslate" translate="no" href="Gospel_of_Judas_Telugu.pdf" download>⬇ కరపత్రం · తెలుగు PDF</a>
+   <a class="ibtn" href="https://pinnaclelutheran.org/wp-content/uploads/2018/11/Gospel-of-Judas.pdf" target="_blank" rel="noopener">📄 Full English translation (online)</a>
+  </div>
+  <div class="legend">
+   <span><span class="dot" style="background:var(--accent-soft);border:1px solid var(--accent)"></span>Manuscript page:line</span>
+   <span><span class="dot" style="background:var(--book)"></span>📄 Opens the full translation</span>
+   <span><span class="dot" style="background:var(--judas)"></span>Judas speaks or acts</span>
+   <span><span class="dot" style="background:var(--jesus)"></span>Jesus speaks</span>
+   <span><span class="dot" style="border:2px solid var(--gold)"></span>Key verse</span>
+   <span><span class="dot" style="background:var(--echo)"></span>Related verse (added)</span>
+  </div>
+ </div>
+ <div class="wrap">
+  <aside class="side">
+   <input class="search" id="q" placeholder="Search verses, stories, names…" aria-label="Search">
+   <div class="filters">
+    <button class="chip jd" id="fJudas">Judas's words &amp; deeds</button>
+    <button class="chip on" id="fMark">Mark Judas verses</button>
+    <button class="chip" id="fHl">★ My highlights</button>
+    <button class="chip" id="fKey">Key verses</button>
+    <button class="chip" id="fFlow" title="Show the whole gospel as one continuous text">📜 Read as one text</button>
+    <button class="chip" id="expAll">Expand all</button>
+    <button class="chip" id="colAll">Collapse all</button>
+   </div>
+   <nav class="toc" id="toc"></nav>
+  </aside>
+  <main id="main"></main>
+ </div>
+</section>
+
+<section class="view" id="v-life"><div class="pwrap" id="life"></div></section>
+<section class="view" id="v-bond"><div class="pwrap" id="bond"></div></section>
+<section class="view" id="v-gnostic"><div class="pwrap" id="gnostic"></div></section>
+<section class="view" id="v-compare"><div class="pwrap" id="compare"></div></section>
+<section class="view" id="v-history"><div class="pwrap" id="history"></div></section>
+<section class="view" id="v-who"><div class="pwrap" id="who"></div></section>
+<section class="view" id="v-about"><div class="pwrap" id="about"></div></section>
+
+<div id="present" role="dialog" aria-label="Presentation">
+ <div class="pbar">
+  <span id="pPos"></span>
+  <span class="kbd">← → move · N story · C compare · J Judas only · H highlights · S speak · Esc exit</span>
+  <button id="pStory" class="on">Story</button>
+  <button id="pComp">Compare</button>
+  <button id="pJudas">Judas only</button>
+  <button id="pHl">Highlights</button>
+  <button id="pSpeak">🔊</button>
+  <button id="pFull">⛶</button>
+  <button id="pClose">✕</button>
+ </div>
+ <div class="prog"><i id="pProg"></i></div>
+ <div class="stage" id="pStage"></div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ===================================================================
+   DATA
+   ref   = page:line in the ancient manuscript (Codex Tchacos)
+   text  = simple paraphrase (not an official translation)
+   sp    = who speaks/acts: judas, jesus, disciples, narrator
+   story = plain-language narration (paragraphs separated by |)
+   comps = comparison verses; src "book" = key parallel, src "echo" = related verse. Bible text: KJV (public domain).
+=================================================================== */
+/* Full English translation online (Kasser, Meyer & Wurst 2006), 7-page PDF.
+   TR_BREAKS: [manuscript page, line, PDF page] where each PDF page begins. */
+const TR_PDF = "https://pinnaclelutheran.org/wp-content/uploads/2018/11/Gospel-of-Judas.pdf";
+const TR_BREAKS = [[33,1,1],[35,15,2],[39,5,3],[44,15,4],[48,8,5],[52,12,6],[56,17,7]];
+
+const CHAPTERS = [
+{id:"c1",num:"I",title:"The Secret Account",sub:"Opening and Jesus' ministry in four sentences",pages:[86,87],
+ intro:"Like a sealed letter marked “private,” the book tells us at once: this is a secret — and it was given to Judas.",
+ verses:[
+ {id:"1",ref:"33:1–6",pages:[87,89],sp:["narrator"],
+  text:"This is the hidden account of what Jesus revealed while talking with Judas Iscariot over one week — three days before he celebrated Passover.",
+  story:"Imagine finding an old letter with “TOP SECRET” stamped on the front. That is how this book begins.|It does not start in Bethlehem or at the river Jordan. It starts in the very last week of Jesus' life, just before the great Passover festival. And the person trusted with the secret is the one name every Christian child learns to dislike: Judas.|So from the first line we know this book is going to turn the familiar story upside down.",
+  insight:"The opening says Jesus spoke with Judas, but in fact he speaks with all twelve too — mostly to show how little they understand. “One week” could also be read “eight days.” The book covers only Jesus' last days and never describes the crucifixion. The word “secret” marks it as a Gnostic book: salvation comes from hidden knowledge for insiders.",
+  comps:[
+   {ref:"Mark 14:1",src:"book",page:21,text:"After two days was the feast of the passover, and of unleavened bread: and the chief priests and the scribes sought how they might take him by craft, and put him to death."},
+   {ref:"Gospel of Thomas, opening",src:"book",page:86,text:"(Summary) Thomas also begins by calling itself the secret sayings of the living Jesus — another “secret” Gospel."}]},
+ {id:"2",ref:"33:6–9",pages:[87],sp:["narrator"],
+  text:"When Jesus appeared on earth, he did miracles and great wonders to save humanity.",
+  story:"Healing the sick, calming storms, feeding crowds — in Matthew, Mark, Luke and John these stories fill whole chapters. Here they get one sentence.|Notice the word “appeared.” Jesus is pictured like a visitor from another world who steps into ours for a short time. The writer is in a hurry. The miracles are not the point. The secret is.",
+  insight:"The whole public ministry is summed up in about four sentences before the book jumps to private conversations.",
+  comps:[{ref:"Mark 1:15",src:"book",page:150,text:"And saying, The time is fulfilled, and the kingdom of God is at hand: repent ye, and believe the gospel."}]},
+ {id:"3",ref:"33:9–15",pages:[87,136],sp:["narrator"],
+  text:"Because some people walked the right path and others walked in wrongdoing, he called twelve disciples.",
+  story:"Jesus picks twelve men. It sounds like the beginning of a team-building story.|Enjoy this moment, because it is the only kind word the book ever says about the Twelve. From here on they will misunderstand, get angry, and finally be shown serving the wrong god. Only one of them will be different.",
+  insight:"It is unclear why good and bad people made it necessary to call twelve. It is the only positive remark about the Twelve in the whole text.",
+  comps:[
+   {ref:"Matthew 10:1, 4",src:"book",page:25,text:"And when he had called unto him his twelve disciples, he gave them power against unclean spirits… Simon the Canaanite, and Judas Iscariot, who also betrayed him."},
+   {ref:"Matthew 19:28",src:"book",page:152,text:"Ye which have followed me, in the regeneration when the Son of man shall sit in the throne of his glory, ye also shall sit upon twelve thrones, judging the twelve tribes of Israel."}]},
+ {id:"4",ref:"33:15–18",pages:[87,117],sp:["narrator"],
+  text:"He began to speak with them about the mysteries beyond this world and about what would happen at the end.",
+  story:"Two big subjects are on the table: secret worlds beyond the stars, and the end of time.|All twelve will hear these lessons. But hearing is not the same as understanding — and only one of them will truly get it.",
+  insight:"This is “end-of-the-world” (apocalyptic) language, a leftover from Jewish thinking found also in the early Gospels.",
+  comps:[{ref:"Mark 9:1",src:"book",page:117,text:"Verily I say unto you, That there be some of them that stand here, which shall not taste of death, till they have seen the kingdom of God come with power."}]},
+ {id:"5",ref:"33:18–21",pages:[87,107],sp:["narrator"],
+  text:"Often he did not show himself to his disciples as he really was; instead he was found among them as a child (or perhaps: as a ghost-like appearance).",
+  story:"Here is a strange and beautiful detail. Sometimes the disciples looked up and did not see their grown-up teacher at all — they saw a child.|Why? Because in this book Jesus is not really a flesh-and-blood man. His body is like a costume he can change. Remember this — it becomes the key to the ending.",
+  insight:"The rare Coptic word may mean “phantom” rather than “child.” Either way Jesus changes shape at will — an idea also found in the Acts of John, where James sees a child on the shore while John sees a grown man.",
+  comps:[
+   {ref:"Acts of John (not in the Bible)",src:"book",page:107,text:"(Summary) While fishing, James sees a child calling from the shore; John sees a man. Jesus looks different to each of them."},
+   {ref:"Mark 16:12",src:"echo",text:"After that he appeared in another form unto two of them, as they walked, and went into the country."}]}
+ ]},
+{id:"c2",num:"II",title:"Jesus Laughs",sub:"First meeting: the disciples' holy meal",pages:[89],
+ intro:"The disciples bow their heads to pray over bread — and Jesus bursts out laughing.",
+ verses:[
+ {id:"6",ref:"33:22–26",pages:[87,89],sp:["narrator"],
+  text:"One day Jesus found his disciples in Judea, sitting together in devout worship, giving thanks over their bread.",
+  story:"Picture a quiet room. Twelve men sit around a table. Heads bowed, hands folded, they thank God for their bread.|Every Christian reader would smile at this picture. It is the Holy Communion — the “thanksgiving” meal. Nothing could look more right. But the writer is laying a trap.",
+  insight:"The text even uses the Greek word for “giving thanks,” eucharisto. The disciples are thanking the creator god who provides bread.",
+  comps:[
+   {ref:"1 Corinthians 11:23–24",src:"book",page:123,text:"The Lord Jesus the same night in which he was betrayed took bread: And when he had given thanks, he brake it, and said, Take, eat: this is my body."},
+   {ref:"Mark 14:22",src:"echo",text:"And as they did eat, Jesus took bread, and blessed, and brake it, and gave to them, and said, Take, eat: this is my body."}]},
+ {id:"7",ref:"33:26–34:6",pages:[89],sp:["jesus","disciples"],
+  text:"When Jesus saw them giving thanks, he laughed. The disciples said: “Teacher, why are you laughing at our prayer? We are doing what is right!”",
+  story:"Jesus laughs. Not a smile — a laugh. Right in the middle of their prayer.|Imagine how the disciples felt: embarrassed, hurt, confused. “We're doing the right thing! Why are you laughing at us?”|This is the first of four times Jesus laughs in this book. Each time, the laugh shows that someone doesn't understand what is really going on.",
+  insight:"In the Bible's Gospels Jesus is never shown laughing. Here he laughs four times.",
+  comps:[{ref:"John 11:35",src:"echo",text:"Jesus wept."}]},
+ {id:"8",ref:"34:6–11",pages:[89,136],sp:["jesus"],
+  text:"Jesus answered: “I am not laughing at you. You are not doing this by your own choice — you do it because this is how your god gets his praise.”",
+  story:"“It's not you I'm laughing at,” Jesus says. But he is clearly amused by what they are doing.|Listen to two small words: “your god.” Not “our God.” Jesus is drawing a line. The god the disciples thank for bread — the maker of this physical world — is not the true God Jesus comes from.",
+  insight:"Jesus finds it laughable that the maker of this material world should be praised; later the book reveals this god is lower and foolish.",
+  comps:[]},
+ {id:"9",ref:"34:11–13",pages:[89,136],sp:["disciples"],
+  text:"They said: “Teacher, you are the son of our God!”",
+  story:"The disciples give what sounds like the perfect answer. In the Bible, a confession like this is a high point.|Here it is the wrong answer. Jesus is not the son of their god at all. They are standing right next to him and still do not know who he is.",
+  insight:"They assume Jesus is the son of their God; he is not — they do not know who he really is.",
+  comps:[{ref:"Mark 8:29",src:"book",page:18,text:"But whom say ye that I am? And Peter answereth and saith unto him, Thou art the Christ."}]},
+ {id:"10",ref:"34:13–18",pages:[89,136],sp:["jesus"],
+  text:"Jesus said: “How do you know me? Truly I tell you: no generation of the people among you will ever know me.”",
+  story:"Jesus splits the human race into two groups.|“This generation” — ordinary people who live and die without knowing where they truly come from. And “that generation” — a hidden family who belong to the true God.|The shock: the disciples belong to the first group.",
+  insight:"Throughout the book Jesus separates “this generation” of mortals from “that generation” who know the truth. The disciples — except Judas — are not among the chosen.",
+  comps:[{ref:"Mark 8:21",src:"book",page:18,text:"And he said unto them, How is it that ye do not understand?"}]},
+ {id:"11",ref:"34:18–22",pages:[89,136],sp:["disciples"],
+  text:"When the disciples heard this, they became angry and furious, and began cursing him in their hearts.",
+  story:"The holy men at the holy meal are now red with anger. On the outside they say nothing. Inside, they curse their teacher.|Their anger proves Jesus right: they cannot bear to hear the truth.",
+  insight:"The disciples become “angry and infuriated” and blaspheme him in their hearts.",
+  comps:[]}
+ ]},
+{id:"c3",num:"III",title:"Only Judas Can Stand",sub:"The challenge and Judas's confession",pages:[90],
+ intro:"Jesus sets a test. Eleven men fail. One man stands up.",
+ verses:[
+ {id:"12",ref:"34:22–35:6",pages:[90,130],sp:["jesus"],
+  text:"Seeing they did not understand, Jesus said: “Whoever among you is strong enough — bring out the perfect human inside you and stand in front of me.”",
+  story:"It's like a test of what is inside you.|The book teaches that some people carry a tiny spark of God hidden deep inside — the “perfect human.” If you have that spark, you can stand face to face with Jesus as an equal. If you don't, you can't.",
+  insight:"The “perfect human” is the spark of the divine within. Those who have it can stand before the one who came from above.",
+  comps:[]},
+ {id:"13",ref:"35:6–14",pages:[90,136],sp:["disciples","judas"],
+  text:"“We have the strength!” they all said. But none of them dared to stand before him — except Judas Iscariot. He stood, but he could not look Jesus in the eyes, and he turned his face away.",
+  story:"Big words. Weak knees. One by one the disciples sink back.|Then one man rises. Judas. Alone.|But even Judas cannot hold Jesus' gaze — he looks away. He has the spark, but not yet the full understanding. The rest of the book is Judas's journey from looking away… to finally looking up.",
+  insight:"Judas has the divine spark but has not yet received the full revelation, so he cannot yet look Jesus in the eyes. Later he will be lifted up.",
+  comps:[]},
+ {id:"14",ref:"35:15–21",pages:[90],sp:["judas"],key:true,
+  text:"Judas said: “I know who you are and where you came from. You come from the immortal realm of Barbelo. And I am not worthy to speak the name of the One who sent you.”",
+  story:"This is the true confession of faith in this book — and it comes from Judas.|Jesus is not the son of the god who makes bread grow. He comes from Barbelo, the divine Mother in the highest heaven, sent by a God so great Judas dares not even say his name.|In the Bible, Peter makes the great confession. In this book, Peter is silent. Judas speaks.",
+  insight:"Barbelo is a high divine being in other Gnostic writings, the mother of all. Judas alone among the disciples knows the truth.",
+  comps:[
+   {ref:"Mark 8:27–29",src:"book",page:120,text:"Whom do men say that I am?… But whom say ye that I am? And Peter answereth and saith unto him, Thou art the Christ."},
+   {ref:"Matthew 16:16–17",src:"echo",text:"And Simon Peter answered and said, Thou art the Christ, the Son of the living God. And Jesus answered and said unto him, Blessed art thou, Simon Barjona: for flesh and blood hath not revealed it unto thee."}]},
+ {id:"15",ref:"35:21–27",pages:[90,136],sp:["jesus"],
+  text:"Knowing Judas was thinking of higher things, Jesus said: “Step away from the others, and I will tell you the mysteries of the kingdom. You can reach it — but you will grieve a great deal.”",
+  story:"Jesus pulls Judas aside, away from the group. Just the two of them.|He makes a promise and gives a warning. The promise: “You can reach the kingdom.” The warning: “It will cost you a lot of pain.”",
+  insight:"From here on Judas is separated from the others; Jesus takes him alone aside to reveal the mysteries.",
+  comps:[{ref:"Mark 4:11",src:"echo",text:"Unto you it is given to know the mystery of the kingdom of God: but unto them that are without, all these things are done in parables."}]},
+ {id:"16",ref:"35:27–36:4",pages:[90,136],sp:["jesus"],
+  text:"“Someone else will take your place, so that the twelve may again be complete with their god.”",
+  story:"A cold prediction. When Judas is gone, the others will simply fill his seat so their number is twelve again.|Note again: “their god.” The Twelve will rebuild their circle — to keep serving the wrong one.",
+  insight:"This points to Acts chapter 1, where the eleven choose Matthias to replace Judas.",
+  comps:[
+   {ref:"Acts 1:20",src:"book",page:37,text:"For it is written in the book of Psalms, Let his habitation be desolate, and let no man dwell therein: and his bishoprick let another take."},
+   {ref:"Acts 1:26",src:"book",page:38,text:"And they gave forth their lots; and the lot fell upon Matthias; and he was numbered with the eleven apostles."}]},
+ {id:"17",ref:"36:5–10",pages:[90,117],sp:["judas"],
+  text:"Judas asked: “When will you tell me these things? And when will the great day of light rise for that generation?” But while he was asking, Jesus left him.",
+  story:"Judas is like a student who can't wait for the next class. “When? When will you tell me?”|And Jesus… simply disappears. The secret will not be handed over all at once. Judas has to wait.",
+  insight:"This resembles Mark 13, where the disciples ask for the signs of the end.",
+  comps:[{ref:"Mark 13:4",src:"book",page:117,text:"Tell us, when shall these things be? and what shall be the sign when all these things shall be fulfilled?"}]}
+ ]},
+{id:"c4",num:"IV",title:"The Other Generation",sub:"Second meeting: where did Jesus go?",pages:[90],
+ intro:"Jesus vanishes for a whole night — and comes back from a place no human can go.",
+ verses:[
+ {id:"18",ref:"36:11–17",pages:[90],sp:["disciples","jesus"],
+  text:"Next morning Jesus appeared again. They asked: “Teacher, where did you go after you left us?” He said: “I went to another great and holy generation.”",
+  story:"The disciples have been waiting all night. “Where were you?”|Jesus' answer is not “on the hill praying.” He has been in another world altogether — the home of the holy people who belong to the true God.",
+  insight:"He had left the world of mortals to visit those in the spiritual realm.",
+  comps:[]},
+ {id:"19",ref:"36:17–37:8",pages:[90],sp:["disciples","jesus"],
+  text:"They asked: “Lord, what is that great generation, greater and holier than us, which is not here in these worlds?” Jesus laughed and said: “Why do you wonder in your hearts about that strong and holy generation? Truly I tell you: no one born in this age will see it. No army of star-angels rules over it, and no one of mortal birth can belong to it. The people among you come from the human generation…” (a few words are lost)",
+  story:"Jesus laughs a second time. The disciples think they can learn about this holy world — maybe even visit it one day.|Jesus' answer is like a closed door: “Not you.” Not even the angels who run the stars have any power there.",
+  insight:"The second laugh is again at their ignorance: no mortal can see that realm; even the “angels of the stars” do not rule it.",
+  comps:[{ref:"John 8:23",src:"echo",text:"Ye are from beneath; I am from above: ye are of this world; I am not of this world."}]},
+ {id:"20",ref:"37:8–20",pages:[90],sp:["narrator"],
+  text:"When the disciples heard this, they were troubled in spirit and could not say a word.",
+  story:"Silence. Nobody knows what to say. That silence tells us which group the disciples belong to.",
+  insight:"His answer leaves them speechless.",
+  comps:[]}
+ ]},
+{id:"c5",num:"V",title:"The Nightmare in the Temple",sub:"The Twelve dream of twelve priests",pages:[91,92],
+ intro:"The disciples have a terrible dream about the Temple. Jesus explains it — and the dream is about them.",
+ verses:[
+ {id:"21",ref:"37:20–38:14",pages:[91],sp:["disciples"],
+  text:"Another day Jesus came to them. They said: “Teacher, we saw you in a vision — we had great dreams in the night.” He asked: “Why have you gone into hiding?” They told him: “We saw a great house with a large altar, and twelve men — priests, we would say — and a name. A crowd was waiting at that altar for the priests to receive the offerings. And we kept waiting.”",
+  story:"In the Bible, the disciples stand outside the Temple in Jerusalem and admire its huge, beautiful stones.|Here, they dream of what happens inside: twelve priests at the altar, crowds bringing animals to be sacrificed. A holy scene… or is it?",
+  insight:"This echoes the scene in Matthew, Mark and Luke where the disciples admire the Temple and Jesus predicts its destruction.",
+  comps:[{ref:"Mark 13:1–2",src:"book",page:91,text:"Master, see what manner of stones and what buildings are here! And Jesus answering said unto him, Seest thou these great buildings? there shall not be left one stone upon another, that shall not be thrown down."}]},
+ {id:"22",ref:"38:14–39:3",pages:[91,117,137],sp:["disciples"],
+  text:"Jesus asked: “What are the priests like?” They said: “Some … for two weeks; some sacrifice their own children, others their wives, all the while praising and humbling themselves; some lie with men; some commit murder; some do a great many sins and lawless deeds. And the men standing at the altar call on your name — and through all their faulty deeds the sacrifices are carried out.” Having said this, they fell silent, because they were troubled.",
+  story:"The dream turns into a horror film. The priests look religious, but they do every evil thing imaginable — and all the while they pray in Jesus' name.|The disciples expect Jesus to say, “Those wicked priests!” They are in for a shock.",
+  insight:"The priests break every rule of decency while calling on Jesus' name; their offerings are worthless.",
+  comps:[{ref:"Matthew 7:22–23",src:"echo",text:"Many will say to me in that day, Lord, Lord, have we not prophesied in thy name?… And then will I profess unto them, I never knew you: depart from me, ye that work iniquity."}]},
+ {id:"22a",ref:"39:5–18",pages:[],full:true,sp:["jesus"],
+  text:"Jesus said: “Why are you troubled? Truly I tell you: all the priests who stand at that altar call on my name. And again I tell you: my name has been written on this … of the generations of the stars, through the human generations. And in my name they have shamefully planted trees that bear no fruit.”",
+  story:"The disciples expect Jesus to be horrified by the evil priests. Instead he calmly says: yes — they use my name.|But using Jesus' name does not make someone his. You can hang the finest label on a tree; if it never bears fruit, it is useless.|And now Jesus is about to reveal who those priests really are.",
+  insight:"A name on the outside is not the life on the inside. The “tree without fruit” is a familiar picture from the Bible's own Gospels; here it is turned against religious leaders who claimed to speak for Jesus.",
+  comps:[
+   {ref:"Matthew 7:19",src:"echo",text:"Every tree that bringeth not forth good fruit is hewn down, and cast into the fire."},
+   {ref:"Matthew 15:8",src:"echo",text:"This people draweth nigh unto me with their mouth, and honoureth me with their lips; but their heart is far from me."}]},
+ {id:"23",ref:"39:18–25",pages:[91],sp:["jesus"],key:true,
+  text:"Jesus said: “Those you saw serving at the altar — that is you. That is the god you serve, and you are those twelve men you saw.”",
+  story:"Here is the twist. The wicked priests are not strangers. They are the disciples themselves.|The twelve apostles — the men later honoured as the founders of the Church — are pictured as corrupt priests serving a false god.",
+  insight:"The twelve priests are the disciples, and the god they serve is not the true God.",
+  comps:[]},
+ {id:"24",ref:"39:25–28",pages:[91],sp:["jesus"],
+  text:"“And the animals you saw brought to be sacrificed are the many people you lead astray.”",
+  story:"And who are the poor animals on the altar? Ordinary Christians of later times who trusted the apostles — led, the book says, like sheep to slaughter.",
+  insight:"The animals stand for later Christians who believe the Twelve represent the truth.",
+  comps:[]},
+ {id:"25",ref:"40:1–26",pages:[91,92,137],sp:["jesus"],
+  text:"Jesus went on: “Someone will stand at that altar and use my name in this way, and generations of devout people will stay loyal to him. After him, others will take their turn — from the sexually immoral, from the killers of children, from men who lie with men, from those who fast, and from all the rest of the people of impurity, lawlessness and error — and those who say, ‘We are like angels.’ They are the stars that bring everything to its end. People have been told, ‘See, God has accepted your sacrifice from the hands of a priest’ — that is, from a servant of error. But the Lord, the Lord of the universe, commands: ‘On the last day they will be put to shame.’”",
+  story:"This is a sharp attack on the big, mainstream church of the writer's own day. That church was calling groups like the writer's “heretics.”|This book throws the accusation right back: “No — you are the ones who got it wrong.”",
+  insight:"The vision criticises the church that called Gnostics heretics; according to this book, that judgment is exactly backwards.",
+  comps:[{ref:"2 Corinthians 11:14–15",src:"echo",text:"And no marvel; for Satan himself is transformed into an angel of light. Therefore it is no great thing if his ministers also be transformed as the ministers of righteousness."}]},
+ {id:"25a",ref:"41",pages:[],full:true,sp:["jesus"],
+  text:"Jesus said: “Stop sacrificing … on the altar. They are over your stars and your angels, and have already reached their end there. So let them be trapped before you, and let them go…” [About fifteen lines are lost.]",
+  story:"Jesus gives a blunt order: stop the sacrifices.|In his eyes, all that ritual feeds only the star-powers that run this world — not the true God.|Then the papyrus crumbles away. About fifteen lines are gone.",
+  insight:"All through the book, sacrifice and ritual belong to the lower god and his star-angels. Jesus calls people away from them.",
+  comps:[{ref:"Hosea 6:6",src:"echo",text:"For I desired mercy, and not sacrifice; and the knowledge of God more than burnt offerings."}]},
+ {id:"25b",ref:"41–42",pages:[],full:true,sp:["jesus"],
+  text:"“…A baker cannot feed all of creation under heaven.” (The words around this line are lost.)",
+  story:"Out of the damaged part, one small saying survives. It sounds like a village proverb: one baker cannot feed the whole world.|We don't know exactly what Jesus meant. Perhaps this: the bread the disciples bless, and the god who gives it, can never truly satisfy. The real food comes from somewhere else.",
+  insight:"Because the lines around it are lost, its meaning is uncertain. It may point back to the bread blessed by the disciples in the first scene (33:22–26).",
+  comps:[
+   {ref:"John 6:35",src:"echo",text:"And Jesus said unto them, I am the bread of life: he that cometh to me shall never hunger."},
+   {ref:"Matthew 4:4",src:"echo",text:"Man shall not live by bread alone, but by every word that proceedeth out of the mouth of God."}]},
+ {id:"25c",ref:"42",pages:[],full:true,sp:["jesus"],
+  text:"Jesus said to them: “Stop struggling with me. Each of you has his own star…” [About seventeen lines are lost.]",
+  story:"The disciples are resisting him — arguing, pushing back. “Stop fighting me,” Jesus says.|Then a big idea: every person has a star of their own. In the ancient world many believed each soul was tied to a star that guided its life.|Remember this. At the very end of the book, Judas will look up and see his own star leading all the others.",
+  insight:"The personal star prepares for the climax, where Jesus tells Judas: “The star that leads the way is your star” (57:15–20).",
+  comps:[{ref:"Acts 26:14",src:"echo",text:"Saul, Saul, why persecutest thou me? it is hard for thee to kick against the pricks."}]},
+ {id:"L1",ref:"42–43",pages:[92],sp:["narrator"],lost:true,
+  text:"[The manuscript is badly damaged here — about seventeen lines are missing.]",
+  story:"The papyrus was mistreated for more than twenty years after it was found — kept in a damp bank box, even put in a freezer. Pieces crumbled to dust. Pages 41 and 42 are among the worst holes in the whole book.",
+  insight:"Much of Jesus' reply is lost. Around 10–15% of the whole book is gone.",
+  comps:[]},
+ {id:"25d",ref:"43:1–11",pages:[],full:true,sp:["jesus"],
+  text:"“…[someone] who has come … for the tree of this age … for a time … but he has come to water God's paradise, and the generation that will last — because he will not spoil the way of life of that generation, but … for all eternity.”",
+  story:"When the words come back, Jesus is speaking about someone who comes to water God's garden — paradise.|Picture a gardener walking into a dry orchard with a bucket of water. The trees of this world only last “for a time.” But God's garden, and the family of people who belong there, will last forever.",
+  insight:"Gardens, trees and fruit run through this whole section: fruitless trees planted by the priests, seed that cannot grow on rock (43:25–44:2), and God's paradise watered for the lasting generation.",
+  comps:[
+   {ref:"Genesis 2:10",src:"echo",text:"And a river went out of Eden to water the garden."},
+   {ref:"Revelation 22:2",src:"echo",text:"In the midst of the street of it, and on either side of the river, was there the tree of life, which bare twelve manner of fruits."}]}
+ ]},
+{id:"c6",num:"VI",title:"Two Kinds of People",sub:"Souls that die and souls that live",pages:[92],
+ intro:"Judas asks the big question: who will be saved?",
+ verses:[
+ {id:"26",ref:"43:11–14",pages:[92],sp:["judas"],
+  text:"Judas asked: “Teacher, what kind of fruit does this generation produce?”",
+  story:"When the words become readable again, Judas is asking a farmer's question: “What do ordinary people grow into? What becomes of them?”",
+  insight:"Judas asks about the fate of ordinary mortals.",
+  comps:[]},
+ {id:"27",ref:"43:14–23",pages:[92],sp:["jesus"],
+  text:"Jesus said: “The souls of every human generation will die. But when the others finish their time, their bodies will die, yet their souls will live and be taken up.”",
+  story:"Jesus describes two endings.|For most people, death is the end — like a candle blown out.|But some carry something that cannot die. When their body dies, that hidden part is set free and rises up.",
+  insight:"Most people's souls die with the body; others live on and are taken up.",
+  comps:[]},
+ {id:"28",ref:"43:23–44:2",pages:[92],sp:["jesus"],
+  text:"“It is impossible to plant seed on rock and harvest fruit.”",
+  story:"Every village farmer knows this: seed on bare rock never grows.|People without the divine seed inside them cannot grow eternal fruit — however religious they are.",
+  insight:"Without the divine spark, people remain like barren trees.",
+  comps:[{ref:"Mark 4:5–6",src:"echo",text:"And some fell on stony ground, where it had not much earth… But when the sun was up, it was scorched; and because it had no root, it withered away."}]},
+ {id:"29",ref:"44:2–14",pages:[92],sp:["jesus"],
+  text:"Jesus spoke of “corruptible Sophia,” who had given immortal souls to some people. (Much is lost.) Then Jesus left.",
+  story:"Sophia means “Wisdom.” In these old stories she is a heavenly being who made a mistake — and that mistake led to the making of our imperfect world, with sparks of heaven trapped inside some human bodies.",
+  insight:"Sophia is the fallen heavenly being whose action led to this world and the trapping of divine sparks.",
+  comps:[]}
+ ]},
+{id:"c7",num:"VII",title:"Judas's Dream",sub:"Third meeting: stoned by the Twelve",pages:[92,93],
+ intro:"Now Judas has a dream of his own. It shows his future: hated, killed — and then lifted up.",
+ verses:[
+ {id:"30",ref:"44:15–21",pages:[92],sp:["judas","jesus"],
+  text:"Judas said: “Teacher, you listened to all of them — now listen to me. I have seen a great vision.” Jesus laughed: “You thirteenth spirit, why are you trying so hard? Speak, and I will bear with you.”",
+  story:"Jesus laughs a third time — but this time it's a gentle, friendly laugh, the way a teacher laughs at an over-eager student.|He gives Judas a nickname: “the thirteenth.” Judas no longer belongs to the Twelve. He stands outside them, on his own.|And Jesus' teasing has a lesson: you don't reach heaven by trying harder, but by knowing the truth.",
+  insight:"“Spirit” here is daimon — not an evil demon but a superior spirit. Judas is “the thirteenth,” outside the Twelve. Knowledge, not effort, is what's needed.",
+  comps:[]},
+ {id:"31",ref:"44:24–45:12",pages:[88,93],sp:["judas"],
+  text:"Judas said: “In the vision I saw the twelve disciples throwing stones at me and chasing me. Then I came to a great house full of great people. Teacher, take me in with them!”",
+  story:"Judas dreams he is being stoned to death — by his own friends, the other disciples.|Then the scene changes: he sees a magnificent house, full of light and people. He longs to go in. “Please, take me there!”",
+  insight:"Judas's dream shows his own fate: he will be hated and persecuted by the others. The Bible tells two very different stories of how Judas died.",
+  comps:[
+   {ref:"Matthew 27:5",src:"book",page:27,text:"And he cast down the pieces of silver in the temple, and departed, and went and hanged himself."},
+   {ref:"Acts 1:18",src:"book",page:38,text:"Now this man purchased a field with the reward of iniquity; and falling headlong, he burst asunder in the midst, and all his bowels gushed out."}]},
+ {id:"32",ref:"45:12–19",pages:[93],sp:["jesus"],
+  text:"Jesus answered: “Judas, your star has led you astray. No one born of a human mother is worthy to enter that house; it is kept for the holy ones.”",
+  story:"In those days people believed each person had a guiding star — a kind of angel watching over the soul. Like we say “follow your star.”|Right now, Jesus says, Judas's star has misled him. That house is not a place you can just walk into.",
+  insight:"Stars were thought of as angels each linked to a person's soul — an idea from the philosopher Plato. Here Judas is out of step with his star.",
+  comps:[]},
+ {id:"33",ref:"45:19–24",pages:[93,118],sp:["jesus"],
+  text:"“Neither sun nor moon will rule there, nor the day; the holy ones will live there forever, in the eternal world with the holy angels.”",
+  story:"A glimpse of forever: a world without sunrise or sunset, because it needs no sun. The holy ones live there with the angels — always.",
+  insight:"This closely resembles the New Jerusalem in the book of Revelation.",
+  comps:[{ref:"Revelation 21:23, 27",src:"book",page:118,text:"And the city had no need of the sun, neither of the moon, to shine in it: for the glory of God did lighten it… And there shall in no wise enter into it any thing that defileth."}]},
+ {id:"33a",ref:"45:24–46:4",pages:[],full:true,sp:["jesus"],
+  text:"“Look, I have explained to you the mysteries of the kingdom, and I have taught you about the error of the stars; and … send it … over the twelve aeons.”",
+  story:"Jesus reminds Judas how far he has come. He has now heard the secrets of the kingdom — and learned that the stars, which seem to rule people's lives, have gone wrong.|The end of the sentence is damaged.",
+  insight:"“The error of the stars” is a theme of the book: the powers that rule this world are mistaken, and their rule will end (55:9–20).",
+  comps:[{ref:"Luke 8:10",src:"echo",text:"Unto you it is given to know the mysteries of the kingdom of God: but to others in parables."}]},
+ {id:"33b",ref:"46",pages:[],full:true,sp:["judas","jesus"],
+  text:"Judas asked: “Teacher, could it be that my seed is under the control of the rulers?” Jesus answered: “Come, that I … [two lines lost] … but you will grieve greatly when you see the kingdom and all its generation.” Hearing this, Judas said: “What good is it that I have received it? For you have set me apart for that generation.”",
+  story:"Now Judas asks a frightened, very human question: “Am I trapped? Is the deepest part of me owned by the powers of this world?”|Jesus doesn't say no. He says Judas will see the kingdom — and that seeing it will hurt.|Judas answers with pain: “What use is this gift, if it sets me apart and makes me suffer?” In this book, being chosen is lonely.",
+  insight:"Judas is torn: he has been given the knowledge, but it cuts him off from the others. This prepares for Jesus' next words, where his suffering turns into glory.",
+  comps:[
+   {ref:"Jeremiah 1:5",src:"echo",text:"Before I formed thee in the belly I knew thee; and before thou camest forth out of the womb I sanctified thee."},
+   {ref:"Ephesians 6:12",src:"echo",text:"For we wrestle not against flesh and blood, but against principalities, against powers, against the rulers of the darkness of this world."}]},
+ {id:"34",ref:"46–47:1",pages:[93],sp:["jesus"],key:true,
+  text:"Jesus said: “You will become the thirteenth, and you will be cursed by the other generations — but you will come to rule over them. In the last days they will curse your rising up to the holy generation.”",
+  story:"Here is the great turn-around.|Judas will be cursed for centuries — and history shows that is exactly what happened. Churches, paintings and plays made him the ultimate traitor.|But the curse is not the end of his story. He will rise above the Twelve and go up to the holy family of God.",
+  insight:"Being cursed is not bad news: Judas will rise above the Twelve, who still think the creator is the true God. When they stone him, he will ascend.",
+  comps:[
+   {ref:"Mark 14:21",src:"book",page:138,text:"Woe to that man by whom the Son of man is betrayed! good were it for that man if he had never been born."},
+   {ref:"Luke 22:30",src:"book",page:152,text:"That ye may eat and drink at my table in my kingdom, and sit on thrones judging the twelve tribes of Israel."}]}
+ ]},
+{id:"c8",num:"VIII",title:"The Secret Story of Creation",sub:"Mysteries no one has ever seen",pages:[93,94,95],
+ intro:"Jesus tells Judas the hidden history of the universe — and it is not the Genesis story we know.",
+ verses:[
+ {id:"35",ref:"47:1–13",pages:[93],sp:["jesus"],
+  text:"Jesus said: “Come, I will teach you secrets no one has ever seen. There is a great, endless realm that no angel has ever seen. In it is the great invisible Spirit — no angel's eye has seen it, no heart has understood it, and it has never been called by any name.”",
+  story:"Before anything existed, there was only the One True God — the Great Invisible Spirit.|No angel has ever seen it. No mind can understand it. It doesn't even have a name.|Everything else in the story flows out from this hidden source, like light from the sun.",
+  insight:"Before the beginning there was only the one true God, beyond all knowing — the Great Invisible Spirit.",
+  comps:[
+   {ref:"1 Corinthians 2:9",src:"echo",text:"Eye hath not seen, nor ear heard, neither have entered into the heart of man, the things which God hath prepared for them that love him."},
+   {ref:"John 1:18",src:"echo",text:"No man hath seen God at any time."}]},
+ {id:"36",ref:"47:14–26",pages:[94],sp:["jesus"],
+  text:"A shining cloud appeared, and the Spirit said: “Let an angel come into being to serve me.” A great angel came out of the cloud — the Self-Generated (Autogenes) — and four more angels came to serve him.",
+  story:"A cloud of light appears — God showing himself.|With a single word, the first angel springs to life: the “Self-Generated,” made out of nothing but God's will. Four more angels follow to help him.",
+  insight:"The shining cloud is the invisible God making himself visible; Autogenes comes straight from him.",
+  comps:[{ref:"Genesis 1:3",src:"echo",text:"And God said, Let there be light: and there was light."}]},
+ {id:"37",ref:"48:1–21",pages:[94],sp:["jesus"],
+  text:"The Self-Generated made four great heavenly realms (aeons), each with a great light, and countless thousands of angels to serve them.",
+  story:"Heaven starts to fill up: four great kingdoms, four great lights, and angels more than anyone can count.",
+  insight:"Autogenes creates four aeons, each with a luminary, and “myriads without number” of angels.",
+  comps:[]},
+ {id:"38",ref:"48:21–49:7",pages:[94],sp:["jesus"],
+  text:"In the shining cloud appeared Adamas, the heavenly pattern of humanity, and the never-dying family of Seth.",
+  story:"Before there is any Adam on earth, there is “Adamas” in heaven — the perfect blueprint of a human being.|With him comes the family of Seth: heavenly people who will one day come down to earth… and then escape back home.",
+  insight:"Adamas is the heavenly model of the first human; the “generation of Seth” will come to earth and then return to heaven.",
+  comps:[{ref:"Genesis 5:3",src:"echo",text:"And Adam lived an hundred and thirty years, and begat a son in his own likeness, after his image; and called his name Seth."}]},
+ {id:"39",ref:"49:7–50:14",pages:[94],sp:["jesus"],
+  text:"Twelve realms came into being, with six lights each — 72 lights, 72 heavens and 360 sky-domes. This whole universe is called “perdition” (ruin).",
+  story:"The numbers come from the night sky: 12 months and star signs, 72 star groups, 360 degrees in the circle of the zodiac.|And the verdict on the whole structure is harsh: it is ruin — a place of decay.",
+  insight:"The numbers are astronomical: 12 zodiac signs, 72 star groups, 360 degrees or days.",
+  comps:[]},
+ {id:"40",ref:"50:14–51:7",pages:[94,95],sp:["jesus"],
+  text:"In this realm the first heavenly human appeared. Then came El, who made twelve angels to rule over chaos and the underworld.",
+  story:"Now the story moves down toward our world. “El” is one of the names of God in the Old Testament.|But here El is a lower being, far beneath the true God.",
+  insight:"El, an Old Testament name for God, is here nowhere near the top of heaven.",
+  comps:[]},
+ {id:"41",ref:"51:8–23",pages:[95],sp:["jesus"],
+  text:"From the cloud came an angel whose face flashed with fire and whose appearance was stained with blood. His name was Nebro, meaning “Rebel” — also called Yaldabaoth. Another angel, Saklas, came too. They made twelve angels to rule the heavens and five to rule the underworld.",
+  story:"Meet the makers of our world: a rebel with a face of fire and blood on his clothes — and his helper Saklas, whose name means “Fool.”|These are the beings the disciples were thanking for their bread.",
+  insight:"Nebro means “rebel”; Yaldabaoth is the world-maker in other Gnostic writings; Saklas means “fool” in Aramaic.",
+  comps:[]},
+ {id:"41a",ref:"51:23–52:14",pages:[],full:true,sp:["jesus"],
+  text:"“The twelve rulers spoke with the twelve angels… These are the five who ruled over the underworld, and first of all over chaos: the first is Seth, who is called Christ; the second is Harmathoth; the third is Galila; the fourth is Yobel; the fifth is Adonaios.”",
+  story:"Jesus names the five rulers of the underworld, like a list of governors of a dark kingdom.|One name is a shock. The first is “Seth, who is called Christ.” Christians call Jesus the Christ — here that title belongs to a lower ruler of chaos. The writer seems to be saying: the “Christ” that ordinary churches worship is not the real Jesus at all.|And “Adonaios” sounds like Adonai, “Lord” — the Hebrew way of addressing God. Again, the God of the Old Testament is placed far below the true God.",
+  insight:"The rulers' names mock the titles of church faith: “Christ” and “Adonai” (Lord) become names of lower powers. Scholars still debate the first name. This ruler is not the same as the heavenly “generation of Seth” met earlier (48:21–49:7).",
+  comps:[
+   {ref:"1 Corinthians 8:5–6",src:"echo",text:"For though there be that are called gods, whether in heaven or in earth… But to us there is but one God, the Father, of whom are all things."},
+   {ref:"Matthew 24:24",src:"echo",text:"For there shall arise false Christs, and false prophets, and shall shew great signs and wonders."}]},
+ {id:"42",ref:"52:14–25",pages:[95],sp:["jesus"],
+  text:"Saklas said to his angels: “Let us create a human being after the likeness and after the image.” They shaped Adam and his wife Eve — who, in the heavenly cloud, is called Zoe, meaning “Life.” By these names every generation looks for the man and calls the woman.",
+  story:"The Genesis story — with a sting in the tail. “Let us make man in our image” is said not by the true God, but by the Fool.|Our bodies, this book says, were designed by lesser powers. That is why the body is not our true home.",
+  insight:"The world was made by a violent rebel, and humans by a fool. Those who worship them are worshipping the wrong god.",
+  comps:[{ref:"Genesis 1:26",src:"echo",text:"And God said, Let us make man in our image, after our likeness."}]}
+ ]},
+{id:"c9",num:"IX",title:"Spirit, Soul and the End",sub:"Who lives forever, and how the world ends",pages:[95,96],
+ intro:"Judas asks whether anything in us survives death. Jesus answers — and laughs one last time.",
+ verses:[
+ {id:"42a",ref:"52:25–53:16",pages:[],full:true,sp:["jesus","judas"],
+  text:"The ruler said to Adam: “You will live long, with your children.” Judas asked Jesus: “How long will a human being live?” Jesus said: “Why do you wonder about this? Adam and his generation have lived out their span in the place where they received their kingdom — a long life under their ruler.”",
+  story:"In Genesis the first people live for hundreds of years. Judas wants to know: how long do we get?|Jesus waves the question away. A long life under the ruler of this world is not the goal. A long life in a prison is still a life in prison.|What matters is not how long we live, but what happens to the spirit — and that is exactly what Judas asks next.",
+  insight:"Jesus turns Judas from the length of life to its destiny. The very next question is: “Does the human spirit die?” (53:16–25).",
+  comps:[
+   {ref:"Genesis 5:5",src:"echo",text:"And all the days that Adam lived were nine hundred and thirty years: and he died."},
+   {ref:"Psalm 90:10",src:"echo",text:"The days of our years are threescore years and ten."}]},
+ {id:"43",ref:"53:16–25",pages:[95],sp:["judas","jesus"],
+  text:"Judas asked: “Does the human spirit die?” Jesus said: “God ordered the angel Michael to lend spirits to people so they could serve. But the Great One ordered Gabriel to give the great generation, which has no king over it, the spirit and the soul.”",
+  story:"Two angels, two gifts.|Michael gives most people a spirit on loan — like a library book that must be returned. It lets them live and serve for a while.|Gabriel gives the chosen family something more: a soul that never dies.",
+  insight:"A full human has body, spirit (which keeps the body alive) and soul (which lives on). Some get only a borrowed spirit; others have the undying spark.",
+  comps:[]},
+ {id:"44",ref:"53:25–54:12",pages:[95,96],sp:["jesus"],
+  text:"“Knowledge was given to Adam and those with him, so that the kings of chaos and the underworld could not rule over them.”",
+  story:"The rescue plan is knowledge. When you know who you really are and where you came from, the powers that made this world lose their grip on you.",
+  insight:"Those with this knowledge (gnosis) are above even the rulers of this world.",
+  comps:[{ref:"John 8:32",src:"book",page:58,text:"And ye shall know the truth, and the truth shall make you free."}]},
+ {id:"45",ref:"54:13–26",pages:[96,118],sp:["judas","jesus"],
+  text:"Judas asked: “So what will those generations do?” Jesus said: “Truly I tell you, for all of them the stars bring matters to an end. When Saklas completes the time given to him, their first star will appear with the generations, and they will finish what they said they would do. Then they will commit sexual sin in my name and kill their children…”",
+  story:"Even the false god's rule has an expiry date, like a lease on a house. When it runs out, the world will fall into chaos.",
+  insight:"Even this world's evil has a fixed time, as in Jewish end-time writings.",
+  comps:[{ref:"Mark 13:12",src:"echo",text:"Now the brother shall betray the brother to death, and the father the son; and children shall rise up against their parents."}]},
+ {id:"45a",ref:"55:1–9",pages:[],full:true,sp:["jesus"],lost:true,
+  text:"[About six and a half lines are lost.] “… my name, and he will … your star over the thirteenth aeon.” After that, Jesus laughed.",
+  story:"Most of these lines are gone. But one phrase survives: Judas's star “over the thirteenth aeon.”|Judas is “the thirteenth,” standing outside the Twelve — and now his star is tied to a thirteenth realm. Whatever the missing words said, Judas is set apart from everyone else.",
+  insight:"The “thirteenth aeon” is one of the most argued-over phrases in the book. Some scholars read it as Judas rising above the Twelve; others think it is the realm of the lower creator god — which would make Judas a much darker figure.",
+  comps:[]},
+ {id:"46",ref:"55:9–20",pages:[96,118],sp:["judas","jesus"],
+  text:"Judas said: “Teacher, why are you laughing at us?” Jesus answered: “I am not laughing at you, but at the error of the stars — because these six stars wander about with these five warriors, and they will all be destroyed along with everything they made.”",
+  story:"The fourth and final laugh. And this time it is not aimed at the disciples.|Jesus laughs at the cosmic rulers who think they are in charge. They — and everything they built — are doomed.",
+  insight:"Now he laughs not at the disciples but at the rulers of this world.",
+  comps:[]},
+ {id:"47",ref:"55:21–56:16",pages:[96],sp:["judas","jesus"],lost:true,
+  text:"Judas asked: “Look — what will those who have been baptized in your name do?” Jesus said: “Truly I tell you, this baptism … my name…” [About nine lines are lost.] “Truly I tell you, Judas, those who offer sacrifices to Saklas … God …” [Three more lines are lost.] “… everything that is evil.”",
+  story:"Frustrating! The answer about baptism has crumbled away.|But when the text comes back, we land on the most important sentence in the whole book.",
+  insight:"The answer is missing, but the key passage that follows survived intact.",
+  comps:[]}
+ ]},
+{id:"c10",num:"X",title:"You Will Exceed Them All",sub:"The key line, and Judas lifted up",pages:[88,96,130],
+ intro:"The heart of the book. Judas's “betrayal” is revealed as the greatest act of service.",
+ verses:[
+ {id:"48",ref:"56:17–21",pages:[88,96,130],sp:["jesus"],key:true,
+  text:"“But you will be greater than all of them. For you will sacrifice the human body that I am wearing.”",
+  story:"This is the sentence that turns two thousand years of tradition upside down.|Remember the child-Jesus who changed shape? Here is why. Jesus is a heavenly being dressed in a human body, like a man wearing clothes. To go home, he must take those clothes off — the body must die.|And Judas is the one who will make that happen. Not as a traitor. As the one friend who does exactly what Jesus asks.",
+  insight:"The key line: Judas's “betrayal” is really obedience. Jesus must die to escape his body and return to heaven, and Judas makes it possible.",
+  comps:[
+   {ref:"Luke 22:3",src:"book",page:30,text:"Then entered Satan into Judas surnamed Iscariot, being of the number of the twelve."},
+   {ref:"John 6:70–71",src:"book",page:42,text:"Have not I chosen you twelve, and one of you is a devil? He spake of Judas Iscariot the son of Simon: for he it was that should betray him."},
+   {ref:"John 13:27",src:"book",page:43,text:"And after the sop Satan entered into him. Then said Jesus unto him, That thou doest, do quickly."},
+   {ref:"Mark 10:45",src:"book",page:126,text:"For even the Son of man came not to be ministered unto, but to minister, and to give his life a ransom for many."}]},
+ {id:"49",ref:"56:21–24",pages:[96],sp:["jesus"],
+  text:"“Already your horn is raised, your anger burns, your star shines brightly, and your heart has…” [the text breaks off]",
+  story:"Jesus begins to sing a song of praise for his friend — and the papyrus breaks off in the middle of the line, like a song cut off on the radio.",
+  insight:"Jesus sings praise to his beloved disciple.",
+  comps:[]},
+ {id:"49a",ref:"56:24–57:10",pages:[],full:true,sp:["jesus"],lost:true,
+  text:"[Several lines are badly damaged.] “Truly … your last … become … grieve … the ruler, since he will be destroyed.”",
+  story:"Another damaged stretch. But the message that survives is clear and full of hope: the ruler of this world — Saklas, the false god — will be destroyed.|Judas's act is part of the plan that brings the whole false system to an end.",
+  insight:"The fall of the ruler prepares the way for the next line, where the “great generation of Adam” is lifted up.",
+  comps:[{ref:"John 12:31",src:"echo",text:"Now is the judgment of this world: now shall the prince of this world be cast out."}]},
+ {id:"50",ref:"57:10–14",pages:[96,118,138],sp:["jesus"],
+  text:"“The image of the great family of Adam will be lifted up, for that family, from the eternal realms, existed before heaven, earth and the angels.”",
+  story:"The true humans — made after the heavenly Adam — will be lifted back up to where they started, before the universe even existed.",
+  insight:"Judas stands at the head of that family.",
+  comps:[]},
+ {id:"51",ref:"57:15–20",pages:[96,139],sp:["jesus"],
+  text:"“Look, you have been told everything. Lift up your eyes and see the cloud, the light inside it, and the stars around it. The star that leads the way is your star.”",
+  story:"Earlier, Judas's star led him astray. Now look: it shines at the front of the sky, leading all the others.|Judas has become the guiding star for everyone who will be saved.",
+  insight:"Judas's soul is the guiding star for all who will be saved.",
+  comps:[{ref:"Matthew 2:9",src:"echo",text:"And, lo, the star, which they saw in the east, went before them, till it came and stood over where the young child was."}]},
+ {id:"52",ref:"57:21–26",pages:[96],sp:["judas"],key:true,
+  text:"Judas lifted up his eyes, saw the shining cloud, and entered it.",
+  story:"At the start, Judas could not even look Jesus in the face.|Now he lifts his eyes — and walks into the shining cloud where the true God lives.|His journey from a hidden spark to glory is complete.",
+  insight:"Judas sees a vision of his own entry into heaven.",
+  comps:[{ref:"Acts 1:9",src:"echo",text:"And when he had spoken these things, while they beheld, he was taken up; and a cloud received him out of their sight."}]},
+ {id:"52a",ref:"57:23–58:6",pages:[],full:true,sp:["narrator"],lost:true,
+  text:"Those standing on the ground heard a voice coming from the cloud, saying: “… great generation … image …” [About five lines are lost.]",
+  story:"Someone has gone into the light. The people left standing on the ground hear a voice speaking out of the cloud.|What did it say? We will never know. Only a few words survive: “great generation” … “image.” It is as if the most important announcement in the whole book was whispered — and then torn away.",
+  insight:"A voice from a cloud is how God speaks at Jesus' transfiguration in the Bible. The Coptic only says “he” entered the cloud: most readers take this to be Judas, but some scholars think it is Jesus.",
+  comps:[{ref:"Mark 9:7",src:"echo",text:"And there was a cloud that overshadowed them: and a voice came out of the cloud, saying, This is my beloved Son: hear him."}]}
+ ]},
+{id:"c11",num:"XI",title:"The Handing Over",sub:"The final scene",pages:[97,98],
+ intro:"The book ends not with a cross or an empty tomb — but with Judas handing Jesus over.",
+ verses:[
+ {id:"53",ref:"58:1–17",pages:[97],sp:["narrator"],
+  text:"The high priests grumbled because Jesus had gone into the guest room to pray. Some scribes watched closely, wanting to arrest him while he prayed.",
+  story:"No moonlit garden here. Jesus is praying in a guest room inside a house.|Outside, religious officials whisper and watch, waiting for a quiet moment to grab him.",
+  insight:"The arrest is not in a garden but in a guest room, and the leaders seem to be alone, without a crowd.",
+  comps:[
+   {ref:"Mark 14:14",src:"echo",text:"Where is the guestchamber, where I shall eat the passover with my disciples?"},
+   {ref:"Mark 14:32",src:"echo",text:"And they came to a place which was named Gethsemane: and he saith to his disciples, Sit ye here, while I shall pray."}]},
+ {id:"54",ref:"58:17–19",pages:[97],sp:["narrator"],
+  text:"They were afraid of the people, because everyone thought of him as a prophet.",
+  story:"The leaders want no riot. Jesus is popular. So they need to catch him quietly, away from the crowds.",
+  insight:"They want to arrest him while he prays alone, not when people are around.",
+  comps:[
+   {ref:"Mark 14:2",src:"book",page:21,text:"But they said, Not on the feast day, lest there be an uproar of the people."},
+   {ref:"Luke 22:6",src:"book",page:30,text:"And he promised, and sought opportunity to betray him unto them in the absence of the multitude."},
+   {ref:"Matthew 21:46",src:"echo",text:"But when they sought to lay hands on him, they feared the multitude, because they took him for a prophet."}]},
+ {id:"55",ref:"58:20–24",pages:[97],sp:["judas"],
+  text:"They came to Judas and said: “What are you doing here? You are Jesus' disciple.” Judas answered them as they wished.",
+  story:"Where are the other disciples? Gone. Only Judas is still there.|In this book that is a sign of loyalty: he is the one disciple who stays to the end and does what his master asked.",
+  insight:"Judas seems to be alone, the others having fled — a hint that he alone is faithful to the end.",
+  comps:[
+   {ref:"Mark 14:50",src:"book",page:23,text:"And they all forsook him, and fled."},
+   {ref:"John 18:5",src:"book",page:43,text:"Jesus saith unto them, I am he. And Judas also, which betrayed him, stood with them."}]},
+ {id:"56",ref:"58:24–26",pages:[97],sp:["judas"],key:true,
+  text:"Judas received some money, and handed him over to them.",
+  story:"And that's it. That's where the book ends.|No trial. No cross. No empty tomb. For this writer those things don't matter. Jesus is saved not IN his body but FROM his body.|Judas has done his part. The rest is silence.",
+  insight:"There is no account of Jesus' death and no resurrection — that would contradict the book's message that salvation is freedom from the flesh.",
+  comps:[
+   {ref:"Mark 14:10–11",src:"book",page:21,text:"And Judas Iscariot, one of the twelve, went unto the chief priests, to betray him unto them. And when they heard it, they were glad, and promised to give him money."},
+   {ref:"Matthew 26:14–15",src:"book",page:26,text:"Then one of the twelve, called Judas Iscariot, went unto the chief priests, And said unto them, What will ye give me, and I will deliver him unto you? And they covenanted with him for thirty pieces of silver."},
+   {ref:"Mark 14:44–45",src:"book",page:166,text:"Whomsoever I shall kiss, that same is he; take him, and lead him away safely. And as soon as he was come, he goeth straightway to him, and saith, Master, master; and kissed him."},
+   {ref:"Luke 22:48",src:"book",page:32,text:"But Jesus said unto him, Judas, betrayest thou the Son of man with a kiss?"}]},
+ {id:"57",ref:"58:27–28",pages:[97,98],sp:["narrator"],
+  text:"The Gospel of Judas.",
+  story:"In ancient books the title often came at the end, like a signature.|And look at the wording. Not “according to Judas,” like “according to Matthew.” It is the Gospel OF Judas — good news ABOUT Judas. In this book, Judas is the hero.",
+  insight:"It is not the Gospel according to Judas, but the good news about Judas himself.",
+  comps:[]}
+ ]}
+];
+
+/* ---------- Judas's full story: Bible vs Gospel of Judas ---------- */
+const LIFE = [
+ {when:"Chosen",tag:"Galilee",title:"Called to be one of the Twelve",
+  tell:"Jesus walks along the Sea of Galilee choosing a small group to be his closest companions. One of them is Judas, from a family called Iscariot.|Even in the earliest list of names, the writers can't help adding a warning label: “the one who betrayed him.” Judas is never mentioned without his shadow.",
+  bible:[{ref:"Mark 3:14, 19",src:"echo",text:"And he ordained twelve, that they should be with him… And Judas Iscariot, which also betrayed him."},{ref:"Luke 6:16",src:"echo",text:"And Judas the brother of James, and Judas Iscariot, which also was the traitor."}],
+  goj:{v:"3",text:"Jesus calls twelve disciples — but Judas soon stands apart as “the thirteenth.”"}},
+ {when:"Trusted",tag:"On the road",title:"The keeper of the money bag",
+  tell:"Every group needs a treasurer, and Jesus' group had one: Judas. He carried the shared purse that paid for food and gifts to the poor.|That means Jesus trusted him. But John's Gospel, written last, adds a dark note: Judas was a thief who helped himself.",
+  bible:[{ref:"John 13:29",src:"echo",text:"For some of them thought, because Judas had the bag, that Jesus had said unto him, Buy those things that we have need of against the feast; or, that he should give something to the poor."},{ref:"John 12:6",src:"book",page:42,text:"This he said, not that he cared for the poor; but because he was a thief, and had the bag, and bare what was put therein."}],
+  goj:{v:"14",text:"No money bag here. Judas is trusted with something far more precious: the truth about who Jesus is."}},
+ {when:"Warned",tag:"Capernaum",title:"“One of you is a devil”",
+  tell:"After a hard teaching, many followers walk away. Jesus turns to the Twelve and says something chilling: one of them is a devil.|John tells us he meant Judas. From this moment, readers watch Judas with suspicion.",
+  bible:[{ref:"John 6:70–71",src:"book",page:42,text:"Have not I chosen you twelve, and one of you is a devil? He spake of Judas Iscariot the son of Simon: for he it was that should betray him, being one of the twelve."}],
+  goj:{v:"13",text:"The opposite: Judas is the ONLY one with the strength to stand before Jesus."}},
+ {when:"Bethany",tag:"Six days before Passover",title:"The perfume and the complaint",
+  tell:"A woman pours very expensive perfume over Jesus. Someone complains: “What a waste! That could have been sold for the poor!”|Who complained? In Mark it's “some” people. In Matthew it's “the disciples.” In John — the latest Gospel — it's Judas. Over time, the blame moved onto Judas's shoulders.",
+  bible:[{ref:"Mark 14:4–5",src:"book",page:21,text:"And there were some that had indignation within themselves, and said, Why was this waste of the ointment made? For it might have been sold for more than three hundred pence, and have been given to the poor."},{ref:"Matthew 26:8",src:"book",page:25,text:"But when his disciples saw it, they had indignation, saying, To what purpose is this waste?"},{ref:"John 12:4–5",src:"book",page:42,text:"Then saith one of his disciples, Judas Iscariot, Simon's son, which should betray him, Why was not this ointment sold for three hundred pence, and given to the poor?"}],
+  goj:null},
+ {when:"The deal",tag:"Jerusalem",title:"Judas goes to the chief priests",
+  tell:"Judas slips away to meet the chief priests. Why?|Mark doesn't say — money is offered only afterwards. Matthew says Judas asked, “What will you give me?” and got thirty silver coins, the price of a slave. Luke says Satan had entered him.|Each writer gives a different reason. Nobody really knows.",
+  bible:[{ref:"Mark 14:10–11",src:"book",page:21,text:"And Judas Iscariot, one of the twelve, went unto the chief priests, to betray him unto them. And when they heard it, they were glad, and promised to give him money."},{ref:"Matthew 26:14–16",src:"book",page:26,text:"What will ye give me, and I will deliver him unto you? And they covenanted with him for thirty pieces of silver. And from that time he sought opportunity to betray him."},{ref:"Luke 22:3–4",src:"book",page:30,text:"Then entered Satan into Judas surnamed Iscariot, being of the number of the twelve. And he went his way, and communed with the chief priests and captains, how he might betray him unto them."}],
+  goj:{v:"48",text:"The real reason: Jesus himself asked Judas to do it, to free his spirit from his body."}},
+ {when:"Last Supper",tag:"Upper room",title:"“One of you will betray me”",
+  tell:"At the Passover meal Jesus drops a bombshell: “One of you eating with me will betray me.”|The disciples look at each other. “Is it me?” Even Judas asks. In John's Gospel, Jesus dips a piece of bread and hands it to Judas — a gesture of friendship at the table — and that is the sign.",
+  bible:[{ref:"Mark 14:20–21",src:"book",page:20,text:"It is one of the twelve, that dippeth with me in the dish. The Son of man indeed goeth, as it is written of him: but woe to that man by whom the Son of man is betrayed! good were it for that man if he had never been born."},{ref:"Matthew 26:25",src:"echo",text:"Then Judas, which betrayed him, answered and said, Master, is it I? He said unto him, Thou hast said."},{ref:"John 13:26",src:"book",page:43,text:"He it is, to whom I shall give a sop, when I have dipped it. And when he had dipped the sop, he gave it to Judas Iscariot, the son of Simon."}],
+  goj:{v:"7",text:"The only “meal” scene: Jesus laughs at the disciples' prayer of thanks over bread."}},
+ {when:"Into the night",tag:"Upper room",title:"Satan enters — “Do it quickly”",
+  tell:"John paints the darkest picture. After Judas takes the bread, Satan enters him. Jesus says quietly, “What you are going to do, do quickly.”|Judas walks out the door. And John adds three haunting words: “it was night.”",
+  bible:[{ref:"John 13:27",src:"book",page:43,text:"And after the sop Satan entered into him. Then said Jesus unto him, That thou doest, do quickly."},{ref:"John 13:30",src:"echo",text:"He then having received the sop went immediately out: and it was night."}],
+  goj:{v:"52",text:"Light, not night: Judas lifts his eyes and walks into the shining cloud."}},
+ {when:"The arrest",tag:"Garden / guest room",title:"The kiss",
+  tell:"Judas arrives with an armed crowd. The signal is a kiss — the normal greeting between a student and his teacher. “Master!” he says, and kisses him.|In Matthew, Jesus calls him “Friend.” In Luke, Jesus asks, “Are you betraying me with a kiss?” In John there is no kiss at all — the soldiers fall to the ground when Jesus speaks.",
+  bible:[{ref:"Mark 14:44–45",src:"book",page:23,text:"Whomsoever I shall kiss, that same is he; take him, and lead him away safely. And as soon as he was come, he goeth straightway to him, and saith, Master, master; and kissed him."},{ref:"Matthew 26:50",src:"echo",text:"And Jesus said unto him, Friend, wherefore art thou come? Then came they, and laid hands on Jesus, and took him."},{ref:"Luke 22:48",src:"book",page:32,text:"But Jesus said unto him, Judas, betrayest thou the Son of man with a kiss?"},{ref:"John 18:5–6",src:"book",page:43,text:"And Judas also, which betrayed him, stood with them. As soon then as he had said unto them, I am he, they went backward, and fell to the ground."}],
+  goj:{v:"56",text:"No kiss, no crowd, no garden. Judas quietly takes money and hands Jesus over in a guest room."}},
+ {when:"Regret",tag:"The Temple",title:"Remorse and the thirty coins",
+  tell:"Only Matthew tells us what happened next. When Judas sees that Jesus has been condemned, he is crushed with guilt. He runs back to the priests: “I have sinned — I betrayed an innocent man!”|They shrug: “That's your problem.” He throws the coins onto the Temple floor.|Why would he regret it — unless he never expected Jesus to die?",
+  bible:[{ref:"Matthew 27:3–4",src:"book",page:27,text:"Then Judas, which had betrayed him, when he saw that he was condemned, repented himself, and brought again the thirty pieces of silver… Saying, I have sinned in that I have betrayed the innocent blood. And they said, What is that to us? see thou to that."}],
+  goj:null},
+ {when:"Death",tag:"Field of Blood",title:"Three different deaths",
+  tell:"How did Judas die? The ancient writers don't agree.|Matthew: he hanged himself, and the priests used the coins to buy a potter's field. Acts: Judas bought a field himself, fell headlong and burst open. Papias, a Christian writer of the early 100s, says his body swelled so hugely he could not pass where a wagon could.|In the Gospel of Judas, he dreams of being stoned by the other disciples.",
+  bible:[{ref:"Matthew 27:5",src:"book",page:27,text:"And he cast down the pieces of silver in the temple, and departed, and went and hanged himself."},{ref:"Acts 1:18–19",src:"book",page:38,text:"Now this man purchased a field with the reward of iniquity; and falling headlong, he burst asunder in the midst, and all his bowels gushed out… that field is called… Aceldama, that is to say, The field of blood."}],
+  goj:{v:"31",text:"Judas sees himself stoned to death by the Twelve — then welcomed into a great house."}},
+ {when:"Replaced",tag:"Jerusalem",title:"Matthias takes his seat",
+  tell:"After Jesus has gone, the remaining eleven feel the empty chair. They pray, draw lots, and the lot falls on Matthias. The circle is twelve again.",
+  bible:[{ref:"Acts 1:26",src:"book",page:38,text:"And they gave forth their lots; and the lot fell upon Matthias; and he was numbered with the eleven apostles."}],
+  goj:{v:"16",text:"Jesus predicted it — and says they did it to stay “complete with their god.”"}},
+ {when:"Remembered",tag:"Through the centuries",title:"The most hated name — and a surprise",
+  tell:"For centuries preachers made Judas the symbol of everything evil. Sadly, some church leaders even used him to stir up hatred against Jewish people — a terrible misuse of the story.|Then, in the 1970s, a forgotten book came out of the Egyptian sand with a completely different Judas: the hero.",
+  bible:[],
+  goj:{v:"51",text:"“The star that leads the way is your star.” Judas becomes the guide for all who will be saved."}}
+];
+
+/* ---------- Judas and Jesus: the relationship ---------- */
+const BOND = [
+ {theme:"Chosen to be close",bibleN:80,gojN:95,
+  tell:"Jesus did not meet Judas by accident. He chose him — personally — to be “with him.” For months, maybe years, they walked the same roads, slept under the same stars and ate from the same pot.",
+  bible:{ref:"Mark 3:14",src:"echo",text:"And he ordained twelve, that they should be with him, and that he might send them forth to preach."},
+  goj:{v:"15",text:"Jesus takes Judas aside, alone, to teach him the mysteries of the kingdom."}},
+ {theme:"Trusted friend",bibleN:75,gojN:100,
+  tell:"Judas held the money. He sat close enough at supper to dip bread in the same bowl as Jesus. John's Gospel applies an old psalm to him: “my own close friend, who ate my bread.” That is what makes the story so painful — the betrayer was a friend.",
+  bible:{ref:"Psalm 41:9",src:"book",page:27,text:"Yea, mine own familiar friend, in whom I trusted, which did eat of my bread, hath lifted up his heel against me."},
+  goj:{v:"14",text:"Judas is the one who truly knows Jesus: “I know who you are and where you came from.”"}},
+ {theme:"Jesus knew",bibleN:60,gojN:100,
+  tell:"In every version, Jesus is not surprised. He knows what Judas will do. In John he even says, “Do it quickly.” In the Gospel of Judas, Jesus goes further: he asks Judas to do it.",
+  bible:{ref:"John 6:64",src:"echo",text:"For Jesus knew from the beginning who they were that believed not, and who should betray him."},
+  goj:{v:"48",text:"“You will sacrifice the human body that I am wearing.” Jesus' own plan."}},
+ {theme:"Teacher and student",bibleN:50,gojN:90,
+  tell:"Judas calls Jesus “Rabbi” — teacher — even at the moment of the kiss. In the Gospel of Judas, the teacher gently teases his eager student (“why are you trying so hard?”) and gives him private lessons no one else hears.",
+  bible:{ref:"Matthew 26:49",src:"echo",text:"And forthwith he came to Jesus, and said, Hail, master; and kissed him."},
+  goj:{v:"30",text:"Jesus laughs kindly and calls Judas “the thirteenth spirit.”"}},
+ {theme:"“Friend” at the end",bibleN:30,gojN:100,
+  tell:"At the arrest Jesus does not curse Judas. In Matthew he calls him “Friend.” Whether it is said with sadness or irony, the word stands. In the Gospel of Judas, Jesus' last words to Judas are a song of praise.",
+  bible:{ref:"Matthew 26:50",src:"echo",text:"And Jesus said unto him, Friend, wherefore art thou come?"},
+  goj:{v:"49",text:"“Your star shines brightly…” — Jesus praises his beloved disciple."}},
+ {theme:"Broken or fulfilled?",bibleN:5,gojN:100,
+  tell:"In the Bible the relationship ends in tragedy: “It would have been better for that man if he had never been born.” In the Gospel of Judas it ends in triumph: Judas walks into the light. Same two people, same night — two completely different stories.",
+  bible:{ref:"Mark 14:21",src:"book",page:138,text:"Woe to that man by whom the Son of man is betrayed! good were it for that man if he had never been born."},
+  goj:{v:"52",text:"Judas lifts his eyes, sees the shining cloud, and enters it."}}
+];
+
+/* ---------- portraits ---------- */
+const PORTRAITS = [
+ {src:"Mark",date:"about 65–70 CE",pages:[17,23],tone:"Mysterious",
+  motive:"No reason given. Money is promised only after he offers (14:10–11).",
+  act:"Leads the crowd; identifies Jesus with a kiss; says take him away “securely / safely” (14:44).",
+  fate:"Disappears from the story. Jesus: better he had never been born (14:21).",key:"Mark 14:10–11, 21, 44"},
+ {src:"Matthew",date:"about 80–85 CE",pages:[24,29],tone:"Greedy, then sorry",
+  motive:"Money: he asks “What will you give me?” — thirty silver coins, the price of a slave (26:15).",
+  act:"The kiss, as in Mark. Jesus calls him “Friend.”",
+  fate:"Regrets it, throws the silver in the Temple, hangs himself; priests buy the Field of Blood (27:3–10).",key:"Matthew 26:14–16, 27:3–10"},
+ {src:"Luke & Acts",date:"about 80–85 CE",pages:[29,38],tone:"Taken over by Satan",
+  motive:"Satan enters Judas (Luke 22:3).",
+  act:"Jesus seems to stop the kiss: “Betrayest thou… with a kiss?” (22:48).",
+  fate:"Buys a field, falls headlong and bursts open; Matthias replaces him (Acts 1:18–26).",key:"Luke 22:3, 48; Acts 1:16–26"},
+ {src:"John",date:"about 90–95 CE",pages:[39,43],tone:"A devil and a thief",
+  motive:"“One of you is a devil” (6:70); a thief with the money bag (12:6); Satan enters him (13:27).",
+  act:"No kiss. Soldiers fall down when Jesus says “I am he” (18:4–6).",
+  fate:"Not told.",key:"John 6:70–71, 12:4–6, 13:27, 18:2–6"},
+ {src:"Papias",date:"early 100s CE",pages:[44,46],tone:"A monster",
+  motive:"—",act:"—",
+  fate:"His body swells horribly; he dies on his own land, which smells for generations.",key:"Papias fragment, quoted by later writers"},
+ {src:"Gospel of Judas",date:"written about 140–160 CE; copy about 280 CE",pages:[85,98],tone:"The hero",
+  motive:"Obedience: Jesus asks him to free his spirit from the body.",
+  act:"Hands Jesus over in a guest room for money.",
+  fate:"Will be stoned and cursed — but rises and enters the shining cloud.",key:"Gospel of Judas 56:17–21, 57:21–26, 58:24–26"}
+];
+
+/* ---------- history of the manuscript ---------- */
+const HISTORY = [
+ {when:"About 30 CE",title:"The last Passover",pages:[164],
+  tell:"In Jerusalem, during the busy Passover festival, Jesus of Nazareth is arrested and crucified by the Romans. One of his twelve followers, Judas Iscariot, helped the authorities. That is the one fact every source agrees on."},
+ {when:"50s CE",title:"Paul writes — but never names Judas",pages:[123,125],
+  tell:"The apostle Paul, our earliest Christian writer, mentions “the night he was handed over” — but never says who did it. Judas does not appear in his letters at all."},
+ {when:"65–95 CE",title:"The four Gospels",pages:[13,35],
+  tell:"Mark, Matthew, Luke and John are written. Each tells Judas's story a little differently — and the later the Gospel, the darker Judas looks."},
+ {when:"About 140–160 CE",title:"The Gospel of Judas is written",pages:[3],
+  tell:"A group of Christians called Gnostics — people who believed that secret knowledge saves the soul — write a Gospel in Greek with a shocking hero: Judas."},
+ {when:"About 180 CE",title:"A bishop sounds the alarm",pages:[62,63],
+  tell:"Irenaeus, a bishop in Lyon (in today's France), writes a five-volume attack on “heresies.” He mentions a group that reads a “Gospel of Judas,” in which Judas alone knew the truth. For 1,800 years, this short mention was all anyone knew about the book."},
+ {when:"About 280 CE",title:"An Egyptian copy is made",pages:[8,82],
+  tell:"Someone in Egypt translates the Greek Gospel into Coptic, the language of Egyptian Christians, and copies it into a papyrus book. Carbon-14 testing later dated the copy to around 280 CE, give or take sixty years."},
+ {when:"Centuries",title:"Buried in a tomb",pages:[70,71],
+  tell:"The book is placed in a limestone box inside a cave tomb near the cliffs of Jebel Qarara, in Al Minya province, Middle Egypt — about 120 miles south of Cairo. In the dry desert air it survives untouched for some 1,600 years."},
+ {when:"1978",title:"Farmers find the box",pages:[70,71],
+  tell:"Local farmers exploring the cave find baskets, glass flasks, human remains — and two limestone boxes holding four ancient books. They cannot read them. They sell them to a local trader for a small sum."},
+ {when:"Late 1970s",title:"A dealer dreams of millions",pages:[71,72],
+  tell:"A Cairo antiquities dealer (known by the false name “Hanna”) buys the books for about $2,000 and decides they are worth $3 million — without knowing what is in them."},
+ {when:"1979–1982",title:"Stolen — and returned",pages:[73],
+  tell:"Thieves break into Hanna's apartment near Cairo and steal everything, including the books. Three years later they mysteriously reappear in Geneva, Switzerland, and are returned to him."},
+ {when:"15 May 1983",title:"A few minutes in a Geneva hotel",pages:[73,74,75],
+  tell:"Three scholars are allowed to look at the books for just minutes, with no photos or notes. A young expert, Stephen Emmel, notices a conversation between Jesus and someone called “Judas” — but assumes it is Judas Thomas. They offer $300,000; Hanna feels insulted and walks away."},
+ {when:"1984–2000",title:"Sixteen years in a bank box",pages:[75],
+  tell:"Unable to sell, Hanna locks the books in a safe-deposit box at a bank in a shopping strip on Long Island, New York — and goes home. For sixteen damp American summers the fragile papyrus slowly rots."},
+ {when:"3 April 2000",title:"The box is opened",pages:[76],
+  tell:"Antiquities dealer Frieda Tchacos Nussberger buys the books and opens the box with a locksmith. She is shocked: the pages are crumbling."},
+ {when:"2000",title:"Recognised at Yale",pages:[76,77],
+  tell:"At Yale University, Coptic expert Bentley Layton finally identifies the text for what it is: the long-lost Gospel of Judas. Yale decides not to buy it."},
+ {when:"Sept 2000 – Feb 2001",title:"The freezer disaster",pages:[77,78],
+  tell:"A dealer in Ohio agrees to buy the books for $2.5 million with post-dated cheques — and puts them in a deep freezer “to protect them.” It is a terrible mistake: the frozen water breaks the papyrus fibres and darkens the ink. The deal collapses and the books are recovered in February 2001."},
+ {when:"24 July 2001",title:"“A case apparently without hope”",pages:[79],
+  tell:"The Maecenas Foundation in Switzerland takes charge. Coptic scholar Rodolphe Kasser sees a heap of broken, blackened scraps at the bottom of a cardboard box and calls it the most damaged papyrus of his career."},
+ {when:"2001–2005",title:"The great jigsaw puzzle",pages:[79,80],
+  tell:"Restorer Florence Darbre places every page and every crumb under glass and photographs them. Piece by piece, matching ink strokes and the grain of the papyrus, the team rebuilds the book. Gregor Wurst helps match fragments by computer. They discover the book holds four texts, not three."},
+ {when:"2004",title:"Announced to scholars",pages:[80,81,82],
+  tell:"At an international meeting of Coptic scholars in Paris, Kasser announces the discovery — but keeps the contents secret."},
+ {when:"Dec 2004 – 2005",title:"Is it real?",pages:[1,2,6,7,8],
+  tell:"National Geographic gathers experts to check the book. A small sample is carbon-dated; the result points to the late 200s CE. The book is genuine."},
+ {when:"April 2006",title:"The world reads it",pages:[82],
+  tell:"The restored text and an English translation are published. Headlines around the world announce a Gospel that makes Judas the hero."},
+ {when:"Future",title:"Going home to Egypt",pages:[3,82],
+  tell:"The owners promised that, once restored and published, the book would be returned to a public institution in Egypt, where it was found."}
+];
+const RESTORE = [
+ "Protect: every page and every tiny crumb was placed between sheets of glass so it could not break further.",
+ "Photograph: everything was photographed so experts could study it without touching it.",
+ "Un-shuffle: a dealer had mixed up the torn tops and bottoms of the pages. They had to be paired again.",
+ "Match the ink: if a crumb completed a letter or word across a gap, it belonged there.",
+ "Match the grain: papyrus has fibres like wood grain — matching the pattern showed where pieces fit.",
+ "Use computers: digital photos let scholars test fragment positions on screen.",
+ "Read and translate: the Coptic text was transcribed and translated, with missing words marked in [brackets].",
+ "Accept the gaps: about 10–15% is lost for ever. Scholars can only guess what was there."
+];
+
+const GLOSSARY = [
+ {term:"Gnosis / Gnostics",pages:[57,89,99],def:"Greek for “knowledge.” Early Christian groups who taught that you are saved by secret knowledge of where your soul came from."},
+ {term:"Great Invisible Spirit",pages:[93,94],def:"The one true God, beyond every name and every thought; the source of everything heavenly."},
+ {term:"Barbelo",pages:[87,90],def:"A high heavenly being, the “mother of all.” Judas says Jesus comes from her realm."},
+ {term:"Aeons",pages:[87,88],def:"Heavenly beings or realms that together make up the “Fullness” (Pleroma) of heaven."},
+ {term:"The shining cloud",pages:[94,96],def:"God making himself visible. Judas enters it at the climax."},
+ {term:"Autogenes (Self-Generated)",pages:[94],def:"The first angel, made by God's word alone."},
+ {term:"Adamas",pages:[94],def:"The heavenly blueprint of humanity, after whom Adam is modelled."},
+ {term:"Family of Seth",pages:[94],def:"The undying, spiritual people who come to earth and return to heaven — the “holy generation.”"},
+ {term:"Sophia",pages:[92],def:"“Wisdom” — a heavenly being whose mistake led to the making of this world."},
+ {term:"El",pages:[94,95],def:"An Old Testament name of God; here a lower being who makes angels to rule chaos."},
+ {term:"Nebro / Yaldabaoth",pages:[95],def:"“Rebel” — the fiery, blood-stained maker of this world."},
+ {term:"Saklas",pages:[95],def:"“Fool” in Aramaic. Says “Let us make a human…”; his rule has a time limit."},
+ {term:"Michael and Gabriel",pages:[95],def:"Angels who give spirits: Michael lends a temporary spirit; Gabriel gives spirit and undying soul."},
+ {term:"The thirteenth",pages:[92,93],def:"Judas's title: outside the Twelve, a superior spirit (daimon), not an evil demon."},
+ {term:"Irenaeus",pages:[62,63],def:"Bishop who around 180 CE first mentioned a “Gospel of Judas,” used by a group he called Cainites."},
+ {term:"Codex Tchacos",pages:[3,82],def:"The papyrus book (about 280 CE, Coptic) that contains the Gospel of Judas; named after its owner."}
+];
+
+/* ---------- Gnostics vs Church ----------
+   yt = seconds into the lecture video */
+const LECTURE = "https://www.youtube.com/watch?v=qIXwSjyxe88";
+const GQ = [
+ {q:"Who am I?",a:"A spark of heaven, not just a body."},
+ {q:"Where did I come from?",a:"From the world of light above."},
+ {q:"How did I get here?",a:"Trapped in a body by lesser gods."},
+ {q:"How do I get back?",a:"By secret knowledge brought by a Saviour."}
+];
+const LADDER = [
+ {lv:"1",zone:"heaven",name:"The Unknowable God",tag:"Also called the Monad, “the One,” or the Great Invisible Spirit",
+  tell:"At the very top is a God so great, so pure and so spiritual that no one can understand him. He has no name. Not even angels have seen him. He did not make our world — he is far above it.",
+  g:"The true God is hidden and unknowable — and he did NOT create this world.",
+  c:"There is one God, who made heaven and earth, and who has made himself known — in the Scriptures and in Jesus.",
+  goj:"35",yt:1410,pages:[60,93]},
+ {lv:"2",zone:"heaven",name:"The Fullness (Pleroma)",tag:"A heavenly family of divine beings called aeons",
+  tell:"From the hidden God flow other divine beings, often in pairs, like light shining out from the sun. They have names like Truth, Foreknowledge, Christ and Wisdom. The very first is Barbelo, the “mother of all.” Together they make up the “Fullness” — heaven itself.",
+  g:"Heaven is full of divine beings who flowed out of God.",
+  c:"There is only one God (Father, Son and Holy Spirit). Angels are created servants, not pieces of God.",
+  goj:"14",yt:1455,pages:[60,104]},
+ {lv:"3",zone:"heaven",boundary:true,name:"The Fall of Wisdom (Sophia)",tag:"Something goes wrong in heaven",
+  tell:"One of these beings — Sophia, “Wisdom” — acts on her own, without her partner. She falls (or is pushed) out of the Fullness. Outside heaven she gives birth to imperfect beings. This heavenly accident is the beginning of all our troubles.",
+  g:"The first “fall” happened in heaven, to a divine being.",
+  c:"The fall happened on earth: Adam and Eve disobeyed God. Sin, not a heavenly accident, is the problem.",
+  goj:"29",yt:1500,pages:[92]},
+ {lv:"4",zone:"middle",name:"The Lesser Creator (Demiurge)",tag:"Yaldabaoth, Saklas (“Fool”), Samael (“blind god”) — and his rulers, the archons",
+  tell:"Sophia's flawed child is the “Demiurge,” the craftsman. He is ignorant: he thinks he is the only god there is. With his helpers, the archons (rulers of the planets and stars), he builds our world. Some Gnostics said he was just foolish; others said he was evil. Many identified him with the God of the Old Testament.",
+  g:"Our world was made by a lower, ignorant god — “a bloodthirsty rebel and a fool.”",
+  c:"The God who made the world is the true, good God, the Father of Jesus.",
+  goj:"41",yt:2343,pages:[60,95]},
+ {lv:"5",zone:"earth",name:"The Material World",tag:"Chaos — a beautiful-looking prison",
+  tell:"Hurricanes, earthquakes, famine, war, injustice — Gnostics asked: could the perfect God really have made a place like this? Their answer: no. This world is a cosmic disaster, and some of us don't really belong here.",
+  g:"The world is a mistake and a trap.",
+  c:"God made the world and called it “very good.” It is spoiled by sin but will be renewed.",
+  goj:"39",yt:400,pages:[60,94]},
+ {lv:"6",zone:"earth",name:"You: Body and Spark",tag:"A divine spark hidden in a body of flesh",
+  tell:"The lower gods shaped human bodies — and trapped sparks of the divine inside some of them. Some Gnostics spoke of three kinds of people: “fleshly” people who cannot be saved, “soul” people who are partly awake, and “spiritual” people who carry the spark and will return home.",
+  g:"Your body is a prison; only the hidden spark is the real you.",
+  c:"The whole person — body and soul — is made in God's image, and the body will be raised.",
+  goj:"12",yt:1500,pages:[60,95]},
+ {lv:"↑",zone:"heaven",name:"The Rescue: a Saviour Brings Knowledge",tag:"Christ comes down; the spark climbs back up",
+  tell:"You cannot find the way home by looking around this world, because the truth is not here. A Saviour must come down from the Fullness to tell the sparks who they are. For Christian Gnostics, that Saviour is Christ. When you receive this secret knowledge, your spark is set free and climbs back up, past the rulers of the stars, to its true home.",
+  g:"You are saved by secret knowledge (gnosis) of who you are.",
+  c:"You are saved by faith in Jesus' death and resurrection, offered openly to everyone.",
+  goj:"52",yt:1627,pages:[60,89]}
+];
+const VS = [
+ {t:"How many gods?",c:"One God, the creator of all things.",g:"One unknowable God, plus a whole heaven of divine beings — and a lower creator-god.",goj:"35",yt:2640,pages:[60]},
+ {t:"Who made the world?",c:"The one true God, who is good.",g:"A lower, ignorant or even evil god — not the true God.",goj:"41",yt:2700,pages:[60]},
+ {t:"Is the world good?",c:"Yes — God's good creation, though damaged by sin.",g:"No — a cosmic disaster, a prison for the soul.",goj:"39",yt:400,pages:[60]},
+ {t:"What are humans?",c:"Made in the image of God, body and soul.",g:"Made by lower gods in their image; some carry a hidden divine spark.",goj:"42",yt:2730,pages:[60]},
+ {t:"Who is Jesus?",c:"The Son of the God who created the world; truly God and truly human.",g:"A heavenly being from the Fullness, not the son of the creator-god. Some said his body only seemed real.",goj:"14",yt:2750,pages:[60,108]},
+ {t:"How are we saved?",c:"By faith in Jesus' death and resurrection.",g:"By secret knowledge of who you really are and where you came from.",goj:"44",yt:2760,pages:[60]},
+ {t:"What about the body?",c:"It will be raised from the dead, renewed.",g:"It is the problem — the soul must escape it. Bodily resurrection is the wrong goal.",goj:"48",yt:2460,pages:[60,97]},
+ {t:"Who can know the truth?",c:"Everyone — the message is preached openly.",g:"Only insiders who have the spark; the truth is secret.",goj:"1",yt:1590,pages:[89]},
+ {t:"Who has authority?",c:"The apostles, and the bishops who succeeded them, one after another.",g:"Those who received secret revelation. The apostles never understood Jesus.",goj:"23",yt:2775,pages:[91,136]},
+ {t:"What about Judas?",c:"The worst of all — the traitor.",g:"(In the Gospel of Judas) The only disciple who truly understood Jesus.",goj:"48",yt:2930,pages:[88]},
+ {t:"The Old Testament God?",c:"The same God as the Father of Jesus; the Old Testament is Scripture.",g:"Often identified with the lower creator. One group even honoured the Bible's “villains” and broke its laws on purpose.",goj:"40",yt:546,pages:[62,63]},
+ {t:"How should we live?",c:"Keep God's commandments in love.",g:"Mostly strict self-denial (food, sex) — despite rumours spread by opponents that Gnostics were immoral.",goj:"30",yt:null,pages:[61]},
+ {t:"Which books?",c:"Four Gospels and, in time, the New Testament.",g:"Many secret gospels and revelations — Thomas, Philip, Mary, the Secret Book of John, Judas…",goj:"57",yt:1266,pages:[57,86]}
+];
+const QUIZ = [
+ {s:"This world was made by a lower, foolish god.",a:"g",why:"Gnostics blamed a lesser creator (Saklas, “Fool”)."},
+ {s:"God created the world, and it was very good.",a:"c",why:"Genesis 1:31 — the Church's view of creation."},
+ {s:"You are saved by faith in Jesus' death and resurrection.",a:"c",why:"The centre of the Church's message."},
+ {s:"You are saved by knowing who you really are and where you came from.",a:"g",why:"That knowledge is “gnosis.”"},
+ {s:"The body will be raised from the dead.",a:"c",why:"Bodily resurrection is a core creed of the Church."},
+ {s:"The body is a prison the soul must escape.",a:"g",why:"For Gnostics, salvation is FROM the body."},
+ {s:"The bishops carry on the true teaching of the apostles.",a:"c",why:"“Apostolic succession” — the Church's chain of authority."},
+ {s:"The twelve apostles never understood Jesus.",a:"g",why:"The Gospel of Judas shows them serving the wrong god."},
+ {s:"Jesus came down from a higher heaven called the Fullness.",a:"g",why:"The Pleroma — not the creator's world."},
+ {s:"Jesus is the Son of the God who made heaven and earth.",a:"c",why:"The Church's confession of faith."},
+ {s:"Judas was the only disciple who knew who Jesus was.",a:"g",why:"The message of the Gospel of Judas."},
+ {s:"The truth is a secret meant only for insiders.",a:"g",why:"Gnostic knowledge was hidden — “esoteric.”"}
+];
+const WORDS = [
+ {w:"Gnosis",d:"Greek for “knowledge” — personal, inner knowledge of your divine origin. Gnostics were “the people in the know.”",yt:1266},
+ {w:"Orthodoxy",d:"“Right belief.” Historians use it for the side that won the early debates — not to say who was right.",yt:2520},
+ {w:"Heresy",d:"From a Greek word for “choice.” The side that lost; those who chose another belief.",yt:2520},
+ {w:"Heresy hunter",d:"A church writer who attacked “false” teachings — like Irenaeus around 180 CE.",yt:365},
+ {w:"Pleroma",d:"“Fullness” — the heavenly realm filled with divine beings.",yt:1455},
+ {w:"Aeon",d:"A divine being (or realm) that flowed out from the hidden God, often in pairs.",yt:1455},
+ {w:"Demiurge",d:"“Craftsman” — the lesser god who made the material world.",yt:null},
+ {w:"Archons",d:"“Rulers” — the Demiurge's helpers who rule the planets and block the soul's way home.",yt:null},
+ {w:"Divine spark",d:"The piece of heaven trapped inside some humans.",yt:1500},
+ {w:"Docetism",d:"From “to seem”: the idea that Jesus only seemed to have a real body.",yt:null},
+ {w:"Apostolic succession",d:"The Church's chain of leaders: Jesus → apostles → bishops → their successors.",yt:2775},
+ {w:"Esoteric",d:"Secret, for insiders only — the opposite of public teaching.",yt:1590}
+];
+const GROUPS = [
+ {n:"Simon Magus",dt:"1st century",d:"A magician in Acts 8. Irenaeus called him the father of all heresies."},
+ {n:"Cerinthus",dt:"about 100 CE",d:"Taught that the heavenly Christ came upon the man Jesus and left before the cross."},
+ {n:"Basilides",dt:"2nd century, Alexandria",d:"Teacher in Egypt; his followers lasted into the 300s."},
+ {n:"Valentinus",dt:"about 100–180 CE",d:"Brilliant teacher in Rome — nearly became its bishop. The most influential Gnostic school."},
+ {n:"Marcion",dt:"about 150 CE, Rome",d:"Rejected the Old Testament God and made his own short Bible. Some scholars don't call him a Gnostic."},
+ {n:"Sethians",dt:"2nd–3rd century",d:"Saw themselves as the spiritual children of Seth. The Gospel of Judas is closest to this group."},
+ {n:"Cainites",dt:"2nd century (per Irenaeus)",d:"Said to honour Cain, Sodom — and Judas. Irenaeus says they used a Gospel of Judas."},
+ {n:"Mani (Manichaeism)",dt:"216–276 CE",d:"Founded a world religion of light against darkness, from Persia to China."},
+ {n:"Bogomils & Cathars",dt:"10th–13th century",d:"Medieval movements with Gnostic-like ideas; the Cathars were crushed in the Albigensian Crusade (1209–1229)."},
+ {n:"Mandaeans",dt:"still today",d:"A small Gnostic religion that honours John the Baptist, mainly in Iraq and Iran."}
+];
+const FATHERS = [
+ {n:"Justin Martyr",dt:"died about 165 CE",d:"Wrote against Simon Magus and Marcion."},
+ {n:"Irenaeus of Lyon",dt:"about 180–185 CE",d:"Five books Against Heresies — our first report of a Gospel of Judas."},
+ {n:"Hippolytus of Rome",dt:"170–235 CE",d:"Refutation of All Heresies — describes about 33 groups now called Gnostic."},
+ {n:"Tertullian",dt:"about 155–230 CE",d:"Wrote against the Valentinians and against Marcion."},
+ {n:"Epiphanius",dt:"4th century",d:"The Medicine Chest — a huge catalogue of 80 heresies."}
+];
+const DISCOVERIES = [
+ {n:"Before 1945",d:"Almost everything known about Gnostics came from their enemies — the heresy hunters.",pages:[57]},
+ {n:"Nag Hammadi, 1945",d:"A farmer in Upper Egypt digs up a sealed jar with twelve (plus part of a thirteenth) books: 52 writings, including the Gospel of Thomas and the Secret Book of John. Finally the Gnostics could speak for themselves.",pages:[57,70]},
+ {n:"Codex Tchacos, 1978",d:"Found in a cave tomb in Middle Egypt: the Gospel of Judas, published in 2006.",pages:[70]},
+ {n:"Today's debate",d:"Some scholars (e.g. Michael Williams in 1996, and Karen King) argue “Gnosticism” is a modern label that lumps very different groups together. The word itself was only coined in the 1600s.",pages:[99,103]}
+];
+
+const FACTS = [
+ {k:"Language",v:"Coptic, translated from Greek",p:3},
+ {k:"First written",v:"About 140–160 CE",p:3},
+ {k:"Surviving copy",v:"About 280 CE (carbon-14)",p:8},
+ {k:"First mentioned",v:"By Irenaeus, about 180 CE",p:63},
+ {k:"Found",v:"1978, Al Minya, Egypt",p:70},
+ {k:"Missing text",v:"About 10–15%",p:86},
+ {k:"Jesus laughs",v:"4 times (never in the Bible)",p:89},
+ {k:"A historian's view",v:"Judas may have revealed Jesus' private claim to be the coming king",p:164}
+];
+</script>
+
+<script>
+(function(){
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const store={get(k,d){try{const v=localStorage.getItem('goj:'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('goj:'+k,JSON.stringify(v))}catch(e){}}};
+let HL=store.get('hl',{}), NOTES=store.get('notes',{}), CHL=store.get('chl',{});
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const paras=s=>s.split('|').map(p=>`<p>${esc(p)}</p>`).join('');
+function pgLink(){ return ""; }
+function trPage(ref){ const m=String(ref).match(/^(\d+)(?::(\d+))?/); if(!m) return 1; const P=+m[1], L=+(m[2]||1); let pg=1; TR_BREAKS.forEach(b=>{ if(P>b[0]||(P===b[0]&&L>=b[1])) pg=b[2]; }); return pg; }
+function trLink(ref,label){ const n=trPage(ref); return `<a class="pg tr" href="${TR_PDF}#page=${n}" target="_blank" rel="noopener" title="Open the full English translation (PDF page ${n})">${label||"📄 Translation p."+n}</a>`; }
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),1600);}
+
+/* Bible links: Bible Gateway + Sajeeva Vahini (Telugu) */
+const SLUG={psalm:'psalms'};
+function bibleLinks(ref){
+  const m=ref.match(/^((?:[123] )?[A-Z][a-z]+)\s+(\d+):(\d+)/); if(!m) return '';
+  const book=m[1], ch=m[2], vs=m[3];
+  const slug=(SLUG[book.toLowerCase()]||book.toLowerCase()).replace(/ /g,'-');
+  const q=ref.replace(/–/g,'-').replace(/,\s+/g,',');
+  return `<span class="links"><a href="https://www.biblegateway.com/passage/?search=${encodeURIComponent(q)}&version=KJV" target="_blank" rel="noopener">Bible Gateway ↗</a><a href="https://www.sajeevavahini.com/mobile-bible/telugu-bible-bsi/${slug}/${ch}/${vs}" target="_blank" rel="noopener">Sajeeva Vahini (తెలుగు) ↗</a></span>`;
+}
+function compHTML(c,key){
+  const on=CHL[key]?' hl':'';
+  const badge=c.src==='book'?`<span class="badge book">Key parallel</span>`:`<span class="badge echo">Related verse</span>`;
+  return `<div class="comp${on}" data-ck="${key}"><div class="ch"><b>${esc(c.ref)}</b>${badge}<button class="chl" data-chl title="Highlight this verse">🖍</button></div><q>${esc(c.text)}</q>${bibleLinks(c.ref)}</div>`;
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-chl]'); if(!b) return;
+  const box=b.closest('[data-ck]'); const k=box.dataset.ck;
+  if(CHL[k]) delete CHL[k]; else CHL[k]=1; store.set('chl',CHL);
+  $$(`[data-ck="${CSS.escape(k)}"]`).forEach(x=>x.classList.toggle('hl',!!CHL[k]));
+  toast(CHL[k]?'Verse highlighted':'Highlight removed');
+});
+
+/* theme & font */
+const root=document.documentElement;
+let theme=store.get('theme',null); if(theme) root.dataset.theme=theme;
+$('#theme').onclick=()=>{const dark=theme? theme==='dark' : matchMedia('(prefers-color-scheme: dark)').matches; theme=dark?'light':'dark'; root.dataset.theme=theme; store.set('theme',theme);};
+let fs=store.get('fs',1); root.style.setProperty('--fs',fs);
+$('#fsUp').onclick=()=>{fs=Math.min(1.4,+(fs+.1).toFixed(2));root.style.setProperty('--fs',fs);store.set('fs',fs)};
+$('#fsDown').onclick=()=>{fs=Math.max(.8,+(fs-.1).toFixed(2));root.style.setProperty('--fs',fs);store.set('fs',fs)};
+
+/* tabs */
+function showTab(v){ $$('#tabs button').forEach(x=>x.classList.toggle('on',x.dataset.v===v)); $$('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v)); window.scrollTo(0,0); }
+$$('#tabs button').forEach(b=>b.onclick=()=>showTab(b.dataset.v));
+function gotoVerse(id){ showTab('read'); const el=document.getElementById('v'+id); if(el){ el.hidden=false; el.closest('.chapter').hidden=false; el.classList.add('open'); setTimeout(()=>el.scrollIntoView({behavior:'smooth',block:'center'}),60);} }
+document.addEventListener('click',e=>{ const a=e.target.closest('[data-goto]'); if(a){e.preventDefault();gotoVerse(a.dataset.goto);} });
+
+/* ===== reader ===== */
+const ALL=[]; CHAPTERS.forEach(c=>c.verses.forEach(v=>{v.ch=c;v.jd=v.sp.includes('judas');ALL.push(v)}));
+const WHO={judas:'Judas',jesus:'Jesus',disciples:'Disciples',narrator:'Narrator'};
+function verseHTML(v){
+  const hl=HL[v.id]||'';
+  return `<article class="verse ${v.key?'key':''} ${v.lost?'lost':''} ${v.jd?'jd':''} ${hl?'hl-'+hl:''}" id="v${v.id}" data-id="${v.id}">
+   <div class="vrow">
+    <div class="vref"><span class="ref notranslate" translate="no">${esc(v.ref)}</span><div class="spk">${v.sp.map(s=>`<span class="who ${s}">${WHO[s]}</span>`).join('')}</div><div>${v.lost&&/^\[/.test(v.text)?'':trLink(v.ref)}</div></div>
+    <div class="vtext" data-toggle>${v.key?'<span class="keytag">★ Key verse</span>':''}${esc(v.text)}</div>
+    <div class="vact">
+     <button data-speak title="Read aloud">🔊</button>
+     <span class="hlwrap"><button data-hl title="Highlight">🖍</button>
+      <span class="hlpick"><span data-c="gold" style="background:var(--hl-gold)" title="Gold"></span><span data-c="green" style="background:var(--hl-green)" title="Green"></span><span data-c="rose" style="background:var(--hl-rose)" title="Rose"></span><span data-c="" style="background:var(--panel)" title="Clear">✕</span></span></span>
+     <button data-toggle title="Show the story"><span class="chev">⌄</span></button>
+    </div>
+   </div>
+   <div class="vbody">
+    <div class="sec"><h4>The story</h4><div class="story">${paras(v.story)}</div></div>
+    <div class="sec"><h4>Why it matters</h4><div class="insight">${esc(v.insight)}</div></div>
+    ${v.comps.length?`<div class="sec"><h4>Compare with the Bible</h4><div class="comps">${v.comps.map((c,i)=>compHTML(c,'v'+v.id+':'+i)).join('')}</div></div>`:''}
+    <div class="sec"><h4>My presenter note</h4><textarea class="note" data-note placeholder="Add a note for your talk (saved in this browser)">${esc(NOTES[v.id]||'')}</textarea></div>
+   </div>
+  </article>`;
+}
+$('#main').innerHTML=CHAPTERS.map(c=>`<section class="chapter" id="${c.id}">
+  <div class="ch-head"><div class="ch-num notranslate" translate="no">${c.num}</div><div><h2>${esc(c.title)}</h2><div class="sub">${esc(c.sub)} · ${trLink(c.verses[0].ref,'📄 Read this part in the full translation')}</div></div></div>
+  <p class="ch-intro">${esc(c.intro)}</p>${c.verses.map(verseHTML).join('')}</section>`).join('')+'<div class="empty" id="none" hidden>No verses match.</div>';
+$('#toc').innerHTML=CHAPTERS.map(c=>`<a href="#${c.id}" data-c="${c.id}"><span class="n notranslate" translate="no">${c.num}</span><span>${esc(c.title)}</span><span class="c notranslate" translate="no">${c.verses[0].ref.split('–')[0]}</span></a>`).join('');
+
+$('#main').addEventListener('click',e=>{
+  const art=e.target.closest('.verse'); if(!art) return; const id=art.dataset.id;
+  if(e.target.closest('a')||e.target.closest('[data-chl]')) return;
+  const pick=e.target.closest('.hlpick span');
+  if(pick){ const c=pick.dataset.c; art.classList.remove('hl-gold','hl-green','hl-rose'); if(c){art.classList.add('hl-'+c);HL[id]=c}else delete HL[id]; store.set('hl',HL); art.querySelector('.hlpick').classList.remove('show'); toast(c?'Highlighted':'Highlight removed'); applyFilter(); return; }
+  if(e.target.closest('[data-hl]')){ $$('.hlpick.show').forEach(p=>p!==art.querySelector('.hlpick')&&p.classList.remove('show')); art.querySelector('.hlpick').classList.toggle('show'); return; }
+  if(e.target.closest('[data-speak]')){ speak(ALL.find(v=>v.id===id)); return; }
+  if(e.target.closest('[data-toggle]')) art.classList.toggle('open');
+});
+document.addEventListener('click',e=>{ if(!e.target.closest('.hlwrap')) $$('.hlpick.show').forEach(p=>p.classList.remove('show')); });
+$('#main').addEventListener('input',e=>{ if(e.target.matches('[data-note]')){ const id=e.target.closest('.verse').dataset.id; NOTES[id]=e.target.value; if(!NOTES[id]) delete NOTES[id]; store.set('notes',NOTES);} });
+$('#expAll').onclick=()=>$$('.verse').forEach(v=>v.classList.add('open'));
+$('#colAll').onclick=()=>$$('.verse').forEach(v=>v.classList.remove('open'));
+
+const F={hl:false,key:false,judas:false,q:''};
+function applyFilter(){
+  const q=F.q.toLowerCase(); let shown=0;
+  ALL.forEach(v=>{ const el=document.getElementById('v'+v.id); let ok=true;
+    if(F.hl&&!HL[v.id]) ok=false; if(F.key&&!v.key) ok=false; if(F.judas&&!v.jd) ok=false;
+    if(q){ const hay=(v.ref+' '+v.text+' '+v.story+' '+v.insight+' '+v.comps.map(c=>c.ref+' '+c.text).join(' ')+' '+(NOTES[v.id]||'')).toLowerCase(); if(!hay.includes(q)) ok=false; }
+    el.hidden=!ok; if(ok) shown++; });
+  $$('.chapter').forEach(c=>c.hidden=![...c.querySelectorAll('.verse')].some(v=>!v.hidden));
+  $('#none').hidden=shown>0;
+}
+const chip=(id,k)=>$(id).onclick=e=>{F[k]=!F[k];e.currentTarget.classList.toggle('on',F[k]);applyFilter()};
+chip('#fHl','hl'); chip('#fKey','key'); chip('#fJudas','judas');
+$('#fMark').onclick=e=>{const on=document.body.classList.toggle('judasmark');e.currentTarget.classList.toggle('on',on)};
+$('#fFlow').onclick=e=>{const on=document.body.classList.toggle('flow');e.currentTarget.classList.toggle('on',on);if(on)$$('.verse').forEach(v=>v.classList.remove('open'))};
+$('#q').oninput=e=>{F.q=e.target.value.trim();applyFilter()};
+const io=new IntersectionObserver(es=>es.forEach(en=>{ if(en.isIntersecting) $$('.toc a').forEach(a=>a.classList.toggle('cur',a.dataset.c===en.target.id)); }),{rootMargin:'-30% 0px -60% 0px'});
+$$('.chapter').forEach(c=>io.observe(c));
+
+function speak(v,withStory=true){
+  if(!('speechSynthesis' in window)){toast('Speech is not supported in this browser');return}
+  speechSynthesis.cancel(); if(!v) return;
+  let txt=(v.title&&v.intro? v.title+'. '+v.intro : v.text+(withStory?' … '+v.story.replace(/\|/g,' '):'')).replace(/\[|\]/g,'');
+  const u=new SpeechSynthesisUtterance();
+  if(TE.on){ // read the translated words that are on screen
+    const pres=$('#present.on'), el=document.getElementById('v'+v.id);
+    if(pres) txt=$('#pStage').innerText;
+    else if(el) txt=[...el.querySelectorAll('.vtext,'+(withStory?'.story':'x'))].map(n=>n.textContent).join(' … ');
+    u.lang='te-IN'; const tv=speechSynthesis.getVoices().find(x=>/^te/i.test(x.lang)); if(tv) u.voice=tv; else toast('No Telugu voice on this device — install one in your system settings');
+  }
+  u.text=txt; u.rate=.95; speechSynthesis.speak(u);
+}
+
+/* ===== Telugu translation (Google Translate) ===== */
+const TE={on:/googtrans=\/en\/te/.test(document.cookie)};
+function teCookie(val){
+  const hs=[location.hostname, '.'+location.hostname.split('.').slice(-2).join('.')];
+  const exp=val?'':';expires=Thu, 01 Jan 1970 00:00:00 GMT';
+  document.cookie='googtrans='+(val||'')+';path=/'+exp;
+  if(location.hostname) hs.forEach(h=>document.cookie='googtrans='+(val||'')+';path=/;domain='+h+exp);
+}
+function loadGT(){
+  if(window.__gtLoaded) return; window.__gtLoaded=1;
+  window.gtInit=()=>new google.translate.TranslateElement({pageLanguage:'en',includedLanguages:'te,en',autoDisplay:false},'gt');
+  const s=document.createElement('script'); s.src='https://translate.google.com/translate_a/element.js?cb=gtInit';
+  s.onerror=()=>{toast('Translation needs an internet connection');TE.on=false;teBtnUI()};
+  document.head.appendChild(s);
+}
+function pickTe(n=0){
+  const c=document.querySelector('#gt select.goog-te-combo');
+  if(c&&[...c.options].some(o=>o.value==='te')){ c.value='te'; c.dispatchEvent(new Event('change')); return; }
+  if(n<60) setTimeout(()=>pickTe(n+1),250); else toast('Could not reach Google Translate');
+}
+function teBtnUI(){ const b=$('#teBtn'); b.classList.toggle('on',TE.on); b.textContent=TE.on?'A English':'అ తెలుగు'; b.title=TE.on?'Back to English':'Translate this whole page into Telugu'; }
+$('#teBtn').onclick=()=>{
+  if(TE.on){ teCookie(null); location.reload(); return; }
+  TE.on=true; teCookie('/en/te'); teBtnUI(); setEra(); loadGT(); pickTe(); toast('Translating into Telugu…');
+};
+if(TE.on){ teBtnUI(); loadGT(); }
+
+/* ===== Judas's story ===== */
+const vById=id=>ALL.find(v=>v.id===id);
+function gojBox(g){ if(!g) return `<div class="gojbox" style="border-style:dashed;opacity:.8"><b>Not in the Gospel of Judas</b><q>This scene does not appear in the surviving text.</q></div>`;
+  const v=vById(g.v); return `<div class="gojbox"><b>Gospel of Judas ${esc(v.ref)}</b> <span class="badge goj">Judas Gospel</span><q>${esc(g.text)}</q><a href="#" class="jump" data-goto="${v.id}">Open this verse →</a></div>`; }
+$('#life').innerHTML=`<h2 class="ptitle">Judas's Whole Story</h2>
+ <p class="lead">Who was Judas? Follow him scene by scene — first as the Bible tells it, then as the Gospel of Judas tells it. Same man. Two very different lives.</p>
+ <div style="margin-top:20px">${LIFE.map((e,i)=>`<div class="ev"><div class="when"><b>${esc(e.when)}</b><small>${esc(e.tag)}</small></div>
+  <div class="body" ><h4>${esc(e.title)}</h4><div class="tell">${paras(e.tell)}</div>
+   <div class="two"><div class="col bible"><h5>In the Bible</h5><div class="comps">${e.bible.length?e.bible.map((c,j)=>compHTML(c,'L'+i+':'+j)).join(''):'<div class="comp"><q>Later Christian tradition, not a Bible verse.</q></div>'}</div></div>
+   <div class="col goj"><h5>In the Gospel of Judas</h5>${gojBox(e.goj)}</div></div></div></div>`).join('')}</div>`;
+
+/* ===== relationship ===== */
+const meter=(n,c)=>`<div class="meter"><span style="min-width:70px">Closeness</span><div class="track"><div class="fill" style="width:${n}%;background:${c}"></div></div></div>`;
+$('#bond').innerHTML=`<h2 class="ptitle">Judas &amp; Jesus: A Friendship</h2>
+ <p class="lead">Before he was a traitor, Judas was a friend. Here is how the relationship between the two men is told in the Bible and in the Gospel of Judas. The bars show how close the two feel in each version.</p>
+ <div class="flow"><span>Chosen</span><i>→</i><span>Trusted</span><i>→</i><span>Known</span><i>→</i><span>Taught</span><i>→</i><span>“Friend”</span><i>→</i><span style="border-color:var(--judas)">Broken… or fulfilled?</span></div>
+ <div style="margin-top:20px">${BOND.map((b,i)=>`<div class="ev"><div class="when"><b>${i+1}</b><small>${esc(b.theme)}</small></div>
+  <div class="body"><h4>${esc(b.theme)}</h4><div class="tell">${paras(b.tell)}</div>
+  <div class="two"><div class="col bible"><h5>In the Bible</h5>${compHTML(b.bible,'B'+i)}${meter(b.bibleN,'var(--book)')}</div>
+  <div class="col goj"><h5>In the Gospel of Judas</h5>${gojBox(b.goj)}${meter(b.gojN,'var(--judas)')}</div></div></div></div>`).join('')}</div>
+ <h3 class="stitle">What really happened between them?</h3>
+ <div class="cards">
+  <div class="card"><h3>The puzzle</h3><p>If the authorities only needed to know where Jesus was, they could simply have followed him. Why pay an insider? ${pgLink(165)}</p></div>
+  <div class="card"><h3>A historian's answer</h3><p>Jesus privately told his closest followers that he would be king in God's coming kingdom. Judas, an insider, may have told the authorities — giving them the charge “King of the Jews.” ${pgLink(164)}${pgLink(165)}</p></div>
+  <div class="card"><h3>Did Judas want Jesus dead?</h3><p>In Mark, Judas says to take Jesus away “safely.” Maybe he only wanted Jesus kept out of trouble — and was horrified when it ended in death, as Matthew's remorse story suggests. ${pgLink(166)}</p></div>
+  <div class="card"><h3>The Gospel of Judas answer</h3><p>Judas did it because Jesus asked him to. But this was written about a hundred years later, shaped by Gnostic beliefs — it tells us about them more than about Judas. ${pgLink(166)}</p></div>
+ </div>`;
+
+/* ===== portraits ===== */
+$('#compare').innerHTML=`<h2 class="ptitle">Four Portraits of Judas</h2>
+ <p class="lead">Each ancient writer painted Judas differently — and the later the writer, the darker the picture. Then one book painted him as a saint.</p>
+ <div class="flow"><span>Mark · mysterious</span><i>→</i><span>Matthew · greedy</span><i>→</i><span>Luke · possessed</span><i>→</i><span>John · a devil</span><i>→</i><span>Papias · a monster</span><i>⇄</i><span style="border-color:var(--judas)">Gospel of Judas · the hero</span></div>
+ <div class="scroll"><table class="table"><thead><tr><th>Source</th><th>Why did he do it?</th><th>The betrayal</th><th>What happened to him</th><th>Read</th></tr></thead><tbody>
+ ${PORTRAITS.map(p=>`<tr class="${p.src==='Gospel of Judas'?'goj':''}"><td><span class="srcname">${esc(p.src)}</span><small style="color:var(--muted)">${esc(p.date)}</small><br><i>${esc(p.tone)}</i><br>${pgLink(p.pages[0])}${pgLink(p.pages[1])}</td><td>${esc(p.motive)}</td><td>${esc(p.act)}</td><td>${esc(p.fate)}</td><td><small>${esc(p.key)}</small>${bibleLinks(p.key)}</td></tr>`).join('')}
+ </tbody></table></div>`;
+
+/* ===== history ===== */
+$('#history').innerHTML=`<h2 class="ptitle">The Lost Book's Long Journey</h2>
+ <p class="lead">From a Passover night in Jerusalem, to a tomb in Egypt, to a bank box in New York, to a restorer's table in Switzerland — the incredible 2,000-year journey of the Gospel of Judas.</p>
+ <div class="facts">${FACTS.map(f=>`<div class="fact"><div class="k">${esc(f.k)}</div><div class="v">${esc(f.v)}</div>${pgLink(f.p)}</div>`).join('')}</div>
+ <div>${HISTORY.map(h=>`<div class="ev"><div class="when"><b>${esc(h.when)}</b></div><div class="body"><h4>${esc(h.title)}</h4><div class="tell"><p>${esc(h.tell)}</p></div>${h.pages.map(pgLink).join('')}</div></div>`).join('')}</div>
+ <h3 class="stitle">How the broken book was put back together</h3>
+ <p class="lead">When the restorers received it, the book was in hundreds of pieces, many as small as a fingernail. This is how they rebuilt it ${pgLink(79)}${pgLink(80)}</p>
+ <div class="steps">${RESTORE.map(s=>`<div>${esc(s)}</div>`).join('')}</div>
+ <h3 class="stitle">How this website retells it</h3>
+ <div class="card"><p>The verses on this site follow the order of the ancient manuscript (pages 33–58), arranged from a scholar's walk-through of the text. Each verse is rewritten in simple modern English for public presentation. It is <b>not</b> an official translation. Tap a 📄 badge to read the same passage in the full English translation.</p></div>`;
+
+/* ===== Gnostics vs Church ===== */
+const ytLink=(s,label)=>s==null?'':`<a class="yt" href="${LECTURE}&t=${s}s" target="_blank" rel="noopener" title="Watch this part of the lecture">▶ Lecture ${label||(Math.floor(s/60)+':'+String(s%60).padStart(2,'0'))}</a>`;
+const gotoLink=id=>{const v=vById(id); return v?`<a href="#" class="goto" data-goto="${id}">Gospel of Judas ${esc(v.ref)} →</a>`:''};
+$('#gnostic').innerHTML=`<h2 class="ptitle">Who Were the Gnostics?</h2>
+ <p class="lead">Around the time Christianity began, some groups of believers said: you are not saved by faith, but by <b>knowledge</b> — in Greek, <i>gnosis</i>. They were “the people in the know.” The Gospel of Judas is one of their books. Here is what they believed, and how it differs from what the Church came to teach.</p>
+ <p>${ytLink(1266,'what is Gnosticism?')} ${ytLink(2520,'church vs Gnostics')}${pgLink(57)}${pgLink(60)}</p>
+ <h3 class="stitle">Gnostic knowledge answers four questions</h3>
+ <div class="gq">${GQ.map(x=>`<div><b>${esc(x.q)}</b>${esc(x.a)}</div>`).join('')}</div>
+
+ <h3 class="stitle">The Gnostic story of the universe</h3>
+ <p class="lead">Read it from top to bottom: how the spark fell from heaven into a body. Then the last step shows how it climbs back up. Tap any step to see what the Gnostics said and what the Church said.</p>
+ <div class="ladder"><div class="arrow down">↓ The fall: from light into flesh ↓</div>
+  <div class="rungs">${LADDER.map((r,i)=>`<div class="rung ${r.boundary?'boundary':''}" data-zone="${r.zone}" data-i="${i}">
+   <div class="rh"><div class="lv">${r.lv}</div><div><div class="nm">${esc(r.name)}</div><div class="tg">${esc(r.tag)}</div></div></div>
+   <div class="rb"><div class="tell">${paras(r.tell)}</div>
+    <div class="vs"><div class="g"><b>Gnostics said</b>${esc(r.g)}</div><div class="c"><b>The Church said</b>${esc(r.c)}</div></div>
+    <div class="meta" style="margin-top:8px">${gotoLink(r.goj)}${ytLink(r.yt)}${r.pages.map(pgLink).join('')}</div></div></div>`).join('')}</div>
+  <div class="arrow up">↑ The return: knowledge sets the spark free ↑</div></div>
+
+ <h3 class="stitle">Church vs Gnostics: side by side</h3>
+ <p class="lead">The early debates had winners and losers. Historians call the winning side “orthodox” (right belief) and the losing side “heretics” (from a word meaning “choice”). These words describe who won, not who was right.</p>
+ <label style="display:inline-flex;gap:8px;align-items:center;font-size:.9em;margin:6px 0"><input type="checkbox" id="revealMode"> Presentation mode: hide the Gnostic answers until I tap them</label>
+ <table class="cmp"><thead><tr><th>Question</th><th class="c">The Church (orthodox)</th><th class="g">The Gnostics</th></tr></thead><tbody>
+ ${VS.map(r=>`<tr><td>${esc(r.t)}</td><td class="c"><div class="txt">${esc(r.c)}</div></td><td class="g"><div class="txt">${esc(r.g)}</div><div class="meta">${gotoLink(r.goj)}${ytLink(r.yt)}${r.pages.map(pgLink).join('')}</div></td></tr>`).join('')}
+ </tbody></table>
+
+ <h3 class="stitle">Quick quiz: Gnostic or Church?</h3>
+ <p class="lead">Great for an audience. Read the sentence aloud and let people guess.</p>
+ <div class="score" id="qScore"></div>
+ <div class="quiz">${QUIZ.map((q,i)=>`<div class="qz" data-q="${i}"><p>${esc(q.s)}</p><div class="btns"><button data-a="c">Church</button><button data-a="g">Gnostic</button></div><div class="res"></div></div>`).join('')}</div>
+ <p><button class="chip" id="qReset" style="margin-top:10px">Reset quiz</button></p>
+
+ <h3 class="stitle">Words to know</h3>
+ <div class="cards">${WORDS.map(w=>`<div class="card"><h3>${esc(w.w)}</h3><p style="margin:.3em 0 .5em">${esc(w.d)}</p>${ytLink(w.yt)}</div>`).join('')}</div>
+
+ <h3 class="stitle">Where does the Gospel of Judas fit?</h3>
+ <div class="card"><p>The Gospel of Judas belongs to a branch called <b>Sethian</b> Gnosticism. It shows the classic signs: the hidden Invisible Spirit, Barbelo, a shining cloud, the generation of Seth, a lower creator called Saklas, and salvation by escaping the body. But it also has features found in other Gnostic writings. ${pgLink(103)}${pgLink(104)}${pgLink(105)}</p>
+ <p>${gotoLink('14')}${gotoLink('35')}${gotoLink('41')}${gotoLink('48')}</p></div>
+
+ <h3 class="stitle">Gnostic teachers and groups</h3>
+ <div class="grp">${GROUPS.map(g=>`<div class="card"><div class="dt">${esc(g.dt)}</div><h3>${esc(g.n)}</h3><p style="margin:.2em 0 0">${esc(g.d)}</p></div>`).join('')}</div>
+
+ <h3 class="stitle">The heresy hunters</h3>
+ <p class="lead">Church leaders who wrote against the Gnostics. They found them hard to argue with — because Gnostics said, “We know, and you don't.” ${ytLink(1650)}</p>
+ <div class="grp">${FATHERS.map(g=>`<div class="card"><div class="dt">${esc(g.dt)}</div><h3>${esc(g.n)}</h3><p style="margin:.2em 0 0">${esc(g.d)}</p></div>`).join('')}</div>
+
+ <h3 class="stitle">How we know: the great discoveries</h3>
+ <div>${DISCOVERIES.map(h=>`<div class="ev"><div class="when"><b>${esc(h.n.split(',')[1]||'•')}</b></div><div class="body"><h4>${esc(h.n)}</h4><div class="tell"><p>${esc(h.d)}</p></div>${h.pages.map(pgLink).join('')}</div></div>`).join('')}</div>
+
+ <div class="src">Sources: the text of the Gospel of Judas; a public lecture on the Gospel of Judas (<a href="${LECTURE}&t=2554s" target="_blank" rel="noopener">watch on YouTube</a>; red buttons jump to the moment); background from Wikipedia, “<a href="https://en.wikipedia.org/wiki/Gnosticism" target="_blank" rel="noopener">Gnosticism</a>” (CC BY-SA). Text on this page is a simplified retelling for public presentation.</div>`;
+$('#gnostic').addEventListener('click',e=>{
+  const r=e.target.closest('.rung'); if(r&&!e.target.closest('a')){ r.classList.toggle('open'); return; }
+  const g=e.target.closest('.cmp td.g'); if(g&&document.body.classList.contains('reveal')&&!e.target.closest('a')) g.classList.add('shown');
+  const b=e.target.closest('.qz button'); if(b){ const box=b.closest('.qz'); const q=QUIZ[+box.dataset.q]; const ok=b.dataset.a===q.a;
+    box.classList.remove('ok','no'); box.classList.add(ok?'ok':'no');
+    box.querySelector('.res').innerHTML=`<b>${ok?'✓ Right!':'✗ Not quite.'}</b> ${q.a==='g'?'Gnostic':'Church'} — ${esc(q.why)}`; qScore(); }
+});
+function qScore(){ const ok=$$('.qz.ok').length, done=$$('.qz.ok,.qz.no').length; $('#qScore').textContent=done?`Score: ${ok} / ${done}`:''; }
+$('#qReset').onclick=()=>{ $$('.qz').forEach(q=>{q.classList.remove('ok','no');q.querySelector('.res').innerHTML=''}); qScore(); };
+$('#revealMode').onchange=e=>{ document.body.classList.toggle('reveal',e.target.checked); $$('.cmp td.g').forEach(td=>td.classList.remove('shown')); };
+
+/* ===== who's who / about ===== */
+$('#who').innerHTML=`<h2 class="ptitle">Who's Who in the Secret Universe</h2>
+ <p class="lead">From the highest God down to the makers of our world, in the order Jesus reveals them to Judas.</p>
+ <div class="cards">${GLOSSARY.map(g=>`<div class="card"><h3>${esc(g.term)}</h3><p style="margin:.3em 0 .6em">${esc(g.def)}</p>${g.pages.map(pgLink).join('')}</div>`).join('')}</div>`;
+$('#about').innerHTML=`<h2 class="ptitle">How to use this page</h2>
+ <div class="card" style="max-width:880px"><ul>
+  <li><b>Verses</b> are simple paraphrases for public presentation, in the order of the ancient manuscript. They are not the official translation. Tap a <b>📄 Translation</b> badge to open the same passage in the full English translation (Kasser, Meyer &amp; Wurst, 2006), hosted online.</li>
+  <li><b>Tap a verse</b> to open its story, why it matters, and matching Bible verses.</li>
+  <li><b>Red stripe</b> = Judas speaks or acts. Use “Judas's words &amp; deeds” to show only those verses, or “Mark Judas verses” to turn the marking on/off.</li>
+  <li><b>Bible links</b>: every Bible verse opens on <i>Bible Gateway</i> (English, KJV) and <i>Sajeeva Vahini</i> (Telugu + English). The Gospel of Judas is not in the Bible, so it has no Bible-site link; its matching Bible verses do.</li>
+  <li><span class="badge book">Key parallel</span> = a closely matching passage. <span class="badge echo">Related verse</span> = an extra parallel added for the audience.</li>
+  <li><b>Highlights</b>: 🖍 on a Gospel of Judas verse gives three colours; 🖍 on any Bible verse marks it gold. Highlights and notes are saved in this browser only.</li>
+  <li><b>Dashed cards</b> mark parts of the manuscript that are lost.</li>
+  <li><b>The whole Gospel is here</b>, from the opening line (manuscript page 33) to the closing title (page 58), including the damaged fragments. Every verse was checked against the complete published translation (Kasser, Meyer &amp; Wurst, 2006). All wording here is a plain-language paraphrase, not that copyrighted translation.</li>
+  <li><b>Printable pamphlets</b>: <a href="Gospel_of_Judas_English.pdf" download>English PDF</a> · <a href="Gospel_of_Judas_Telugu.pdf" download class="notranslate" translate="no">తెలుగు PDF</a> — the complete Gospel in 7 pages, with key ideas, words to know and a timeline.</li>
+  <li><b>📜 Read as one text</b> hides the cards so the Gospel reads like a single story. Tap any line to open its story.</li>
+  <li><b>అ తెలుగు</b> (top bar) translates the whole page into Telugu using Google Translate (needs internet). Press <b>A English</b> to switch back. Machine translation is approximate; Bible links still open the Telugu Bible on Sajeeva Vahini.</li>
+  <li><b>Dates</b> use CE (Common Era) and BCE (Before Common Era). <span class="notranslate" translate="no">In Telugu: <b>సా.శ.</b> = సామాన్య శకం (CE), <b>సా.శ.పూ.</b> = సామాన్య శక పూర్వం (BCE).</span></li>
+ </ul>
+ <h3>Presentation mode</h3>
+ <p>Press <b>▶ Present</b>. ← → or click to move · <b>N</b> story · <b>C</b> Bible comparisons · <b>J</b> Judas verses only · <b>H</b> your highlights only · <b>S</b> read aloud · <b>F</b> full screen · <b>Esc</b> exit.</p>
+ <p style="color:var(--muted);font-size:.9em">Bible quotations: King James Version (public domain).</p></div>`;
+
+/* ===== presentation ===== */
+let P={i:0,story:true,comp:false,hlOnly:false,judas:false,slides:[]};
+function buildSlides(){
+  const s=[{type:'cover'}];
+  CHAPTERS.forEach(c=>{ const vs=c.verses.filter(v=>(!P.hlOnly||HL[v.id])&&(!P.judas||v.jd)); if(!vs.length) return; s.push({type:'ch',c}); vs.forEach(v=>s.push({type:'v',v})); });
+  s.push({type:'end'}); P.slides=s;
+}
+function renderSlide(){
+  const sl=P.slides[P.i], st=$('#pStage'); let h='';
+  if(sl.type==='cover') h=`<div class="slide s-title"><div class="num">✦</div><h2>The Gospel of Iscariot Judas</h2><p>A lost book, buried for 1,600 years, in which the betrayer is the hero.</p></div>`;
+  else if(sl.type==='end') h=`<div class="slide s-title"><div class="num">✦</div><h2>“The Gospel of Judas”</h2><p>Not the Gospel <i>according to</i> Judas — the good news <i>about</i> Judas.</p></div>`;
+  else if(sl.type==='ch') h=`<div class="slide s-title"><div class="num notranslate" translate="no">${sl.c.num}</div><h2>${esc(sl.c.title)}</h2><p>${esc(sl.c.intro)}</p></div>`;
+  else { const v=sl.v; h=`<div class="slide ${v.lost?'s-lost':''} ${v.jd?'s-jd':''}"><div class="s-ref"><span class="notranslate" translate="no">${esc(v.ch.num)}</span> · ${esc(v.ch.title)} · ${esc(v.ref)}${v.jd?'<span class="s-who">JUDAS</span>':''}${v.key?'<span class="s-key">KEY VERSE</span>':''}</div>
+    <div class="s-text">${esc(v.text)}</div>
+    ${P.story?`<div class="s-story">${paras(v.story)}</div>`:''}
+    ${P.comp&&v.comps.length?`<div class="s-comp">${v.comps.slice(0,3).map(c=>`<div><b>${esc(c.ref)}</b>${esc(c.text)}</div>`).join('')}</div>`:''}</div>`; }
+  st.innerHTML=h; st.scrollTop=0;
+  $('#pPos').textContent=`${P.i+1} / ${P.slides.length}`;
+  $('#pProg').style.width=(100*(P.i+1)/P.slides.length)+'%';
+}
+function openPresent(){ buildSlides(); if(P.slides.length<=2){toast(P.hlOnly?'No highlighted verses yet':'Nothing to show');P.hlOnly=false;P.judas=false;$('#pHl').classList.remove('on');$('#pJudas').classList.remove('on');buildSlides();} P.i=Math.min(P.i,P.slides.length-1); $('#present').classList.add('on'); renderSlide(); }
+function closePresent(){ $('#present').classList.remove('on'); window.speechSynthesis&&speechSynthesis.cancel(); if(document.fullscreenElement) document.exitFullscreen(); }
+function go(d){ P.i=Math.max(0,Math.min(P.slides.length-1,P.i+d)); window.speechSynthesis&&speechSynthesis.cancel(); renderSlide(); }
+function tgl(k,btn){ P[k]=!P[k]; $(btn).classList.toggle('on',P[k]); if(k==='hlOnly'||k==='judas'){P.i=0;openPresent();} else renderSlide(); }
+$('#presentBtn').onclick=()=>{P.i=0;openPresent()};
+$('#pClose').onclick=closePresent;
+$('#pStory').onclick=()=>tgl('story','#pStory');
+$('#pComp').onclick=()=>tgl('comp','#pComp');
+$('#pHl').onclick=()=>tgl('hlOnly','#pHl');
+$('#pJudas').onclick=()=>tgl('judas','#pJudas');
+$('#pSpeak').onclick=()=>{const s=P.slides[P.i]; speak(s.v||s.c||null,P.story)};
+$('#pFull').onclick=()=>{ document.fullscreenElement?document.exitFullscreen():$('#present').requestFullscreen&&$('#present').requestFullscreen(); };
+$('#pStage').onclick=e=>{ go(e.clientX<innerWidth/3?-1:1) };
+document.addEventListener('keydown',e=>{
+  if(!$('#present').classList.contains('on')) return;
+  const k=e.key.toLowerCase();
+  if(k==='arrowright'||k===' '||k==='pagedown'){e.preventDefault();go(1)}
+  else if(k==='arrowleft'||k==='pageup'){e.preventDefault();go(-1)}
+  else if(k==='escape') closePresent();
+  else if(k==='n') tgl('story','#pStory');
+  else if(k==='c') tgl('comp','#pComp');
+  else if(k==='h') tgl('hlOnly','#pHl');
+  else if(k==='j') tgl('judas','#pJudas');
+  else if(k==='s') $('#pSpeak').click();
+  else if(k==='f') $('#pFull').click();
+  else if(k==='home'){P.i=0;renderSlide()}
+});
+/* ===== Era labels: CE / BCE in English, సా.శ. / సా.శ.పూ. in Telugu ===== */
+// సా.శ. = సామాన్య శకం (Common Era), సా.శ.పూ. = సామాన్య శక పూర్వం (Before Common Era)
+function eraWrap(root){
+  const re=/(\d[\d,]*(?:–\d[\d,]*)?s?)\s(BCE|CE)\b/g, nodes=[];
+  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>/\d\s(B?CE)\b/.test(n.nodeValue)&&!n.parentNode.closest('script,style,textarea,.era')?1:3});
+  while(w.nextNode()) nodes.push(w.currentNode);
+  nodes.forEach(n=>{
+    const f=document.createDocumentFragment(); let last=0, s=n.nodeValue, m; re.lastIndex=0;
+    while((m=re.exec(s))){
+      f.append(s.slice(last,m.index));
+      const sp=document.createElement('span'); sp.className='era notranslate'; sp.translate=false; sp.setAttribute('translate','no');
+      const num=m[1], te=(m[2]==='BCE'?'సా.శ.పూ. ':'సా.శ. ')+num.replace(/s$/,'లు');
+      sp.dataset.en=m[0]; sp.dataset.te=te; sp.textContent=TE.on?te:m[0]; f.append(sp); last=re.lastIndex;
+    }
+    f.append(s.slice(last)); n.replaceWith(f);
+  });
+}
+function setEra(){ $$('.era').forEach(e=>e.textContent=TE.on?e.dataset.te:e.dataset.en); }
+eraWrap(document.body); setEra();
+
+if(location.hash.startsWith('#v')) gotoVerse(location.hash.slice(2));
+})();
+</script>
+</body>
+</html>
