@@ -12,7 +12,7 @@ function langUI(){ tb.textContent=lang==='te'?'A English':'అ తెలుగ�
 tb.onclick=()=>setLang(lang==='te'?'en':'te');
 function setLang(l){lang=l;store.set('plang',l);render()}
 const main=$('#main');
-const pdf=(t,l)=>`pamplets/${t.id}_${l}.pdf`;
+const pdf=(t,l)=>`pamphlets/${t.id}_${l}.pdf`;
 const tx=(t,k)=>lang==='both'?`<span class="en">${esc(t[k+'_en'])}</span><span class="te">${esc(t[k+'_te'])}</span>`:esc(t[k+'_'+(lang==='en'?'en':'te')]);
 const lsw=()=>`<div class="lsw notranslate" translate="no" role="group" aria-label="Language"><button data-l="en">English</button><button data-l="te">తెలుగు</button><button data-l="both">Both · రెండూ</button></div>`;
 
