@@ -1,4 +1,4 @@
-/* Hidden Gospels Library — shared code: nav bar, theme, font size, Telugu, CE/BCE labels, Bible links */
+/* Biblical Mirage — shared code: nav bar, theme, font size, Telugu, CE/BCE labels, Bible links */
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const store={get(k,d){try{const v=localStorage.getItem('hg:'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('hg:'+k,JSON.stringify(v))}catch(e){}}};
@@ -17,7 +17,7 @@ function buildNav(active,opts){ opts=opts||{};
   const sel=[`<option value="index.html">🏠 Dashboard — all gospels</option>`,`<option value="pamphlets.html" ${active==='pamphlets'?'selected':''}>📄 Pamphlets · కరపత్రాలు</option>`].concat(cat.map(g=>`<option value="${g.href}" ${active===g.slug?'selected':''}>${esc(g.title)}</option>`));
   const h=document.createElement('header'); h.className='top';
   h.innerHTML=`<div class="bar">
-    <a class="brand notranslate" translate="no" href="index.html">📜 Hidden <span>Gospels</span></a>
+    <a class="brand notranslate" translate="no" href="index.html">📜 Biblical <span>Mirage</span></a>
     <nav class="gnav" aria-label="Gospels">${links.join('')}</nav>
     <select class="navsel notranslate" translate="no" aria-label="Go to a gospel">${sel.join('')}</select>
     <div class="tools">

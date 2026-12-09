@@ -1,4 +1,4 @@
-/* Hidden Gospels Library — reader page for one text (data in window.GOSPEL) */
+/* Biblical Mirage — reader page for one text (data in window.GOSPEL) */
 (function(){
 const G=window.GOSPEL, M=G.meta||{};
 const vid=n=>'v-'+String(n).replace(/[^\w]+/g,'-').replace(/^-|-$/g,'');
@@ -9,7 +9,7 @@ let state={tab:'read',book:BOOKS[0]||null,q:''};
 const gnCls=g=>/lean/i.test(g)?'b-lean':/not/i.test(g)?'b-ngn':'b-gn';
 
 buildNav(G.slug);
-document.title=G.title+' — Hidden Gospels';
+document.title=G.title+' — Biblical Mirage';
 const main=$('#main');
 const nPar=ALL.filter(v=>v.par&&v.par.length).length;
 main.innerHTML=`

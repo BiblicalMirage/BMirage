@@ -1,4 +1,4 @@
-/* Hidden Gospels Library — dashboard */
+/* Biblical Mirage — dashboard */
 (function(){
 const C=window.CATALOG, CANON=window.CANON||[];
 buildNav('home');
@@ -11,7 +11,7 @@ const GROUPS=[['Matthew','Matthew'],['Mark','Mark'],['Luke','Luke'],['John','Joh
 $('#main').innerHTML=`
 <section class="hero">
   <div class="muted notranslate" translate="no" style="color:var(--te)">రహస్య సువార్తలు · Telugu &amp; English</div>
-  <h1>Hidden Gospels Library</h1>
+  <h1>Biblical Mirage</h1>
   <p class="lead">Every verse of ${C.length} gospels and revelations that were left out of the Bible — from the Gospel of Thomas to Pistis Sophia — set side by side with the canonical Gospels. Each verse has its own link, a plain-language story, and Bible parallels that open in English (KJV) and in Telugu (Sajeeva Vahini).</p>
   <div class="stats">
     <div class="card stat"><div class="n">${C.length}</div><div class="l">texts</div></div>
@@ -66,7 +66,7 @@ $('#main').innerHTML=`
     <p><b>Telugu:</b> press <b>అ తెలుగు</b> to translate any page with Google Translate. Dates are written with <b>CE / BCE</b>; in Telugu they appear as <b>సా.శ.</b> (సామాన్య శకం) and <b>సా.శ.పూ.</b> (సామాన్య శక పూర్వం). Bible links open the Telugu BSI Bible on Sajeeva Vahini.</p>
   </div>
 </section>
-<footer class="foot">Hidden Gospels Library · for study and comparison · Bible links: Bible Gateway (KJV) and Sajeeva Vahini (Telugu BSI).</footer>`;
+<footer class="foot">Biblical Mirage · for study and comparison · Bible links: Bible Gateway (KJV) and Sajeeva Vahini (Telugu BSI).</footer>`;
 
 function renderCards(){
   let L=C.filter(g=>filt==='all'||segCls(g.gnostic)===filt);

@@ -12,7 +12,7 @@ function langUI(){ tb.textContent=lang==='te'?'A English':'అ తెలుగ�
 tb.onclick=()=>setLang(lang==='te'?'en':'te');
 function setLang(l){lang=l;store.set('plang',l);render()}
 const main=$('#main');
-const pdf=(t,l)=>`pamphlets/${t.id}_${l}.pdf`;
+const pdf=(t,l)=>`pamplets/${t.id}_${l}.pdf`;
 const tx=(t,k)=>lang==='both'?`<span class="en">${esc(t[k+'_en'])}</span><span class="te">${esc(t[k+'_te'])}</span>`:esc(t[k+'_'+(lang==='en'?'en':'te')]);
 const lsw=()=>`<div class="lsw notranslate" translate="no" role="group" aria-label="Language"><button data-l="en">English</button><button data-l="te">తెలుగు</button><button data-l="both">Both · రెండూ</button></div>`;
 
@@ -22,7 +22,7 @@ function verses(p){
   return lang==='both'?`<div class="two"><div>${one('te')}</div><div>${one('en')}</div></div>`:one(lang);
 }
 function renderIndex(){
-  document.title='Pamphlets — Hidden Gospels';
+  document.title='Pamphlets — Biblical Mirage';
   main.innerHTML=`<section class="hero"><div class="muted notranslate" translate="no" style="color:var(--te)">కరపత్రాలు · Pamphlets</div>
    <h1>${lang==='en'?'Questions from the Bible':lang==='te'?'బైబిల్ నుండి ప్రశ్నలు':'Questions from the Bible · బైబిల్ నుండి ప్రశ్నలు'}</h1>
    <p class="lead">${lang==='en'?`${P.length} pamphlets, each with ${P[0]?P[0].points.length:8} questions taken straight from the Bible. Read them here in Telugu or English, or download a print-ready tri-fold pamphlet (A4) in either language.`:lang==='te'?`${P.length} కరపత్రాలు — ప్రతి దానిలో బైబిల్ వచనాల నుండి నేరుగా వచ్చే ప్రశ్నలు. ఇక్కడ తెలుగు లేదా ఇంగ్లీషులో చదవండి, లేదా ముద్రణకు సిద్ధంగా ఉన్న A4 మూడు మడతల కరపత్రాన్ని డౌన్‌లోడ్ చేసుకోండి.`:`${P.length} pamphlets in Telugu and English · ${P.length} కరపత్రాలు తెలుగు & ఇంగ్లీషులో`}</p>
