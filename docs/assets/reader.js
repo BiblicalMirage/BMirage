@@ -26,7 +26,7 @@ main.innerHTML=`
   </div>
   <p class="sum">${esc(M.summary||'')}</p>
   <div class="muted" style="font-size:.85em">Text: ${esc(G.translation||'')}</div>
-  <div class="links">${(G.online||[]).map(o=>`<a class="btn ghost" href="${esc(o.url)}" target="_blank" rel="noopener">${esc(o.label)} ↗</a>`).join('')}</div>
+  <div class="links">${(()=>{const c=(window.CATALOG||[]).find(x=>x.slug===G.slug)||{},d=c.pdfs||{};return (d.te?`<a class="btn" href="${d.te}" download>⬇ తెలుగు PDF</a>`:'')+(d.en?`<a class="btn" href="${d.en}" download>⬇ English PDF</a>`:'')})()}${(G.online||[]).map(o=>`<a class="btn ghost" href="${esc(o.url)}" target="_blank" rel="noopener">${esc(o.label)} ↗</a>`).join('')}</div>
 </section>
 <div class="rtabs" role="tablist">
   <button data-t="read" class="on">📖 Read the text</button>

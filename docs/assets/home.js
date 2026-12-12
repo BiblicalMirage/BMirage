@@ -71,13 +71,13 @@ $('#main').innerHTML=`
 function renderCards(){
   let L=C.filter(g=>filt==='all'||segCls(g.gnostic)===filt);
   L=L.slice().sort((a,b)=>sort==='date'?a.from-b.from:(b[sort]-a[sort]));
-  $('#cards').innerHTML=L.map(g=>`<a class="card gcard" href="${g.href}">
+  $('#cards').innerHTML=L.map(g=>`<div class="card gcard" onclick="if(!event.target.closest('a'))location.href='${g.href}'">
     <div class="row"><span class="badge ${gnCls(g.gnostic)}">${esc(g.gnostic)}</span><span class="chip" title="${esc(g.date)}">📅 c. ${g.from}–${g.to} CE</span></div>
     <h3>${esc(g.title)}</h3><div class="te notranslate" translate="no">${esc(g.te_title)}</div>
     <div class="sum">${esc(g.summary)}</div>
     <div class="row"><span class="chip">📖 ${esc(g.type)}</span></div>
     <div class="row"><span class="chip"><b>${g.verses}</b> verses</span><span class="chip"><b>${g.parallels}</b> Bible links</span><span class="chip">${g.pd?'Full public-domain text':'Complete paraphrase'}</span></div>
-    <div class="go">Read the whole text →</div></a>`).join('');
+    <div class="row" style="align-items:center"><a class="go" href="${g.href}">Read the whole text →</a><span style="flex:1"></span>${g.pdfs&&g.pdfs.te?`<a class="chip" href="${g.pdfs.te}" download>⬇ తెలుగు</a>`:''}${g.pdfs&&g.pdfs.en?`<a class="chip" href="${g.pdfs.en}" download>⬇ English</a>`:''}</div></div>`).join('');
   finishPage();
 }
 $$('#filters button').forEach(b=>b.onclick=()=>{

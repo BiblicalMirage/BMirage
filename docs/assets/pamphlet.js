@@ -21,17 +21,48 @@ function verses(p){
     return `<div class="pv"><div class="pr"><b>${esc(x.ref)}</b><span><a href="${u.en}" target="_blank" rel="noopener">EN ↗</a><a class="tel" href="${u.te}" target="_blank" rel="noopener">తెలుగు ↗</a></span></div><p lang="${l}">${x.v.map(([n,t])=>`<sup>${n}</sup>${esc(t)}`).join(' ')}</p></div>`}).join('');
   return lang==='both'?`<div class="two"><div>${one('te')}</div><div>${one('en')}</div></div>`:one(lang);
 }
+function cardHTML(t){return `<div class="card pcard" style="--c:${t.color}">
+     <a class="top" href="pamphlet_${t.id}.html"><span class="pn">${t.num?String(t.num).padStart(2,'0'):'NT'}</span><h3>${tx(t,'title')}</h3><div class="ps">${tx(t,'subtitle')}</div></a>
+     <div class="pbody"><div class="muted" style="font-size:.85em">${t.points?t.points.length+' '+L().pts:(t.count||'')}</div>
+     <div class="pact"><a class="btn" href="pamphlet_${t.id}.html">${L().read} →</a><a class="btn ghost" href="${pdf(t,'te')}" download>⬇ తెలుగు PDF</a><a class="btn ghost" href="${pdf(t,'en')}" download>⬇ English PDF</a></div></div></div>`}
+let pcat=(location.hash.match(/^#cat-(\w+)/)||[])[1]||store.get('pcat','all');
 function renderIndex(){
   document.title='Pamphlets — Biblical Mirage';
+  const C=window.PCATS||[], NT=window.PNT;
+  const catName=c=>lang==='en'?c.en:lang==='te'?c.te:`${c.en} · ${c.te}`;
+  const byId=Object.fromEntries(P.map(t=>[t.id,t]));
+  const total=P.length+(NT?1:0);
+  const groups=C.filter(c=>pcat==='all'||pcat===c.id).map(c=>{
+    const items=c.topics.map(id=>byId[id]).filter(Boolean); if(c.id==='jesus'&&NT) items.unshift(NT);
+    return `<section class="pcat" id="cat-${c.id}"><h2>${c.icon} ${esc(catName(c))} <span class="muted">· ${items.length}</span></h2><div class="pgrid">${items.map(cardHTML).join('')}</div></section>`}).join('');
   main.innerHTML=`<section class="hero"><div class="muted notranslate" translate="no" style="color:var(--te)">కరపత్రాలు · Pamphlets</div>
    <h1>${lang==='en'?'Questions from the Bible':lang==='te'?'బైబిల్ నుండి ప్రశ్నలు':'Questions from the Bible · బైబిల్ నుండి ప్రశ్నలు'}</h1>
-   <p class="lead">${lang==='en'?`${P.length} pamphlets, each with ${P[0]?P[0].points.length:8} questions taken straight from the Bible. Read them here in Telugu or English, or download a print-ready tri-fold pamphlet (A4) in either language.`:lang==='te'?`${P.length} కరపత్రాలు — ప్రతి దానిలో బైబిల్ వచనాల నుండి నేరుగా వచ్చే ప్రశ్నలు. ఇక్కడ తెలుగు లేదా ఇంగ్లీషులో చదవండి, లేదా ముద్రణకు సిద్ధంగా ఉన్న A4 మూడు మడతల కరపత్రాన్ని డౌన్‌లోడ్ చేసుకోండి.`:`${P.length} pamphlets in Telugu and English · ${P.length} కరపత్రాలు తెలుగు & ఇంగ్లీషులో`}</p>
+   <p class="lead">${lang==='en'?`${total} pamphlets in ${C.length} groups, each built on verses quoted straight from the Bible. Read them here in Telugu or English, or download print-ready PDFs in either language.`:lang==='te'?`${C.length} విభాగాలలో ${total} కరపత్రాలు — ప్రతి దానిలో బైబిల్ వచనాల నుండి నేరుగా వచ్చే ప్రశ్నలు. ఇక్కడ తెలుగు లేదా ఇంగ్లీషులో చదవండి, లేదా ముద్రణకు సిద్ధమైన PDFలను డౌన్‌లోడ్ చేసుకోండి.`:`${total} pamphlets in Telugu and English · ${total} కరపత్రాలు తెలుగు & ఇంగ్లీషులో`}</p>
    ${lsw()}</section>
-   <div class="pgrid">${P.map(t=>`<div class="card pcard" style="--c:${t.color}">
-     <a class="top" href="pamphlet_${t.id}.html"><span class="pn">${String(t.num).padStart(2,'0')}</span><h3>${tx(t,'title')}</h3><div class="ps">${tx(t,'subtitle')}</div></a>
-     <div class="pbody"><div class="muted" style="font-size:.85em">${t.points.length} ${L().pts}</div>
-     <div class="pact"><a class="btn" href="pamphlet_${t.id}.html">${L().read} →</a><a class="btn ghost" href="${pdf(t,'te')}" download>⬇ తెలుగు PDF</a><a class="btn ghost" href="${pdf(t,'en')}" download>⬇ English PDF</a></div></div></div>`).join('')}</div>
+   <nav class="ctabs" aria-label="Categories"><button data-c="all" class="${pcat==='all'?'on':''}">${lang==='en'?'All':lang==='te'?'అన్నీ':'All · అన్నీ'}</button>${C.map(c=>`<button data-c="${c.id}" class="${pcat===c.id?'on':''}">${c.icon} ${esc(catName(c))}</button>`).join('')}</nav>
+   ${groups}
    <footer class="foot">${esc(LBL.en.kjv)} · ${esc(LBL.te.kjv)}</footer>`;
+  main.querySelectorAll('.ctabs button').forEach(b=>b.onclick=()=>{pcat=b.dataset.c;store.set('pcat',pcat);history.replaceState(null,'',pcat==='all'?location.pathname:'#cat-'+pcat);render()});
+}
+function renderNT(){
+  const t=window.PNT; if(!t){main.innerHTML='Not found';return}
+  document.title=t['title_'+(lang==='en'?'en':'te')]+' — Pamphlets';
+  main.style.setProperty('--c',t.color);
+  const secName=k=>lang==='both'?`${esc(t.sections[k].te)} · ${esc(t.sections[k].en)}`:esc(t.sections[k][lang]);
+  let cur='',k=0,body='';
+  t.entries.forEach(e=>{ k++;
+    if(e.sec!==cur){cur=e.sec; body+=`<h2 class="ntsec">${secName(cur)}</h2>`}
+    body+=`<article class="card ppt" id="p${k}"><div class="ph"><span class="pnum">${k}</span><h2>${(lang==='en'?e.verses.en:e.verses.te).map(x=>esc(x.ref)).join(' · ')}</h2><button class="ibtn" data-copy="p${k}" title="${L().copy}">🔗</button></div>
+      ${verses(e)}
+      <div class="pq"><b>${lang==='en'?'Meaning':lang==='te'?'అర్థం':'అర్థం · Meaning'}</b>${lang==='both'?`<p lang="te">${esc(e.meaning_te)}</p><p>${esc(e.meaning_en)}</p>`:`<p>${esc(e['meaning_'+lang])}</p>`}</div></article>`;
+  });
+  main.innerHTML=`<section class="pcover" style="--c:${t.color}"><div class="series notranslate" translate="no">${lang==='en'?t.kicker_en:t.kicker_te}</div>
+     <h1>${tx(t,'title')}</h1><div class="sub">${tx(t,'intro')}</div></section>
+   <div class="ptools">${lsw()}<span style="flex:1"></span><a class="btn" href="${pdf(t,'te')}" download>⬇ తెలుగు PDF</a><a class="btn" href="${pdf(t,'en')}" download>⬇ English PDF</a></div>
+   ${body}
+   <section class="pthink"><h2>${lang==='en'?esc(t.closing_title_en):lang==='te'?esc(t.closing_title_te):esc(t.closing_title_te+' · '+t.closing_title_en)}</h2>${lang==='both'?`<p lang="te">${esc(t.closing_te)}</p><p>${esc(t.closing_en)}</p>`:`<p>${esc(t['closing_'+lang])}</p>`}</section>
+   <div class="pnav"><span></span><a class="card" href="pamphlets.html">☰ ${L().all}</a><span></span></div>`;
+  main.querySelectorAll('[data-copy]').forEach(b=>b.onclick=()=>{const url=location.href.split('#')[0]+'#'+b.dataset.copy;(navigator.clipboard?navigator.clipboard.writeText(url):Promise.reject()).then(()=>toast('Link copied'),()=>prompt('Copy:',url))});
 }
 function renderTopic(){
   const i=P.findIndex(t=>t.id===ID), t=P[i]; if(!t){main.innerHTML='Not found';return}
@@ -39,7 +70,7 @@ function renderTopic(){
   document.title=t['title_'+(lang==='en'?'en':'te')]+' — Pamphlets';
   main.style.setProperty('--c',t.color);
   main.innerHTML=`<section class="pcover" style="--c:${t.color}">
-     <div class="series notranslate" translate="no">${lang==='both'?'Questions from the Bible · బైబిల్ నుండి ప్రశ్నలు':L().series} · ${String(t.num).padStart(2,'0')}</div>
+     <div class="series notranslate" translate="no">${lang==='both'?'Questions from the Bible · బైబిల్ నుండి ప్రశ్నలు':L().series} · ${String(t.num).padStart(2,'0')}${(()=>{const c=(window.PCATS||[]).find(c=>c.id===t.category);return c?`<a class="pcatchip" href="pamphlets.html#cat-${c.id}" style="color:#fff;text-decoration:none">${c.icon} ${esc(lang==='en'?c.en:c.te)}</a>`:''})()}</div>
      <h1>${tx(t,'title')}</h1><div class="sub">${tx(t,'subtitle')}</div>
      <blockquote>${lang!=='en'?`<p lang="te">“${esc(t.key.te.v.map(x=>x[1]).join(' '))}” <b>— ${esc(t.key.te.ref)}</b></p>`:''}${lang!=='te'?`<p>“${esc(t.key.en.v.map(x=>x[1]).join(' '))}” <b>— ${esc(t.key.en.ref)}</b></p>`:''}</blockquote>
    </section>
@@ -61,7 +92,7 @@ function renderTopic(){
   main.querySelectorAll('[data-copy]').forEach(b=>b.onclick=()=>{const url=location.href.split('#')[0]+'#'+b.dataset.copy;
     (navigator.clipboard?navigator.clipboard.writeText(url):Promise.reject()).then(()=>toast('Link copied'),()=>prompt('Copy:',url))});
 }
-function render(){ ID?renderTopic():renderIndex(); main.querySelectorAll('.lsw button').forEach(b=>b.onclick=()=>setLang(b.dataset.l)); langUI(); finishPage();
+function render(){ ID==='nt_original'?renderNT():ID?renderTopic():renderIndex(); main.querySelectorAll('.lsw button').forEach(b=>b.onclick=()=>setLang(b.dataset.l)); langUI(); finishPage();
   if(location.hash){const el=document.querySelector(location.hash); if(el) el.scrollIntoView();} }
 render();
 })();
