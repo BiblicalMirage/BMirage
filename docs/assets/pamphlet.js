@@ -18,7 +18,7 @@ const lsw=()=>`<div class="lsw notranslate" translate="no" role="group" aria-lab
 
 function verses(p){
   const one=l=>p.verses[l].map(x=>{const u=bibleUrls(x.q)||{};
-    return `<div class="pv"><div class="pr"><b>${esc(x.ref)}</b><span><a href="${u.en}" target="_blank" rel="noopener">EN ↗</a><a class="tel" href="${u.te}" target="_blank" rel="noopener">తెలుగు ↗</a></span></div><p lang="${l}">${x.v.map(([n,t])=>`<sup>${n}</sup>${esc(t)}`).join(' ')}</p></div>`}).join('');
+    return `<div class="pv"><div class="pr"><b>${esc(x.ref)}</b><span><a class="tel" href="${u.te}" target="_blank" rel="noopener" title="Sajeeva Vahini — modern Telugu Bible">సజీవ వాహిని ↗</a><a href="${u.en}" target="_blank" rel="noopener" title="Bible Gateway — KJV">Bible Gateway ↗</a></span></div><p lang="${l}">${x.v.map(([n,t])=>`<sup>${n}</sup>${esc(t)}`).join(' ')}</p></div>`}).join('');
   return lang==='both'?`<div class="two"><div>${one('te')}</div><div>${one('en')}</div></div>`:one(lang);
 }
 function cardHTML(t){return `<div class="card pcard" style="--c:${t.color}">
@@ -35,12 +35,14 @@ function renderIndex(){
   const groups=C.filter(c=>pcat==='all'||pcat===c.id).map(c=>{
     const items=c.topics.map(id=>byId[id]).filter(Boolean); if(c.id==='jesus'&&NT) items.unshift(NT);
     return `<section class="pcat" id="cat-${c.id}"><h2>${c.icon} ${esc(catName(c))} <span class="muted">· ${items.length}</span></h2><div class="pgrid">${items.map(cardHTML).join('')}</div></section>`}).join('');
+  const B=window.BOOTHULU, bcat={id:'boothulu',en:'Bible Boothulu',te:'బైబిల్ బూతులు',icon:'🔞'};
+  const bHTML=B&&(pcat==='all'||pcat==='boothulu')?`<section class="pcat" id="cat-boothulu"><h2>🔞 ${esc(catName(bcat))} <span class="muted">· ${B.length}</span></h2><p class="muted"><a href="boothulu.html">${lang==='en'?'Open the section':'విభాగం తెరవండి'} →</a></p><div class="pgrid">${B.map((b,i)=>`<div class="card pcard" style="--c:#5a1414"><a class="top" href="boothulu_${b.id}.html"><span class="pn">B${i+1}</span><h3>${esc(lang==='en'?b.title_en:b.title_te)}</h3><div class="ps">${b.items.length} ${lang==='en'?'passages':'భాగాలు'}</div></a><div class="pbody"><div class="pact"><a class="btn" href="boothulu_${b.id}.html">${L().read} →</a><a class="btn ghost" href="boothulu/${b.id}_te_mandali.pdf" download>⬇ తెలుగు</a><a class="btn ghost" href="boothulu/${b.id}_en.pdf" download>⬇ English</a><a class="btn ghost" href="boothulu/${b.id}_both_mandali.pdf" download>⬇ రెండూ</a></div></div></div>`).join('')}</div></section>`:'';
   main.innerHTML=`<section class="hero"><div class="muted notranslate" translate="no" style="color:var(--te)">కరపత్రాలు · Pamphlets</div>
    <h1>${lang==='en'?'Questions from the Bible':lang==='te'?'బైబిల్ నుండి ప్రశ్నలు':'Questions from the Bible · బైబిల్ నుండి ప్రశ్నలు'}</h1>
    <p class="lead">${lang==='en'?`${total} pamphlets in ${C.length} groups, each built on verses quoted straight from the Bible. Read them here in Telugu or English, or download print-ready PDFs in either language.`:lang==='te'?`${C.length} విభాగాలలో ${total} కరపత్రాలు — ప్రతి దానిలో బైబిల్ వచనాల నుండి నేరుగా వచ్చే ప్రశ్నలు. ఇక్కడ తెలుగు లేదా ఇంగ్లీషులో చదవండి, లేదా ముద్రణకు సిద్ధమైన PDFలను డౌన్‌లోడ్ చేసుకోండి.`:`${total} pamphlets in Telugu and English · ${total} కరపత్రాలు తెలుగు & ఇంగ్లీషులో`}</p>
    ${lsw()}</section>
-   <nav class="ctabs" aria-label="Categories"><button data-c="all" class="${pcat==='all'?'on':''}">${lang==='en'?'All':lang==='te'?'అన్నీ':'All · అన్నీ'}</button>${C.map(c=>`<button data-c="${c.id}" class="${pcat===c.id?'on':''}">${c.icon} ${esc(catName(c))}</button>`).join('')}</nav>
-   ${groups}
+   <nav class="ctabs" aria-label="Categories"><button data-c="all" class="${pcat==='all'?'on':''}">${lang==='en'?'All':lang==='te'?'అన్నీ':'All · అన్నీ'}</button>${C.map(c=>`<button data-c="${c.id}" class="${pcat===c.id?'on':''}">${c.icon} ${esc(catName(c))}</button>`).join('')}${window.BOOTHULU?`<button data-c="boothulu" class="${pcat==='boothulu'?'on':''}">🔞 ${esc(catName({en:'Bible Boothulu',te:'బైబిల్ బూతులు'}))}</button>`:''}</nav>
+   ${groups}${bHTML}
    <footer class="foot">${esc(LBL.en.kjv)} · ${esc(LBL.te.kjv)}</footer>`;
   main.querySelectorAll('.ctabs button').forEach(b=>b.onclick=()=>{pcat=b.dataset.c;store.set('pcat',pcat);history.replaceState(null,'',pcat==='all'?location.pathname:'#cat-'+pcat);render()});
 }
