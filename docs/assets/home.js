@@ -151,6 +151,7 @@ function refMatch(par,q){ // q = {book,ch,vs?}
   const a=+m[1], b=+(m[2]||m[1]); return +q.vs>=a&&+q.vs<=b;
 }
 let sT;
+{const m=location.hash.match(/^#q=(.*)/); if(m){const q=decodeURIComponent(m[1]); setTimeout(()=>{$('#gq').value=q; doSearch(q); $('#search').scrollIntoView()},50)}}
 $('#gq').oninput=e=>{clearTimeout(sT);const q=e.target.value.trim();sT=setTimeout(()=>doSearch(q),250)};
 async function doSearch(q){
   const box=$('#gres');

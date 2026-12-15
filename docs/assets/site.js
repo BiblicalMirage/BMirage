@@ -43,7 +43,9 @@ function buildNav(active,opts){ opts=opts||{};
       <select class="ibtn fontsel notranslate" translate="no" id="fontSel" title="తెలుగు అక్షర శైలి · Telugu font" aria-label="Telugu font">${TE_FONTS.map(f=>`<option value="${f}" ${store.get('tefont','Mandali')===f?'selected':''} style="font-family:'${f}'">అ ${f}</option>`).join('')}</select>
       <span class="seg"><button class="ibtn" id="fsDown" title="Smaller text" aria-label="Smaller text">A−</button><button class="ibtn" id="fsUp" title="Larger text" aria-label="Larger text">A+</button><button class="ibtn" id="theme" title="Light / dark" aria-label="Light or dark theme">◐</button></span>
       <button class="ibtn hamb" id="hamb" aria-label="Menu" aria-controls="mnav" aria-expanded="false">☰</button>
-    </div></div><div id="gt"></div>`;
+    </div></div>
+    <div class="sbar"><div class="gs"><span class="gsi">🔍</span><input type="search" id="topq" autocomplete="off" placeholder="వెతకండి · Search — యూదా, Goliath, మత్తయి 27…" aria-label="Search the whole site"><div id="topres" class="topres" role="listbox"></div></div></div>
+    <div id="gt"></div>`;
   document.body.prepend(h);
   const closeAll=()=>$$('.dd.open').forEach(d=>{d.classList.remove('open');d.querySelector('.ddb').setAttribute('aria-expanded','false')});
   $$('.ddb').forEach(b=>b.onclick=e=>{e.stopPropagation();const d=b.parentNode,o=!d.classList.contains('open');closeAll();if(o){d.classList.add('open');b.setAttribute('aria-expanded','true')}});
@@ -51,6 +53,7 @@ function buildNav(active,opts){ opts=opts||{};
   document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeAll();h.classList.remove('menu')}});
   $('#hamb').onclick=()=>{const o=h.classList.toggle('menu');$('#hamb').setAttribute('aria-expanded',o);$('#hamb').textContent=o?'✕':'☰'};
   $('#fontSel').onchange=e=>{applyFont(e.target.value);document.dispatchEvent(new CustomEvent('tefont',{detail:e.target.value}));toast('తెలుగు అక్షర శైలి: '+e.target.value)};
+  topSearch();
   if(TE.on) document.documentElement.classList.add('te-on');
   maybeWelcome();
   $('#fsDown').onclick=()=>fontStep(-.05); $('#fsUp').onclick=()=>fontStep(.05); $('#theme').onclick=cycleTheme;
@@ -149,10 +152,11 @@ function finishPage(){ eraWrap(document.body); setEra(); }
 
 /* ---------- 🎤 voice search (Telugu / English) for every search box ---------- */
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-function micify(inp){
+function micify(inp,compact){
   if(!inp||inp.dataset.mic) return; inp.dataset.mic=1;
   const g=document.createElement('span'); g.className='micg notranslate'; g.setAttribute('translate','no');
-  g.innerHTML=`<button type="button" class="mic" data-ml="te-IN" title="తెలుగులో మాట్లాడి వెతకండి · Speak in Telugu">🎤 తెలుగు</button><button type="button" class="mic" data-ml="en-IN" title="Speak in English to search">🎤 English</button>`;
+  g.innerHTML=`<button type="button" class="mic" data-ml="te-IN" title="తెలుగులో మాట్లాడి వెతకండి · Speak in Telugu">🎤 ${compact?'తె':'తెలుగు'}</button><button type="button" class="mic" data-ml="en-IN" title="Speak in English to search">🎤 ${compact?'EN':'English'}</button>`;
+  if(compact) g.classList.add('cmp');
   inp.insertAdjacentElement('afterend',g);
   let rec=null;
   g.querySelectorAll('.mic').forEach(b=>b.onclick=()=>{
@@ -166,5 +170,44 @@ function micify(inp){
     rec.start();
   });
 }
-function micifyAll(){$$('input[type="search"]').forEach(micify)}
+function micifyAll(){$$('input[type="search"]').forEach(i=>micify(i,i.id==='topq'))}
 window.addEventListener('load',()=>{micifyAll();setTimeout(micifyAll,800)});
+
+/* ---------- 🔍 site-wide search (top bar) ---------- */
+function topSearch(){
+  const inp=$('#topq'), box=$('#topres'); if(!inp) return;
+  micify(inp,true);
+  const norm=x=>String(x||'').toLowerCase().replace(/[​-‍]/g,'').replace(/[.,;:!?()"'’“”·—–-]/g,' ').replace(/\s+/g,' ').trim();
+  const TY={c:['⚔','వైరుధ్యం','Contradiction'],g:['📚','సువార్త','Gospel'],p:['📄','కరపత్రం','Pamphlet'],b:['🔞','బూతులు','Boothulu']};
+  let ready=false, loading=false, sel=-1, hits=[];
+  const load=cb=>{ if(ready) return cb&&cb(); if(loading) return; loading=true;
+    const sc=document.createElement('script'); sc.src='data/sindex.js?v='+((window.HUB&&HUB.v)||Math.floor(Date.now()/36e5));
+    sc.onload=()=>{ready=true; (window.SINDEX||[]).forEach(e=>{e._n=norm(e[1]+' '+e[2]+' '+e[4]); e._t=norm(e[1]+' '+e[2])}); cb&&cb()};
+    sc.onerror=()=>{loading=false;toast('Search needs an internet connection')}; document.head.append(sc)};
+  const lang=()=>store.get('blang','te');
+  function run(){
+    const q=inp.value, w=norm(q).split(' ').filter(Boolean);
+    if(!w.length){box.classList.remove('on');box.innerHTML='';return}
+    if(!ready){load(run);box.innerHTML='<div class="trow muted">⏳ …</div>';box.classList.add('on');return}
+    const all=(window.SINDEX||[]).filter(e=>w.every(x=>e._n.includes(x)));
+    all.forEach(e=>e._s=w.filter(x=>e._t.includes(x)).length);
+    all.sort((a,b)=>b._s-a._s);
+    hits=[]; const per={c:6,g:3,p:4,b:3};
+    ['c','g','p','b'].forEach(t=>hits.push(...all.filter(e=>e[0]===t).slice(0,per[t])));
+    const nc=all.filter(e=>e[0]==='c').length, L=lang(), qq=encodeURIComponent(q.trim());
+    const ttl=e=>L==='en'?esc(e[2]||e[1]):`<span class="tef">${esc(e[1]||e[2])}</span>${e[2]&&e[1]?`<small>${esc(e[2])}</small>`:''}`;
+    box.innerHTML=(hits.length?hits.map((e,i)=>`<a class="trow ${i===sel?'sel':''}" href="${e[3]}"><span class="ti">${TY[e[0]][0]}</span><span class="tt">${ttl(e)}</span><span class="tk">${L==='en'?TY[e[0]][2]:TY[e[0]][1]}</span></a>`).join(''):`<div class="trow muted">${L==='en'?'Nothing found — try another word':'ఏమీ దొరకలేదు — వేరే పదం ప్రయత్నించండి'}</div>`)
+      +`<div class="tfoot">${nc?`<a href="contradictions.html#q=${qq}">⚔ ${L==='en'?`All ${nc} contradiction results`:`అన్ని ${nc} వైరుధ్య ఫలితాలు`} →</a>`:''}<a href="index.html#q=${qq}">📚 ${L==='en'?'Search inside the gospel texts':'సువార్త వచనాలలో వెతకండి'} →</a></div>`;
+    box.classList.add('on');
+  }
+  let t; inp.addEventListener('input',()=>{sel=-1;clearTimeout(t);t=setTimeout(run,180)});
+  inp.addEventListener('focus',()=>{load();if(inp.value.trim())run()});
+  inp.addEventListener('keydown',e=>{
+    const rows=[...box.querySelectorAll('a.trow')];
+    if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault(); if(!rows.length)return; sel=(sel+(e.key==='ArrowDown'?1:-1)+rows.length)%rows.length; rows.forEach((r,i)=>r.classList.toggle('sel',i===sel)); rows[sel].scrollIntoView({block:'nearest'})}
+    if(e.key==='Enter'){e.preventDefault(); const r=rows[sel>=0?sel:0]; if(r) location.href=r.href; else if(inp.value.trim()) location.href='contradictions.html#q='+encodeURIComponent(inp.value.trim())}
+    if(e.key==='Escape'){box.classList.remove('on');inp.blur()}
+  });
+  document.addEventListener('click',e=>{if(!e.target.closest('.gs')) box.classList.remove('on')});
+  box.addEventListener('click',e=>{const a=e.target.closest('a'); if(a){box.classList.remove('on'); if(a.getAttribute('href').split('#')[0]===location.pathname.split('/').pop()) setTimeout(()=>dispatchEvent(new HashChangeEvent('hashchange')),0)}});
+}
