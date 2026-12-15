@@ -43,10 +43,15 @@ function renderIndex(){
    <h1>${lang==='en'?'Questions from the Bible':lang==='te'?'బైబిల్ నుండి ప్రశ్నలు':'Questions from the Bible · బైబిల్ నుండి ప్రశ్నలు'}</h1>
    <p class="lead">${lang==='en'?`${total} pamphlets in ${C.length} groups, each built on verses quoted straight from the Bible. Read them here in Telugu or English, or download print-ready PDFs in either language.`:lang==='te'?`${C.length} విభాగాలలో ${total} కరపత్రాలు — ప్రతి దానిలో బైబిల్ వచనాల నుండి నేరుగా వచ్చే ప్రశ్నలు. ఇక్కడ తెలుగు లేదా ఇంగ్లీషులో చదవండి, లేదా ముద్రణకు సిద్ధమైన PDFలను డౌన్‌లోడ్ చేసుకోండి.`:`${total} pamphlets in Telugu and English · ${total} కరపత్రాలు తెలుగు & ఇంగ్లీషులో`}</p>
    ${lsw()}</section>
-   <nav class="ctabs" aria-label="Categories"><button data-c="all" class="${pcat==='all'?'on':''}">${lang==='en'?'All':lang==='te'?'అన్నీ':'All · అన్నీ'}</button>${C.map(c=>`<button data-c="${c.id}" class="${pcat===c.id?'on':''}">${c.icon} ${esc(catName(c))}</button>`).join('')}${window.BOOTHULU?`<button data-c="boothulu" class="${pcat==='boothulu'?'on':''}">🔞 ${esc(catName({en:'Bible Boothulu',te:'బైబిల్ బూతులు'}))}</button>`:''}${window.CONTRA?`<button data-c="contra" class="${pcat==='contra'?'on':''}">⚔ ${esc(catName({en:'Bible Contradictions',te:'బైబిల్ వైరుధ్యాలు'}))}</button>`:''}</nav>
+   <nav class="ctabs" aria-label="Categories">${[
+     {id:'all',icon:'📚',en:'All',te:'అన్నీ',n:total+(window.BOOTHULU?window.BOOTHULU.length:0)+(CX?CX.topics.length:0),c:'var(--accent)'},
+     ...C.map((c,k)=>({id:c.id,icon:c.icon,en:c.en,te:c.te,n:c.topics.filter(id=>byId[id]).length+(c.id==='jesus'&&NT?1:0),c:(c.colors||[])[0]||['#7a1d1d','#1d4e7a','#6b2d7a','#1f6b4f','#8a4b0f','#344a7a','#7a5a12','#5a1f3d'][k%8]})),
+     ...(CX?[{id:'contra',icon:'⚔',en:'Bible Contradictions',te:'బైబిల్ వైరుధ్యాలు',n:CX.topics.length,c:'#b42318'}]:[]),
+     ...(window.BOOTHULU?[{id:'boothulu',icon:'🔞',en:'Bible Boothulu',te:'బైబిల్ బూతులు',n:window.BOOTHULU.length,c:'#5a1414'}]:[])
+   ].map(t=>`<button data-c="${t.id}" class="${pcat===t.id?'on':''}" style="--tc:${t.c}"><span class="ci">${t.icon}</span><span class="cn"><b class="tef">${esc(lang==='en'?t.en:t.te)}</b>${lang==='both'?`<small>${esc(t.en)}</small>`:''}</span><span class="cc">${t.n}</span></button>`).join('')}</nav>
    ${groups}${cHTML}${bHTML}
    <footer class="foot">${esc(LBL.en.kjv)} · ${esc(LBL.te.kjv)}</footer>`;
-  main.querySelectorAll('.ctabs button').forEach(b=>b.onclick=()=>{pcat=b.dataset.c;store.set('pcat',pcat);history.replaceState(null,'',pcat==='all'?location.pathname:'#cat-'+pcat);render()});
+  main.querySelectorAll('.ctabs button').forEach(b=>b.onclick=()=>{pcat=b.dataset.c;store.set('pcat',pcat);history.replaceState(null,'',pcat==='all'?location.pathname:'#cat-'+pcat);render();const n=$('.ctabs');if(n)scrollTo({top:n.getBoundingClientRect().top+scrollY-($('.top')?$('.top').offsetHeight:0)-8,behavior:'smooth'})});
 }
 function renderNT(){
   const t=window.PNT; if(!t){main.innerHTML='Not found';return}
