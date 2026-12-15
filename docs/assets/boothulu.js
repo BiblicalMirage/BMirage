@@ -6,7 +6,7 @@ let lang=store.get('blang','te');          // 'te' | 'en' | 'both'
 let font=store.get('tefont','Mandali');
 let onlyMiss=false;
 let showImg=store.get('bimg2',true);
-buildNav('pamphlets',{native:true});
+buildNav('boothulu',{native:true});
 const tb=$('#teBtn'); tb.onclick=()=>setLang(lang==='te'?'en':'te');
 function setLang(l){lang=l;store.set('blang',l);render()}
 function setFont(f){font=f;applyFont(f);const fs=$('#fontSel');if(fs)fs.value=f;render()}

@@ -5,14 +5,42 @@ buildNav('home');
 const gnCls=g=>/lean/i.test(g)?'b-lean':/not/i.test(g)?'b-ngn':'b-gn';
 const segCls=g=>/lean/i.test(g)?'lean':/not/i.test(g)?'ngn':'gn';
 const tot=(k)=>C.reduce((a,g)=>a+(g[k]||0),0);
+
+const H=window.HUB||{};
+function hubTiles(){
+  const t=(href,cls,icon,te,en,num,lab_te,lab_en,desc_te,desc_en)=>`<a class="hub ${cls}" href="${href}"><div class="hi">${icon}</div><div class="hn">${num}</div><div class="hl"><span class="tef notranslate" translate="no">${lab_te}</span> · ${lab_en}</div><h3><span class="tef notranslate" translate="no">${te}</span><span>${en}</span></h3><p>${desc_en}</p><span class="go">→</span></a>`;
+  return [
+   t('#library','h-gos','📚','రహస్య సువార్తలు','Hidden Gospels',C.length,'గ్రంథాలు','texts','',`${tot('verses').toLocaleString()} verses left out of the Bible — Thomas, Judas, Mary, Philip and more.`),
+   t('contradictions.html','h-con','⚔','బైబిల్ వైరుధ్యాలు','Bible Contradictions',H.contra||'—','ప్రశ్నలు','questions','',`${H.contra_topics||24} topics: A vs B verses, old & new translations, the 1881 page, a logical question. 🎤 voice search.`),
+   t('pamphlets.html','h-pam','📄','కరపత్రాలు','Pamphlets',H.pamphlets||'—','కరపత్రాలు','pamphlets','','Short Bible-question leaflets to read online or download as PDF in Telugu, English or both.'),
+   t('boothulu.html','h-boo','🔞','బైబిల్ బూతులు','Bible Boothulu',H.boothulu||117,'భాగాలు','passages','','Explicit passages from the 1881 Telugu Bible with the original printed pages and the modern text.'),
+   t('guide.html','h-gui','❓','ఎలా వాడాలి','How to use',7,'దశలు','steps','','New here? A two-minute guide to language, fonts, search, sharing and checking verses.')
+  ].join('');
+}
+let qi=-1;
+function qotd(rand){
+  const F=H.featured||[], box=$('#qotd'); if(!box) return; if(!F.length){box.remove();return}
+  const day=Math.floor(Date.now()/864e5); qi=rand?Math.floor(Math.random()*F.length):day%F.length;
+  const f=F[qi];
+  box.style.setProperty('--c',f.color);
+  box.innerHTML=`<div class="qh"><span>❓ ఈ రోజు ప్రశ్న · Question of the day</span><span class="qr notranslate" translate="no">${f.refs.map(esc).join(' · ')}</span></div>
+   <h3><span class="tef notranslate" translate="no">${f.icon} ${esc(f.title_te)}</span><span>${esc(f.title_en)}</span></h3>
+   <p class="tef notranslate" translate="no">${esc(f.q_te)}</p><p class="qen">${esc(f.q_en)}</p>
+   <div class="qa"><a class="btn" href="contradictions.html#i=${f.id}">📖 వచనాలు చదవండి · Read the verses</a><button class="btn ghost" id="qnext">🎲 మరో ప్రశ్న · Another</button>
+   <a class="btn ghost" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(f.title_te+'\n'+f.q_te+'\n'+location.href.replace(/[^/]*$/,'')+'contradictions.html#i='+f.id)}">🟢 WhatsApp</a></div>`;
+  $('#qnext').onclick=()=>qotd(true);
+}
 let filt='all', sort='date';
 const GROUPS=[['Matthew','Matthew'],['Mark','Mark'],['Luke','Luke'],['John','John'],['Acts','Acts'],['Paul','Paul & Hebrews'],['OtherNT','Other NT'],['Genesis','Genesis'],['Psalms','Psalms'],['OtherOT','Other OT']];
 
 $('#main').innerHTML=`
-<section class="hero">
-  <div class="muted notranslate" translate="no" style="color:var(--te)">రహస్య సువార్తలు · Telugu &amp; English</div>
-  <h1>Biblical Mirage</h1>
-  <p class="lead">Every verse of ${C.length} gospels and revelations that were left out of the Bible — from the Gospel of Thomas to Pistis Sophia — set side by side with the canonical Gospels. Each verse has its own link, a plain-language story, and Bible parallels that open in English (KJV) and in Telugu (Sajeeva Vahini).</p>
+<section class="hero hhero">
+  <div class="hk notranslate" translate="no">బైబిల్ గురించి మీకు ఎవరూ చెప్పని విషయాలు · What nobody told you about the Bible</div>
+  <h1>Biblical <span>Mirage</span></h1>
+  <p class="lead">Hidden gospels, Bible contradictions, the 1881 Telugu Bible and question pamphlets — in Telugu and English. Every verse links to Bible Gateway and Sajeeva Vahini so you can check it yourself.</p>
+  <p class="lead tef notranslate" translate="no">బైబిల్‌లో చేర్చని సువార్తలు, బైబిల్ వైరుధ్యాలు, 1881 తెలుగు బైబిల్, ప్రశ్నల కరపత్రాలు — తెలుగు & ఇంగ్లీషులో. ప్రతి వచనాన్ని మీరే సరిచూసుకోండి.</p>
+  <div class="hubgrid">${hubTiles()}</div>
+  <div class="qotd card" id="qotd"></div>
   <div class="stats">
     <div class="card stat"><div class="n">${C.length}</div><div class="l">texts</div></div>
     <div class="card stat"><div class="n">${tot('verses').toLocaleString()}</div><div class="l">verses — none left out</div></div>
@@ -67,6 +95,7 @@ $('#main').innerHTML=`
   </div>
 </section>
 <footer class="foot">Biblical Mirage · for study and comparison · Bible links: Bible Gateway (KJV) and Sajeeva Vahini (Telugu BSI).</footer>`;
+qotd();
 
 function renderCards(){
   let L=C.filter(g=>filt==='all'||segCls(g.gnostic)===filt);

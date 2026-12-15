@@ -21,30 +21,40 @@ applyFont(store.get('tefont','Mandali'));
 
 /* ---------- nav bar ---------- */
 function buildNav(active,opts){ opts=opts||{};
-  const cat=window.CATALOG||[];
-  const links=[`<a href="index.html" class="${active==='home'?'on':''}">🏠 Dashboard</a>`,`<a href="pamphlets.html" class="${active==='pamphlets'?'on':''}">📄 Pamphlets · కరపత్రాలు</a>`,`<a href="guide.html" class="${active==='guide'?'on':''}">❓ Guide · సహాయం</a>`]
-    .concat(cat.map(g=>`<a href="${g.href}" class="${active===g.slug?'on':''}">${esc(g.short)}</a>`));
-  const sel=[`<option value="index.html">🏠 Dashboard — all gospels</option>`,`<option value="pamphlets.html" ${active==='pamphlets'?'selected':''}>📄 Pamphlets · కరపత్రాలు</option>`,`<option value="guide.html" ${active==='guide'?'selected':''}>❓ Guide · ఎలా వాడాలి</option>`].concat(cat.map(g=>`<option value="${g.href}" ${active===g.slug?'selected':''}>${esc(g.title)}</option>`));
+  const cat=window.CATALOG||[], isG=cat.some(g=>g.slug===active);
+  const L=(href,key,label,sub)=>`<a href="${href}" class="nl ${active===key?'on':''}">${label}${sub?`<small>${sub}</small>`:''}</a>`;
+  const gcard=g=>`<a href="${g.href}" class="gi ${active===g.slug?'on':''}"><b>${esc(g.title||g.short)}</b><span class="tef notranslate" translate="no">${esc(g.te_title||'')}</span><em>${esc(((g.date||'').match(/(?:c\.\s*)?\d[\d–-]*(?:st|nd|rd|th)?(?:[–-]\d+(?:st|nd|rd|th)?)?\s*(?:century\s*)?B?CE/)||[''])[0])}</em></a>`;
+  const nav=`<nav class="mnav" id="mnav" aria-label="Site">
+    ${L('index.html','home','🏠 Home','ముఖ పుట')}
+    <div class="dd ${isG?'on':''}"><button class="nl ddb" aria-expanded="false">📚 Gospels<small>సువార్తలు ▾</small></button>
+      <div class="ddp mega"><div class="ddh">${cat.length} hidden gospels · బైబిల్‌లో చేర్చని సువార్తలు <a href="index.html#library">Library →</a></div><div class="ggrid">${cat.map(gcard).join('')}</div></div></div>
+    <div class="dd ${active==='pamphlets'?'on':''}"><button class="nl ddb" aria-expanded="false">📄 Pamphlets<small>కరపత్రాలు ▾</small></button>
+      <div class="ddp"><a href="pamphlets.html#cat-all">📄 All pamphlets · అన్ని కరపత్రాలు</a><a href="pamphlets.html#cat-contra">⚔ Contradiction leaflets · వైరుధ్యాల కరపత్రాలు</a><a href="pamphlets.html#cat-boothulu">🔞 Boothulu leaflets · బూతుల కరపత్రాలు</a></div></div>
+    ${L('contradictions.html','contra','⚔ Contradictions','వైరుధ్యాలు')}
+    ${L('boothulu.html','boothulu','🔞 Boothulu','బైబిల్ బూతులు')}
+    ${L('guide.html','guide','❓ Guide','సహాయం')}
+  </nav>`;
   const h=document.createElement('header'); h.className='top';
   h.innerHTML=`<div class="bar">
     <a class="brand notranslate" translate="no" href="index.html">📜 Biblical <span>Mirage</span></a>
-    <nav class="gnav" aria-label="Gospels">${links.join('')}</nav>
-    <select class="navsel notranslate" translate="no" aria-label="Go to a gospel">${sel.join('')}</select>
+    ${nav}
     <div class="tools">
       <button class="ibtn notranslate" translate="no" id="teBtn" title="Translate this whole page into Telugu">అ తెలుగు</button>
       <select class="ibtn fontsel notranslate" translate="no" id="fontSel" title="తెలుగు అక్షర శైలి · Telugu font" aria-label="Telugu font">${TE_FONTS.map(f=>`<option value="${f}" ${store.get('tefont','Mandali')===f?'selected':''} style="font-family:'${f}'">అ ${f}</option>`).join('')}</select>
-      <button class="ibtn" id="fsDown" title="Smaller text" aria-label="Smaller text">A−</button>
-      <button class="ibtn" id="fsUp" title="Larger text" aria-label="Larger text">A+</button>
-      <button class="ibtn" id="theme" title="Light / dark" aria-label="Light or dark theme">◐</button>
+      <span class="seg"><button class="ibtn" id="fsDown" title="Smaller text" aria-label="Smaller text">A−</button><button class="ibtn" id="fsUp" title="Larger text" aria-label="Larger text">A+</button><button class="ibtn" id="theme" title="Light / dark" aria-label="Light or dark theme">◐</button></span>
+      <button class="ibtn hamb" id="hamb" aria-label="Menu" aria-controls="mnav" aria-expanded="false">☰</button>
     </div></div><div id="gt"></div>`;
   document.body.prepend(h);
-  $('.navsel').onchange=e=>location.href=e.target.value;
+  const closeAll=()=>$$('.dd.open').forEach(d=>{d.classList.remove('open');d.querySelector('.ddb').setAttribute('aria-expanded','false')});
+  $$('.ddb').forEach(b=>b.onclick=e=>{e.stopPropagation();const d=b.parentNode,o=!d.classList.contains('open');closeAll();if(o){d.classList.add('open');b.setAttribute('aria-expanded','true')}});
+  document.addEventListener('click',e=>{if(!e.target.closest('.dd'))closeAll()});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeAll();h.classList.remove('menu')}});
+  $('#hamb').onclick=()=>{const o=h.classList.toggle('menu');$('#hamb').setAttribute('aria-expanded',o);$('#hamb').textContent=o?'✕':'☰'};
   $('#fontSel').onchange=e=>{applyFont(e.target.value);document.dispatchEvent(new CustomEvent('tefont',{detail:e.target.value}));toast('తెలుగు అక్షర శైలి: '+e.target.value)};
   if(TE.on) document.documentElement.classList.add('te-on');
   maybeWelcome();
   $('#fsDown').onclick=()=>fontStep(-.05); $('#fsUp').onclick=()=>fontStep(.05); $('#theme').onclick=cycleTheme;
   if(!opts.native) $('#teBtn').onclick=()=>{ if(TE.on){teCookie(null);location.reload();return} TE.on=true;teCookie('/en/te');teBtnUI();setEra();loadGT();pickTe();toast('Translating into Telugu…') };
-  const on=$('.gnav a.on'); if(on) on.scrollIntoView({inline:'center',block:'nearest'});
   if(TE.on&&!opts.native){teBtnUI();loadGT()}
 }
 
@@ -124,6 +134,7 @@ function maybeWelcome(){
    <ol>
     <li><b>🏠 Dashboard</b> — బైబిల్‌లో చేర్చని 11 సువార్తలు; ఏదైనా ఎంచుకుని పూర్తిగా చదవండి. <span>11 gospels left out of the Bible — pick one and read it all.</span></li>
     <li><b>📄 Pamphlets · కరపత్రాలు</b> — విభాగాల వారీగా బైబిల్ ప్రశ్నల కరపత్రాలు; ఆన్‌లైన్‌లో చదవండి లేదా PDF డౌన్‌లోడ్ చేయండి. <span>Bible-question pamphlets by category — read online or download PDFs.</span></li>
+    <li><b>⚔ Contradictions · వైరుధ్యాలు</b> — బైబిల్ వైరుధ్యాలు, ప్రతి వచనం పాత (1881) & కొత్త అనువాదాలతో; 🎤 మాట్లాడి వెతకండి. <span>Bible contradictions with old and new translations; search by voice.</span></li>
     <li><b>అ తెలుగు / A English</b> — భాష మార్చండి; <b>అ Mandali ▾</b> — మీకు నచ్చిన తెలుగు అక్షర శైలి ఎంచుకోండి. <span>Switch language and choose your Telugu font.</span></li>
     <li><b>EN ↗ · సజీవ వాహిని ↗ · Bible Gateway ↗</b> — ప్రతి వచనాన్ని మీ బైబిల్‌లో సరిచూసుకోండి. <span>Check every verse in your own Bible.</span></li>
     <li><b>🔗</b> ఏ వచనానికైనా లింక్ కాపీ చేసి పంచుకోండి. <span>Copy a link to any verse and share it.</span></li>
@@ -135,3 +146,25 @@ function maybeWelcome(){
 }
 
 function finishPage(){ eraWrap(document.body); setEra(); }
+
+/* ---------- 🎤 voice search (Telugu / English) for every search box ---------- */
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+function micify(inp){
+  if(!inp||inp.dataset.mic) return; inp.dataset.mic=1;
+  const g=document.createElement('span'); g.className='micg notranslate'; g.setAttribute('translate','no');
+  g.innerHTML=`<button type="button" class="mic" data-ml="te-IN" title="తెలుగులో మాట్లాడి వెతకండి · Speak in Telugu">🎤 తెలుగు</button><button type="button" class="mic" data-ml="en-IN" title="Speak in English to search">🎤 English</button>`;
+  inp.insertAdjacentElement('afterend',g);
+  let rec=null;
+  g.querySelectorAll('.mic').forEach(b=>b.onclick=()=>{
+    if(!SR){toast('ఈ బ్రౌజర్‌లో మైక్ వెతుకులాట లేదు — Chrome / Edge / Safari వాడండి · Voice search needs Chrome, Edge or Safari');return}
+    if(rec){rec.abort();return}
+    rec=new SR(); rec.lang=b.dataset.ml; rec.interimResults=true; rec.maxAlternatives=1;
+    b.classList.add('rec'); toast(b.dataset.ml==='te-IN'?'🎤 మాట్లాడండి…':'🎤 Speak now…');
+    rec.onresult=e=>{let t='';for(const r of e.results) t+=r[0].transcript; inp.value=t.trim(); inp.dispatchEvent(new Event('input',{bubbles:true}))};
+    rec.onerror=e=>toast(e.error==='not-allowed'?'మైక్ అనుమతి ఇవ్వండి · Allow the microphone':'🎤 '+e.error);
+    rec.onend=()=>{b.classList.remove('rec');rec=null;inp.focus()};
+    rec.start();
+  });
+}
+function micifyAll(){$$('input[type="search"]').forEach(micify)}
+window.addEventListener('load',()=>{micifyAll();setTimeout(micifyAll,800)});
