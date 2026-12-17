@@ -497,3 +497,9 @@ html{scroll-padding-top:170px}
 .ctabs .cc{flex:none;font-size:.75em;font-weight:700;background:var(--panel2);color:var(--muted);border-radius:999px;padding:1px 8px}
 .ctabs button.on .cc{background:rgba(255,255,255,.25);color:#fff}
 @media (max-width:720px){.ctabs{grid-template-columns:1fr 1fr;gap:6px}.ctabs button{padding:8px;min-height:48px}.ctabs .cn b{font-size:.84em}}
+/* ---------- multi-language: language picker + old/modern verse tags ---------- */
+.rlsel{max-width:150px;font-weight:600}
+.vtag{display:inline-block;font-size:.68em;font-weight:700;letter-spacing:.03em;padding:1px 6px;border-radius:999px;background:var(--accent);color:#fff;vertical-align:middle;margin-right:4px;font-family:Inter,system-ui,sans-serif}
+.vmod .vtag{background:#1f6b4f}
+.vmod{opacity:.92;border-top:1px dashed var(--line);padding-top:6px;margin-top:6px}
+@media(max-width:720px){.rlsel{max-width:118px;font-size:.82em}}

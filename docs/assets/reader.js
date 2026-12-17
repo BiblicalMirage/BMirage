@@ -123,7 +123,7 @@ function speak(id){
   if(speechSynthesis.speaking){speechSynthesis.cancel();return}
   const el=$('#s-'+CSS.escape(id)); if(!el) return;
   const u=new SpeechSynthesisUtterance([...el.querySelectorAll('.shead h2,.story,.vt')].map(n=>n.textContent).join('. '));
-  if(TE.on){u.lang='te-IN';const tv=speechSynthesis.getVoices().find(x=>/^te/i.test(x.lang));if(tv)u.voice=tv;else toast('No Telugu voice on this device')}
+  if(TE.on){u.lang=RLS[RL].sp;const tv=speechSynthesis.getVoices().find(x=>x.lang.toLowerCase().startsWith(RL));if(tv)u.voice=tv;else toast('No Telugu voice on this device')}
   u.rate=.95; speechSynthesis.speak(u); toast('Reading aloud — press 🔊 again to stop');
 }
 function gotoHash(){

@@ -6,7 +6,7 @@
 const C=window.CONTRA||{topics:[],items:[]}, TP={}, IT={};
 C.topics.forEach(t=>TP[t.id]=t); C.items.forEach(it=>IT[it.id]=it);
 window.CV=window.CV||{};
-let lang=store.get('blang','te'), font=store.get('tefont','Mandali'), kindF=store.get('ckind',''), view={};
+let lang=store.get('blang','te'), font=store.get(FKEY,F0), kindF=store.get('ckind',''), view={};
 buildNav('contra',{native:true});
 $('#teBtn').onclick=()=>setLang(lang==='te'?'en':'te');
 document.addEventListener('tefont',e=>{font=e.detail;route()});
@@ -16,9 +16,8 @@ const TB=(te,en,tag='p')=>lang==='both'?`<${tag} lang="te" class="tef">${te}</${
 const K={contradiction:['⚔','వైరుధ్యం','Contradiction'],absurdity:['🌀','అసంబద్ధత','Absurdity'],science:['🔬','శాస్త్రీయ తప్పు','Scientific error'],
   history:['🏛','చారిత్రక సమస్య','Historical problem'],morality:['⚖','నైతిక సమస్య','Moral problem'],prophecy:['🔮','నెరవేరని ప్రవచనం','Failed prophecy'],other:['❔','ఇతర ప్రశ్న','Other question']};
 const kb=k=>{const x=K[k]||K.other;return `<span class="ckind k-${k}">${x[0]} ${T(x[1],x[2])}</span>`};
-const ARCH='https://archive.org/details/holybiblecontain00madr/page/n', IMG=p=>`https://archive.org/download/holybiblecontain00madr/page/n${p-1}_w1100.jpg`;
 const pf=()=>font==='Mallanna'?'mallanna':'mandali';
-const pdf=(id,l)=>l==='en'?`contradictions/${id}_en.pdf`:`contradictions/${id}_${l}_${pf()}.pdf`;
+const pdf=(id,l)=>pdfPath('contradictions',id,l,pf());
 function setLang(l){lang=l;store.set('blang',l);route()}
 
 /* ---------- search ---------- */
@@ -40,8 +39,8 @@ function verse(r){
      <a href="${u.en}" target="_blank" rel="noopener" title="KJV on Bible Gateway">Bible Gateway ↗</a>
      <a href="${cmp}" target="_blank" rel="noopener" title="${T('పాత (KJV) vs కొత్త (NIV) ఇంగ్లీష్ అనువాదాలు పక్కపక్కనే','Old (KJV) vs new (NIV) English side by side')}">KJV ⇄ NIV ↗</a>
      <a class="tel" href="${u.te}" target="_blank" rel="noopener" title="ఆధునిక తెలుగు బైబిల్ — Sajeeva Vahini">సజీవ వాహిని ↗</a>
-     ${v.p?`<button class="old81" data-p="${v.p}" data-r="${esc(r)}" title="${T('1881 తెలుగు బైబిల్ అసలు పుట','Original page of the 1881 Telugu Bible')}">📜 1881 ${T('పుట','page')}</button>`:''}</span></div>`;
-  const en=v.en?`<p class="ven">${esc(v.en)}</p>`:'', te=v.te?`<p lang="te" class="vte tef">${esc(v.te)}</p>`:'';
+     ${v.p?`<button class="old81" data-p="${v.p}" data-r="${esc(r)}" title="${T('1881 తెలుగు బైబిల్ అసలు పుట','Original page of the 1881 Telugu Bible')}">📜 ${OLDBIB.year} ${T('పుట','page')}</button>`:''}</span></div>`;
+  const en=v.en?`<p class="ven">${esc(v.en)}</p>`:'', te=(v.te?`<p lang="${RL}" class="vte tef">${v.m?`<small class="vtag">📜 ${OLDBIB.year}</small> `:''}${esc(v.te)}</p>`:'')+(v.m?`<p lang="${RL}" class="vte vmod tef"><small class="vtag">BSI</small> ${esc(v.m)}</p>`:'');
   return `<div class="vbox">${head}${lang==='en'?en:lang==='te'?te:te+en}${v.cut?`<div class="muted small">… ${T('మిగతా వచనాలు పై లింకుల్లో చదవండి','read the rest with the links above')}</div>`:''}</div>`;
 }
 
@@ -65,7 +64,7 @@ function card(it,n,full){
 
 /* ---------- tools ---------- */
 const langSw=()=>`<div class="lsw notranslate" translate="no" role="group" aria-label="Language"><button data-l="te" class="${lang==='te'?'on':''}">తెలుగు</button><button data-l="en" class="${lang==='en'?'on':''}">English</button><button data-l="both" class="${lang==='both'?'on':''}">రెండూ · Both</button></div>`;
-const fontSw=()=>`<div class="lsw notranslate" translate="no" role="group" aria-label="Telugu font"><button data-f="Mandali" class="${font==='Mandali'?'on':''}" style="font-family:Mandali">మండలి</button><button data-f="Mallanna" class="${font==='Mallanna'?'on':''}" style="font-family:Mallanna">మల్లన్న</button></div>`;
+const fontSw=()=>RL!=='te'?'':`<div class="lsw notranslate" translate="no" role="group" aria-label="Telugu font"><button data-f="Mandali" class="${font==='Mandali'?'on':''}" style="font-family:Mandali">మండలి</button><button data-f="Mallanna" class="${font==='Mallanna'?'on':''}" style="font-family:Mallanna">మల్లన్న</button></div>`;
 const dls=id=>`<a class="btn sm" href="${pdf(id,'te')}" download>⬇ తెలుగు PDF</a><a class="btn sm" href="${pdf(id,'en')}" download>⬇ English PDF</a><a class="btn sm" href="${pdf(id,'both')}" download>⬇ రెండూ / Both</a>`;
 const kindChips=()=>`<div class="kchips">${['',...Object.keys(K)].map(k=>`<button data-k="${k}" class="${kindF===k?'on':''}">${k?K[k][0]+' '+T(K[k][1],K[k][2]):T('అన్నీ','All')} <small>${C.items.filter(i=>!k||i.k===k).length}</small></button>`).join('')}</div>`;
 function wire(){
@@ -73,7 +72,7 @@ function wire(){
   main.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{font=b.dataset.f;applyFont(font);const fs=$('#fontSel');if(fs)fs.value=font;route()});
   main.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{kindF=b.dataset.k;store.set('ckind',kindF);route()});
   main.querySelectorAll('[data-copy]').forEach(b=>b.onclick=()=>{const url=location.href.split('#')[0]+'#i='+b.dataset.copy;(navigator.clipboard?navigator.clipboard.writeText(url):Promise.reject()).then(()=>toast(T('లింక్ కాపీ అయింది','Link copied')),()=>prompt('Copy:',url))});
-  main.querySelectorAll('.old81').forEach(b=>b.onclick=()=>viewer(+b.dataset.p,b.dataset.r));
+  main.querySelectorAll('.old81').forEach(b=>b.onclick=()=>OLDBIB.img?viewer(+b.dataset.p,b.dataset.r):window.open(OLDBIB.view(+b.dataset.p),'_blank','noopener'));
   const q=$('#cq'); if(q){micify(q); let t; q.oninput=()=>{clearTimeout(t);t=setTimeout(()=>{history.replaceState(null,'',q.value.trim()?'#q='+encodeURIComponent(q.value.trim()):'#');showResults(q.value)},250)}}
   const rnd=$('#rnd'); if(rnd) rnd.onclick=()=>{const p=kindF?C.items.filter(i=>i.k===kindF):C.items;location.hash='i='+p[Math.floor(Math.random()*p.length)].id};
   finishPage();
@@ -84,9 +83,9 @@ function viewer(p,r){
   let z=1; const d=document.createElement('div'); d.className='v81'; d.setAttribute('role','dialog');
   const draw=()=>{d.innerHTML=`<div class="v81bar"><b>📜 1881 తెలుగు బైబిల్ · ${esc(teRef(r))} · ${T('పుట','page')} ${p}</b><span style="flex:1"></span>
     <button data-a="prev">◀ ${T('ముందు పుట','Prev')}</button><button data-a="next">${T('తర్వాతి పుట','Next')} ▶</button><button data-a="zo">−</button><button data-a="zi">+</button>
-    <a href="${ARCH}${p-1}/mode/1up" target="_blank" rel="noopener">archive.org ↗</a><button data-a="x">✕</button></div>
-    <div class="v81sc"><img src="${IMG(p)}" style="width:${Math.round(z*100)}%;max-width:${Math.round(z*900)}px" alt="1881 Telugu Bible page ${p}"><div class="muted small">${T('వచనం ఈ పుటలో లేకపోతే ◀ ▶ నొక్కండి. పుట లోడ్ కావడానికి కొన్ని క్షణాలు పట్టవచ్చు (archive.org).','If the verse is not on this page, use ◀ ▶. The page loads from archive.org and may take a few seconds.')}</div></div>`;
-    d.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{const a=b.dataset.a; if(a==='x') return d.remove(); if(a==='prev'&&p>1)p--; if(a==='next'&&p<1330)p++; if(a==='zi')z=Math.min(2.5,z+.25); if(a==='zo')z=Math.max(.5,z-.25); draw()})};
+    <a href="${OLDBIB.view(p)}" target="_blank" rel="noopener">archive.org ↗</a><button data-a="x">✕</button></div>
+    <div class="v81sc"><img src="${OLDBIB.img(p)}" style="width:${Math.round(z*100)}%;max-width:${Math.round(z*900)}px" alt="1881 Telugu Bible page ${p}"><div class="muted small">${T('వచనం ఈ పుటలో లేకపోతే ◀ ▶ నొక్కండి. పుట లోడ్ కావడానికి కొన్ని క్షణాలు పట్టవచ్చు (archive.org).','If the verse is not on this page, use ◀ ▶. The page loads from archive.org and may take a few seconds.')}</div></div>`;
+    d.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{const a=b.dataset.a; if(a==='x') return d.remove(); if(a==='prev'&&p>1)p--; if(a==='next'&&p<OLDBIB.max)p++; if(a==='zi')z=Math.min(2.5,z+.25); if(a==='zo')z=Math.max(.5,z-.25); draw()})};
   draw(); d.onclick=e=>{if(e.target===d) d.remove()}; document.addEventListener('keydown',function k(e){if(!document.body.contains(d))return document.removeEventListener('keydown',k); if(e.key==='Escape')d.remove(); if(e.key==='ArrowRight'){p++;draw()} if(e.key==='ArrowLeft'&&p>1){p--;draw()}});
   document.body.append(d);
 }

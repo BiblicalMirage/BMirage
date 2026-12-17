@@ -4,20 +4,33 @@ const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;',
 const store={get(k,d){try{const v=localStorage.getItem('hg:'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('hg:'+k,JSON.stringify(v))}catch(e){}}};
 function toast(m){let t=$('#toast');if(!t){t=document.createElement('div');t.id='toast';t.className='toast';document.body.append(t)}t.textContent=m;t.classList.add('show');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),1800)}
 
+/* ---------- regional language of this copy of the site (te = root site; kn/hi/ta = sub-folders) ---------- */
+const RL=window.RL||'te';
+const RLS={te:{n:'\u0c24\u0c46\u0c32\u0c41\u0c17\u0c41',e:'Telugu',sp:'te-IN',sv:0,dir:''},kn:{n:'\u0c95\u0ca8\u0ccd\u0ca8\u0ca1',e:'Kannada',sp:'kn-IN',sv:21,dir:'kn/'},hi:{n:'\u0939\u093f\u0928\u094d\u0926\u0940',e:'Hindi',sp:'hi-IN',sv:18,dir:'hi/'},ta:{n:'\u0ba4\u0bae\u0bbf\u0bb4\u0bcd',e:'Tamil',sp:'ta-IN',sv:42,dir:'ta/'}};
+const RL_LIVE=window.RL_LIVE||['te','kn'];
+const OLDBIB=Object.assign({year:'1881',view:p=>`https://archive.org/details/holybiblecontain00madr/page/n${p-1}/mode/1up`,img:p=>`https://archive.org/download/holybiblecontain00madr/page/n${p-1}_w1100.jpg`,pageimg:n=>`img/boothulu/pages/p${n}.jpg`,max:1330},window.OLDBIB||{});
+/* PDF path for section dir/id in language l ('te' = regional, 'en', 'both'); tf = Telugu font suffix (root site only) */
+function pdfPath(dir,id,l,tf){ if(RL==='te') return l==='en'?`${dir}/${id}_en.pdf`:`${dir}/${id}_${l}${tf?'_'+tf:''}.pdf`;
+  return l==='en'?`../${dir}/${id}_en.pdf`:`${dir}/${id}_${l==='te'?RL:'both'}.pdf`; }
+function langHref(code){ // same page in another regional language
+  const f=(location.pathname.split('/').pop()||'index.html')+location.search+location.hash;
+  return (RL==='te'?'':'../')+RLS[code].dir+f; }
+
 /* ---------- theme + font size ---------- */
 (function(){const th=store.get('theme',null); if(th) document.documentElement.dataset.theme=th; document.documentElement.style.setProperty('--fs',store.get('fs',1));})();
 function cycleTheme(){const r=document.documentElement;const dark=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches;r.dataset.theme=dark?'light':'dark';store.set('theme',r.dataset.theme)}
 function fontStep(d){let f=+store.get('fs',1);f=Math.min(1.4,Math.max(.85,Math.round((f+d)*100)/100));store.set('fs',f);document.documentElement.style.setProperty('--fs',f)}
 
 /* ---------- Telugu font (site-wide, chosen by the reader) ---------- */
-const TE_FONTS=['Mandali','Mallanna','NTR','Suranna','Gidugu','Ramaraja','Tenali Ramakrishna','Gurajada'];
+const TE_FONTS={te:['Mandali','Mallanna','NTR','Suranna','Gidugu','Ramaraja','Tenali Ramakrishna','Gurajada'],kn:['Noto Sans Kannada','Baloo Tamma 2','Hubballi'],hi:['Noto Sans Devanagari','Mukta','Hind','Tiro Devanagari Hindi'],ta:['Noto Sans Tamil','Mukta Malar','Catamaran','Hind Madurai']}[RL];
+const FKEY=RL==='te'?'tefont':'tefont_'+RL, F0=TE_FONTS[0];
 function applyFont(f){
-  if(!TE_FONTS.includes(f)) f='Mandali';
+  if(!TE_FONTS.includes(f)) f=F0;
   const id='gf-'+f.replace(/ /g,'');
   if(!document.getElementById(id)){const l=document.createElement('link');l.id=id;l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family='+f.replace(/ /g,'+')+'&display=swap';document.head.append(l)}
-  document.documentElement.style.setProperty('--tefont',`'${f}'`); store.set('tefont',f);
+  document.documentElement.style.setProperty('--tefont',`'${f}'`); store.set(FKEY,f);
 }
-applyFont(store.get('tefont','Mandali'));
+applyFont(store.get(FKEY,F0));
 
 /* ---------- nav bar ---------- */
 function buildNav(active,opts){ opts=opts||{};
@@ -39,8 +52,9 @@ function buildNav(active,opts){ opts=opts||{};
     <a class="brand notranslate" translate="no" href="index.html">📜 Biblical <span>Mirage</span></a>
     ${nav}
     <div class="tools">
+      <select class="ibtn rlsel notranslate" translate="no" id="rlSel" title="Language" aria-label="Site language">${RL_LIVE.map(c=>`<option value="${c}" ${c===RL?'selected':''}>${RLS[c].n} + English</option>`).join('')}</select>
       <button class="ibtn notranslate" translate="no" id="teBtn" title="Translate this whole page into Telugu">అ తెలుగు</button>
-      <select class="ibtn fontsel notranslate" translate="no" id="fontSel" title="తెలుగు అక్షర శైలి · Telugu font" aria-label="Telugu font">${TE_FONTS.map(f=>`<option value="${f}" ${store.get('tefont','Mandali')===f?'selected':''} style="font-family:'${f}'">అ ${f}</option>`).join('')}</select>
+      <select class="ibtn fontsel notranslate" translate="no" id="fontSel" title="తెలుగు అక్షర శైలి · Telugu font" aria-label="Telugu font">${TE_FONTS.map(f=>`<option value="${f}" ${store.get(FKEY,F0)===f?'selected':''} style="font-family:'${f}'">అ ${f}</option>`).join('')}</select>
       <span class="seg"><button class="ibtn" id="fsDown" title="Smaller text" aria-label="Smaller text">A−</button><button class="ibtn" id="fsUp" title="Larger text" aria-label="Larger text">A+</button><button class="ibtn" id="theme" title="Light / dark" aria-label="Light or dark theme">◐</button></span>
       <button class="ibtn hamb" id="hamb" aria-label="Menu" aria-controls="mnav" aria-expanded="false">☰</button>
     </div></div>
@@ -52,17 +66,18 @@ function buildNav(active,opts){ opts=opts||{};
   document.addEventListener('click',e=>{if(!e.target.closest('.dd'))closeAll()});
   document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeAll();h.classList.remove('menu')}});
   $('#hamb').onclick=()=>{const o=h.classList.toggle('menu');$('#hamb').setAttribute('aria-expanded',o);$('#hamb').textContent=o?'✕':'☰'};
+  $('#rlSel').onchange=e=>{location.href=langHref(e.target.value)};
   $('#fontSel').onchange=e=>{applyFont(e.target.value);document.dispatchEvent(new CustomEvent('tefont',{detail:e.target.value}));toast('తెలుగు అక్షర శైలి: '+e.target.value)};
   topSearch();
   if(TE.on) document.documentElement.classList.add('te-on');
   maybeWelcome();
   $('#fsDown').onclick=()=>fontStep(-.05); $('#fsUp').onclick=()=>fontStep(.05); $('#theme').onclick=cycleTheme;
-  if(!opts.native) $('#teBtn').onclick=()=>{ if(TE.on){teCookie(null);location.reload();return} TE.on=true;teCookie('/en/te');teBtnUI();setEra();loadGT();pickTe();toast('Translating into Telugu…') };
+  if(!opts.native) $('#teBtn').onclick=()=>{ if(TE.on){teCookie(null);location.reload();return} TE.on=true;teCookie('/en/'+RL);teBtnUI();setEra();loadGT();pickTe();toast('Translating into Telugu…') };
   if(TE.on&&!opts.native){teBtnUI();loadGT()}
 }
 
 /* ---------- Telugu (Google Translate, whole page) ---------- */
-const TE={on:/googtrans=\/en\/te/.test(document.cookie)};
+const TE={on:new RegExp('googtrans=/en/'+RL).test(document.cookie)};
 function teCookie(val){
   const hs=[location.hostname,'.'+location.hostname.split('.').slice(-2).join('.')];
   const exp=val?'':';expires=Thu, 01 Jan 1970 00:00:00 GMT';
@@ -71,14 +86,14 @@ function teCookie(val){
 }
 function loadGT(){
   if(window.__gtLoaded) return; window.__gtLoaded=1;
-  window.gtInit=()=>new google.translate.TranslateElement({pageLanguage:'en',includedLanguages:'te,en',autoDisplay:false},'gt');
+  window.gtInit=()=>new google.translate.TranslateElement({pageLanguage:'en',includedLanguages:RL+',en',autoDisplay:false},'gt');
   const s=document.createElement('script'); s.src='https://translate.google.com/translate_a/element.js?cb=gtInit';
   s.onerror=()=>{toast('Translation needs an internet connection');TE.on=false;teBtnUI()};
   document.head.appendChild(s);
 }
 function pickTe(n=0){
   const c=document.querySelector('#gt select.goog-te-combo');
-  if(c&&[...c.options].some(o=>o.value==='te')){c.value='te';c.dispatchEvent(new Event('change'));return}
+  if(c&&[...c.options].some(o=>o.value===RL)){c.value=RL;c.dispatchEvent(new Event('change'));return}
   if(n<60) setTimeout(()=>pickTe(n+1),250); else toast('Could not reach Google Translate');
 }
 function teBtnUI(){const b=$('#teBtn'); if(!b) return; b.classList.toggle('on',TE.on); b.textContent=TE.on?'A English':'అ తెలుగు'; b.title=TE.on?'Back to English':'Translate this whole page into Telugu'}
@@ -107,13 +122,14 @@ function eraWrap(root){
 function setEra(){$$('.era').forEach(e=>e.textContent=TE.on?e.dataset.te:e.dataset.en)}
 
 /* ---------- Bible links: Bible Gateway (English, KJV) + Sajeeva Vahini (Telugu BSI) ---------- */
+const BK=['Genesis','Exodus','Leviticus','Numbers','Deuteronomy','Joshua','Judges','Ruth','1 Samuel','2 Samuel','1 Kings','2 Kings','1 Chronicles','2 Chronicles','Ezra','Nehemiah','Esther','Job','Psalms','Proverbs','Ecclesiastes','Song of Solomon','Isaiah','Jeremiah','Lamentations','Ezekiel','Daniel','Hosea','Joel','Amos','Obadiah','Jonah','Micah','Nahum','Habakkuk','Zephaniah','Haggai','Zechariah','Malachi','Matthew','Mark','Luke','John','Acts','Romans','1 Corinthians','2 Corinthians','Galatians','Ephesians','Philippians','Colossians','1 Thessalonians','2 Thessalonians','1 Timothy','2 Timothy','Titus','Philemon','Hebrews','James','1 Peter','2 Peter','1 John','2 John','3 John','Jude','Revelation'];
 const SV_SLUG={'psalm':'psalms','song of songs':'song-of-solomon'};
 function parseRef(ref){const m=String(ref).match(/^((?:[123] )?[A-Z][A-Za-z]+(?: of [A-Z][a-z]+)?)\s+(\d+)(?::(\d+))?/);return m?{book:m[1],ch:m[2],vs:m[3]||'1'}:null}
 function bibleUrls(ref){
   const p=parseRef(ref); if(!p) return null;
   const slug=(SV_SLUG[p.book.toLowerCase()]||p.book.toLowerCase()).replace(/ /g,'-');
   return {en:`https://www.biblegateway.com/passage/?search=${encodeURIComponent(ref.replace(/–/g,'-'))}&version=KJV`,
-          te:`https://www.sajeevavahini.com/mobile-bible/telugu-bible-bsi/${slug}/${p.ch}/${p.vs}`};
+          te:RL==='te'?`https://www.sajeevavahini.com/mobile-bible/telugu-bible-bsi/${slug}/${p.ch}/${p.vs}`:`https://sajeevavahini.com/bible/?booknumber=${BK.indexOf(p.book)+1}&chapterid=${p.ch}&b1=${RLS[RL].sv}&b2=1&versenumber=${p.vs}`};
 }
 function parPill(ref){
   const u=bibleUrls(ref); if(!u) return `<span class="par"><span class="r">${esc(ref)}</span></span>`;
@@ -155,7 +171,7 @@ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 function micify(inp,compact){
   if(!inp||inp.dataset.mic) return; inp.dataset.mic=1;
   const g=document.createElement('span'); g.className='micg notranslate'; g.setAttribute('translate','no');
-  g.innerHTML=`<button type="button" class="mic" data-ml="te-IN" title="తెలుగులో మాట్లాడి వెతకండి · Speak in Telugu">🎤 ${compact?'తె':'తెలుగు'}</button><button type="button" class="mic" data-ml="en-IN" title="Speak in English to search">🎤 ${compact?'EN':'English'}</button>`;
+  g.innerHTML=`<button type="button" class="mic" data-ml="${RLS[RL].sp}" title="తెలుగులో మాట్లాడి వెతకండి · Speak in Telugu">🎤 ${compact?'తె':'తెలుగు'}</button><button type="button" class="mic" data-ml="en-IN" title="Speak in English to search">🎤 ${compact?'EN':'English'}</button>`;
   if(compact) g.classList.add('cmp');
   inp.insertAdjacentElement('afterend',g);
   let rec=null;
@@ -163,7 +179,7 @@ function micify(inp,compact){
     if(!SR){toast('ఈ బ్రౌజర్‌లో మైక్ వెతుకులాట లేదు — Chrome / Edge / Safari వాడండి · Voice search needs Chrome, Edge or Safari');return}
     if(rec){rec.abort();return}
     rec=new SR(); rec.lang=b.dataset.ml; rec.interimResults=true; rec.maxAlternatives=1;
-    b.classList.add('rec'); toast(b.dataset.ml==='te-IN'?'🎤 మాట్లాడండి…':'🎤 Speak now…');
+    b.classList.add('rec'); toast(b.dataset.ml!=='en-IN'?'🎤 మాట్లాడండి…':'🎤 Speak now…');
     rec.onresult=e=>{let t='';for(const r of e.results) t+=r[0].transcript; inp.value=t.trim(); inp.dispatchEvent(new Event('input',{bubbles:true}))};
     rec.onerror=e=>toast(e.error==='not-allowed'?'మైక్ అనుమతి ఇవ్వండి · Allow the microphone':'🎤 '+e.error);
     rec.onend=()=>{b.classList.remove('rec');rec=null;inp.focus()};

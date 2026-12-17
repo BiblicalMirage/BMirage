@@ -3,7 +3,7 @@
 (function(){
 const S=window.BOOTHULU||[], ID=window.BOOTHULU_ID;
 let lang=store.get('blang','te');          // 'te' | 'en' | 'both'
-let font=store.get('tefont','Mandali');
+let font=store.get(FKEY,F0);
 let onlyMiss=false;
 let showImg=store.get('bimg2',true);
 buildNav('boothulu',{native:true});
@@ -12,16 +12,15 @@ function setLang(l){lang=l;store.set('blang',l);render()}
 function setFont(f){font=f;applyFont(f);const fs=$('#fontSel');if(fs)fs.value=f;render()}
 document.addEventListener('tefont',e=>{font=e.detail;render()});
 const main=$('#main');
-const ARCH='https://archive.org/details/holybiblecontain00madr/page/n';
 const links=it=>it.refs.map(r=>{const u=bibleUrls(r)||{};return `<a class="tel" href="${u.te}" target="_blank" rel="noopener" title="Sajeeva Vahini — తెలుగు బైబిల్">సజీవ వాహిని ↗</a><a href="${u.en}" target="_blank" rel="noopener" title="Bible Gateway — KJV">Bible Gateway ↗</a>`}).join('');
 const modernBlock=it=>`<div class="pv mod"><div class="pr"><b>${T('ఆధునిక తెలుగు బైబిల్ (సజీవ వాహిని)','Modern Telugu Bible (Sajeeva Vahini)')}</b><span>${links(it)}</span></div><p lang="te" class="tef">${esc(it.modern_te||'')}</p></div>
   ${it.modern_diff_te||it.modern_diff_en?`<div class="bdiff ${it.missing_in_modern?'miss':''}"><b>${it.missing_in_modern?'⚠ ':''}${T('1881 vs ఆధునిక బైబిల్ — తేడాలు','1881 vs modern Telugu Bible — differences')}</b>${lang==='both'?`<p lang="te" class="tef">${esc(it.modern_diff_te)}</p><p>${esc(it.modern_diff_en)}</p>`:`<p class="${lang==='te'?'tef':''}">${esc(lang==='en'?it.modern_diff_en:it.modern_diff_te)}</p>`}</div>`:''}`;
 const T=(te,en)=>lang==='en'?en:lang==='te'?te:`${te} · ${en}`;
 const pf=()=>font==='Mallanna'?'mallanna':'mandali';
-const pdfs=(id)=>({te:`boothulu/${id}_te_${pf()}.pdf`,en:`boothulu/${id}_en.pdf`,both:`boothulu/${id}_both_${pf()}.pdf`});
+const pdfs=(id)=>({te:pdfPath('boothulu',id,'te',pf()),en:pdfPath('boothulu',id,'en'),both:pdfPath('boothulu',id,'both',pf())});
 function tools(id){const p=pdfs(id);return `<div class="ptools">
   <div class="lsw notranslate" translate="no" role="group" aria-label="Language"><button data-l="te" class="${lang==='te'?'on':''}">తెలుగు</button><button data-l="en" class="${lang==='en'?'on':''}">English</button><button data-l="both" class="${lang==='both'?'on':''}">రెండూ · Both</button></div>
-  <div class="lsw notranslate" translate="no" role="group" aria-label="Telugu font"><button data-f="Mandali" class="${font==='Mandali'?'on':''}" style="font-family:Mandali">మండలి</button><button data-f="Mallanna" class="${font==='Mallanna'?'on':''}" style="font-family:Mallanna">మల్లన్న</button></div>
+  ${RL!=='te'?'':`<div class="lsw notranslate" translate="no" role="group" aria-label="Telugu font"><button data-f="Mandali" class="${font==='Mandali'?'on':''}" style="font-family:Mandali">మండలి</button><button data-f="Mallanna" class="${font==='Mallanna'?'on':''}" style="font-family:Mallanna">మల్లన్న</button></div>`}
   ${ID?`<button class="tog ${showImg?'on':''}" id="imgT">📜 ${T('1881 ముద్రణ చూపించు','Show 1881 print')}</button><button class="tog ${onlyMiss?'on':''}" id="missT">⚠ ${T('ఆధునిక బైబిల్‌లో తీసివేసినవి మాత్రమే','Only passages cut in the modern Bible')}</button>`:''}
   <span style="flex:1"></span>
   <a class="btn" href="${p.te}" download>⬇ తెలుగు PDF</a><a class="btn" href="${p.en}" download>⬇ English PDF</a><a class="btn" href="${p.both}" download>⬇ రెండూ / Both PDF</a></div>`}
@@ -51,7 +50,7 @@ function renderIndex(){
 function renderSection(){
   const i=S.findIndex(s=>s.id===ID), s=S[i]; if(!s){main.innerHTML='Not found';return}
   document.title=(lang==='en'?s.title_en:s.title_te)+' — బైబిల్ బూతులు';
-  const te=it=>`<div class="pv b81"><div class="pr"><b>${esc(it.label_te)}</b><span>${links(it)} · 1881 · ${it.printed_pages&&it.printed_pages.length?T('పుట','p.')+' '+it.printed_pages.join(', '):T('స్కాన్ పుట','scan p.')+' '+it.pdf_pages.join(', ')} · <a href="${ARCH}${it.pdf_pages[0]-1}/mode/1up" target="_blank" rel="noopener">${T('స్కాన్ చూడండి','view scan')} ↗</a></span></div><p lang="te" class="tef">${esc(it.te_1881)}</p>${it.notes_1881?`<div class="muted" style="font-size:.85em">${esc(it.notes_1881)}</div>`:''}${showImg?it.crops.map(c=>`<img class="bimg" src="img/boothulu/${c}.jpg" alt="1881 print: ${esc(it.label_en)}" loading="lazy">`).join(''):''}<div class="bpages">📄 ${T('అసలు 1881 పుటలు','Original 1881 pages')}: ${[...new Set(it.pdf_pages)].map(n=>`<a href="img/boothulu/pages/p${n}.jpg" target="_blank" rel="noopener">${T('పుట','page')} ${n}</a>`).join(' · ')}</div></div>${modernBlock(it)}`;
+  const te=it=>`<div class="pv b81"><div class="pr"><b>${esc(it.label_te)}</b><span>${links(it)} · ${OLDBIB.year} · ${it.printed_pages&&it.printed_pages.length?T('పుట','p.')+' '+it.printed_pages.join(', '):T('స్కాన్ పుట','scan p.')+' '+it.pdf_pages.join(', ')} · <a href="${OLDBIB.view(it.pdf_pages[0])}" target="_blank" rel="noopener">${T('స్కాన్ చూడండి','view scan')} ↗</a></span></div><p lang="${RL}" class="tef">${esc(it.te_1881)}</p>${it.notes_1881?`<div class="muted" style="font-size:.85em">${esc(it.notes_1881)}</div>`:''}${showImg?it.crops.map(c=>`<img class="bimg" src="img/boothulu/${c}.jpg" alt="1881 print: ${esc(it.label_en)}" loading="lazy">`).join(''):''}<div class="bpages">📄 ${T('అసలు 1881 పుటలు','Original 1881 pages')}: ${[...new Set(it.pdf_pages)].map(n=>`<a href="${OLDBIB.pageimg(n)}" target="_blank" rel="noopener">${T('పుట','page')} ${n}</a>`).join(' · ')}</div></div>${modernBlock(it)}`;
   const en=it=>`<div class="pv"><div class="pr"><b>${esc(it.label_en)} (KJV)</b><span>${links(it)}</span></div><p>${it.kjv.map(([n,t])=>`<sup>${n}</sup>${esc(t)}`).join(' ')}</p></div>`;
   main.style.setProperty('--c','#5a1414');
   main.innerHTML=`<section class="pcover" style="--c:#5a1414"><div class="series notranslate" translate="no">బైబిల్ బూతులు · Bible Boothulu · ${String(i+1).padStart(2,'0')}</div>
