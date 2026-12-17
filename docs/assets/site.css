@@ -392,7 +392,7 @@ p.en2{color:var(--muted)}
 .ddp>a{display:block;padding:8px 12px;border-radius:9px;text-decoration:none;color:var(--ink);font-size:.92em}
 .ddp>a:hover{background:var(--accent-soft);color:var(--accent)}
 .dd.open .ddp{display:block}
-@media (hover:hover) and (min-width:1181px){.dd:hover .ddp{display:block}.dd:hover>.nl{background:var(--panel);border-color:var(--line)}}
+@media (hover:hover){.top:not(.compact) .mnav .dd:hover .ddp{display:block}.top:not(.compact) .mnav .dd:hover>.nl{background:var(--panel);border-color:var(--line)}}
 .ddp.mega{width:min(900px,92vw);left:50%;transform:translateX(-35%);padding:12px}
 .ddh{display:flex;justify-content:space-between;gap:10px;font-size:.8em;color:var(--muted);padding:0 4px 8px;border-bottom:1px solid var(--line);margin-bottom:8px}
 .ggrid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
@@ -408,18 +408,31 @@ p.en2{color:var(--muted)}
 .seg .ibtn:last-child{border-radius:0 999px 999px 0}
 .fontsel{max-width:130px}
 .hamb{display:none;font-size:1.05em}
-@media (max-width:1180px){
-  .bar{flex-wrap:wrap}
-  .mnav{display:none;order:9;flex-basis:100%;flex-direction:column;align-items:stretch;padding:6px 0 10px;border-top:1px solid var(--line);margin-top:4px}
-  .top.menu .mnav{display:flex}
-  .mnav .nl{flex-direction:row;justify-content:flex-start;gap:8px;padding:10px 12px;font-size:1em}
-  .dd{flex-direction:column}
-  .ddp,.ddp.mega{position:static;transform:none;width:auto;box-shadow:none;border:0;padding:0 0 6px 20px;background:none}
-  .ggrid{grid-template-columns:repeat(2,1fr)}
-  .hamb{display:inline-block}
-  .tools{margin-left:auto}
-}
-@media (max-width:720px){.ggrid{grid-template-columns:1fr}.seg{display:none}.top.menu .seg{display:inline-flex}}
+/* compact (hamburger) mode: switched on by site.js whenever the one-row nav does not fit —
+   depends on the language's label widths, font size and screen width, not on a fixed breakpoint */
+.top.compact .bar{flex-wrap:wrap}
+.top.compact .mnav{display:none;order:9;flex-basis:100%;flex-direction:column;align-items:stretch;padding:6px 0 10px;border-top:1px solid var(--line);margin-top:4px;max-height:calc(100vh - 120px);overflow:auto}
+.top.compact.menu .mnav{display:flex}
+.top.compact .mnav .nl{flex-direction:row;justify-content:flex-start;gap:8px;padding:10px 12px;font-size:1em;white-space:normal;text-align:left}
+.top.compact .mnav .dd{flex-direction:column}
+.top.compact .mnav .ddp,.top.compact .mnav .ddp.mega{position:static;transform:none;width:auto;box-shadow:none;border:0;padding:0 0 6px 20px;background:none}
+.top.compact .ggrid{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+.top.compact .hamb{display:inline-block}
+.top.compact .tools{margin-left:auto;min-width:0;flex-wrap:wrap;justify-content:flex-end}
+.top.compact .brand{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
+/* display-settings panel (font, A-/A+, theme; on narrow screens also the translate button) */
+.tdd{position:relative}
+.tdd .tpanel{left:auto;right:0;min-width:230px;padding:10px;flex-direction:column;align-items:stretch;gap:8px}
+.tdd.open .tpanel{display:flex}
+.tpanel .fontsel{max-width:none;width:100%}
+.tpanel .seg{display:flex}.tpanel .seg .ibtn{flex:1}
+.tpanel #teBtn{width:100%}
+.aab{font-weight:700}
+.top.narrow .brand{font-size:.98em}
+.top.narrow .bar{gap:5px;padding:7px 10px}
+.top.narrow .rlsel{max-width:92px;font-size:.78em;padding-left:6px;padding-right:4px}
+.top.narrow .aab,.top.narrow .hamb{padding:5px 7px}
+@media (max-width:720px){.ggrid{grid-template-columns:1fr}}
 /* ---------- dashboard hub ---------- */
 .hhero{padding-top:34px}
 .hhero .hk{color:var(--te);font-weight:600;font-size:.9em}

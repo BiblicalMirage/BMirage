@@ -7,7 +7,7 @@ function toast(m){let t=$('#toast');if(!t){t=document.createElement('div');t.id=
 /* ---------- regional language of this copy of the site (te = root site; kn/hi/ta = sub-folders) ---------- */
 const RL=window.RL||'te';
 const RLS={te:{n:'\u0c24\u0c46\u0c32\u0c41\u0c17\u0c41',e:'Hindi',sp:'te-IN',sv:0,dir:''},kn:{n:'\u0c95\u0ca8\u0ccd\u0ca8\u0ca1',e:'Kannada',sp:'kn-IN',sv:21,dir:'kn/'},hi:{n:'\u0939\u093f\u0928\u094d\u0926\u0940',e:'Hindi',sp:'hi-IN',sv:18,dir:'hi/'},ta:{n:'\u0ba4\u0bae\u0bbf\u0bb4\u0bcd',e:'Tamil',sp:'ta-IN',sv:42,dir:'ta/'}};
-const RL_LIVE=window.RL_LIVE||['te','kn','hi'];
+const RL_LIVE=window.RL_LIVE||['te','kn','hi','ta'];
 const OLDBIB=Object.assign({year:'1881',view:p=>`https://archive.org/details/holybiblecontain00madr/page/n${p-1}/mode/1up`,img:p=>`https://archive.org/download/holybiblecontain00madr/page/n${p-1}_w1100.jpg`,pageimg:n=>`img/boothulu/pages/p${n}.jpg`,max:1330},window.OLDBIB||{});
 /* PDF path for section dir/id in language l ('te' = regional, 'en', 'both'); tf = Hindi font suffix (root site only) */
 function pdfPath(dir,id,l,tf){ if(RL==='te') return l==='en'?`${dir}/${id}_en.pdf`:`${dir}/${id}_${l}${tf?'_'+tf:''}.pdf`;
@@ -54,8 +54,11 @@ function buildNav(active,opts){ opts=opts||{};
     <div class="tools">
       <select class="ibtn rlsel notranslate" translate="no" id="rlSel" title="Language" aria-label="Site language">${RL_LIVE.map(c=>`<option value="${c}" ${c===RL?'selected':''}>${RLS[c].n} + English</option>`).join('')}</select>
       <button class="ibtn notranslate" translate="no" id="teBtn" title="Translate this whole page into Hindi">अ हिन्दी</button>
-      <select class="ibtn fontsel notranslate" translate="no" id="fontSel" title="हिन्दी फ़ॉन्ट · Hindi font" aria-label="Hindi font">${TE_FONTS.map(f=>`<option value="${f}" ${store.get(FKEY,F0)===f?'selected':''} style="font-family:'${f}'">अ ${f}</option>`).join('')}</select>
-      <span class="seg"><button class="ibtn" id="fsDown" title="Smaller text" aria-label="Smaller text">A−</button><button class="ibtn" id="fsUp" title="Larger text" aria-label="Larger text">A+</button><button class="ibtn" id="theme" title="Light / dark" aria-label="Light or dark theme">◐</button></span>
+      <div class="dd tdd"><button class="ibtn ddb aab notranslate" translate="no" id="aaBtn" aria-expanded="false" title="Text size, font, theme" aria-label="Display settings">Aa ▾</button>
+      <div class="ddp tpanel" id="tpanel">
+        <select class="ibtn fontsel notranslate" translate="no" id="fontSel" title="हिन्दी फ़ॉन्ट · Hindi font" aria-label="Hindi font">${TE_FONTS.map(f=>`<option value="${f}" ${store.get(FKEY,F0)===f?'selected':''} style="font-family:'${f}'">अ ${f}</option>`).join('')}</select>
+        <span class="seg"><button class="ibtn" id="fsDown" title="Smaller text" aria-label="Smaller text">A−</button><button class="ibtn" id="fsUp" title="Larger text" aria-label="Larger text">A+</button><button class="ibtn" id="theme" title="Light / dark" aria-label="Light or dark theme">◐</button></span>
+      </div></div>
       <button class="ibtn hamb" id="hamb" aria-label="Menu" aria-controls="mnav" aria-expanded="false">☰</button>
     </div></div>
     <div class="sbar"><div class="gs"><span class="gsi">🔍</span><input type="search" id="topq" autocomplete="off" placeholder="खोजें · Search — यहूदा, Goliath, मत्ती 27…" aria-label="Search the whole site"><div id="topres" class="topres" role="listbox"></div></div></div>
@@ -66,12 +69,28 @@ function buildNav(active,opts){ opts=opts||{};
   document.addEventListener('click',e=>{if(!e.target.closest('.dd'))closeAll()});
   document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeAll();h.classList.remove('menu')}});
   $('#hamb').onclick=()=>{const o=h.classList.toggle('menu');$('#hamb').setAttribute('aria-expanded',o);$('#hamb').textContent=o?'✕':'☰'};
+  // one-row nav or hamburger? decided by measuring, so long labels (kn/hi/ta, Google Translate, A+) never overlap
+  const bar=h.querySelector('.bar'), mnav=h.querySelector('.mnav'); let fitQ=0;
+  const fitNav=()=>{fitQ=0;
+    h.classList.remove('compact','narrow');
+    {const tb=$('#teBtn'),tw=h.querySelector('.tdd'); if(tb.parentNode!==tw.parentNode) tw.parentNode.insertBefore(tb,tw)}
+    const tools=h.querySelector('.tools'), br=h.querySelector('.brand');
+    const need=br.offsetWidth+tools.offsetWidth+[...mnav.children].reduce((a,c)=>a+c.offsetWidth,0)+60;
+    if(mnav.scrollWidth>mnav.clientWidth+1||bar.scrollWidth>bar.clientWidth+1||need>bar.clientWidth) h.classList.add('compact');
+    if(h.classList.contains('compact')&&bar.clientWidth<560) h.classList.add('narrow');
+    const tb=$('#teBtn'), tp=$('#tpanel'), tw=h.querySelector('.tdd');
+    if(h.classList.contains('narrow')){ if(tb.parentNode!==tp) tp.prepend(tb) } else if(tb.parentNode!==tw.parentNode) tw.parentNode.insertBefore(tb,tw);
+    if(!h.classList.contains('compact')&&h.classList.contains('menu')){h.classList.remove('menu');$('#hamb').textContent='☰';$('#hamb').setAttribute('aria-expanded','false')}};
+  const fitSoon=()=>{if(!fitQ)fitQ=requestAnimationFrame(fitNav)};
+  fitNav(); window.addEventListener('resize',fitSoon); document.fonts&&document.fonts.ready.then(fitSoon);
+  document.addEventListener('tefont',fitSoon);
+  new MutationObserver(fitSoon).observe(mnav,{subtree:true,characterData:true,childList:true});
   $('#rlSel').onchange=e=>{location.href=langHref(e.target.value)};
   $('#fontSel').onchange=e=>{applyFont(e.target.value);document.dispatchEvent(new CustomEvent('tefont',{detail:e.target.value}));toast('हिन्दी फ़ॉन्ट: '+e.target.value)};
   topSearch();
   if(TE.on) document.documentElement.classList.add('te-on');
   maybeWelcome();
-  $('#fsDown').onclick=()=>fontStep(-.05); $('#fsUp').onclick=()=>fontStep(.05); $('#theme').onclick=cycleTheme;
+  $('#fsDown').onclick=()=>{fontStep(-.05);fitSoon()}; $('#fsUp').onclick=()=>{fontStep(.05);fitSoon()}; $('#theme').onclick=cycleTheme;
   if(!opts.native) $('#teBtn').onclick=()=>{ if(TE.on){teCookie(null);location.reload();return} TE.on=true;teCookie('/en/'+RL);teBtnUI();setEra();loadGT();pickTe();toast('Translating into Hindi…') };
   if(TE.on&&!opts.native){teBtnUI();loadGT()}
 }
