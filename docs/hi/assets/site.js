@@ -1,0 +1,229 @@
+/* Biblical Mirage — shared code: nav bar, theme, font size, Hindi, CE/BCE labels, Bible links */
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const store={get(k,d){try{const v=localStorage.getItem('hg:'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('hg:'+k,JSON.stringify(v))}catch(e){}}};
+function toast(m){let t=$('#toast');if(!t){t=document.createElement('div');t.id='toast';t.className='toast';document.body.append(t)}t.textContent=m;t.classList.add('show');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),1800)}
+
+/* ---------- regional language of this copy of the site (te = root site; kn/hi/ta = sub-folders) ---------- */
+const RL=window.RL||'te';
+const RLS={te:{n:'\u0c24\u0c46\u0c32\u0c41\u0c17\u0c41',e:'Hindi',sp:'te-IN',sv:0,dir:''},kn:{n:'\u0c95\u0ca8\u0ccd\u0ca8\u0ca1',e:'Kannada',sp:'kn-IN',sv:21,dir:'kn/'},hi:{n:'\u0939\u093f\u0928\u094d\u0926\u0940',e:'Hindi',sp:'hi-IN',sv:18,dir:'hi/'},ta:{n:'\u0ba4\u0bae\u0bbf\u0bb4\u0bcd',e:'Tamil',sp:'ta-IN',sv:42,dir:'ta/'}};
+const RL_LIVE=window.RL_LIVE||['te','kn','hi'];
+const OLDBIB=Object.assign({year:'1881',view:p=>`https://archive.org/details/holybiblecontain00madr/page/n${p-1}/mode/1up`,img:p=>`https://archive.org/download/holybiblecontain00madr/page/n${p-1}_w1100.jpg`,pageimg:n=>`img/boothulu/pages/p${n}.jpg`,max:1330},window.OLDBIB||{});
+/* PDF path for section dir/id in language l ('te' = regional, 'en', 'both'); tf = Hindi font suffix (root site only) */
+function pdfPath(dir,id,l,tf){ if(RL==='te') return l==='en'?`${dir}/${id}_en.pdf`:`${dir}/${id}_${l}${tf?'_'+tf:''}.pdf`;
+  return l==='en'?`../${dir}/${id}_en.pdf`:`${dir}/${id}_${l==='te'?RL:'both'}.pdf`; }
+function langHref(code){ // same page in another regional language
+  const f=(location.pathname.split('/').pop()||'index.html')+location.search+location.hash;
+  return (RL==='te'?'':'../')+RLS[code].dir+f; }
+
+/* ---------- theme + font size ---------- */
+(function(){const th=store.get('theme',null); if(th) document.documentElement.dataset.theme=th; document.documentElement.style.setProperty('--fs',store.get('fs',1));})();
+function cycleTheme(){const r=document.documentElement;const dark=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches;r.dataset.theme=dark?'light':'dark';store.set('theme',r.dataset.theme)}
+function fontStep(d){let f=+store.get('fs',1);f=Math.min(1.4,Math.max(.85,Math.round((f+d)*100)/100));store.set('fs',f);document.documentElement.style.setProperty('--fs',f)}
+
+/* ---------- Hindi font (site-wide, chosen by the reader) ---------- */
+const TE_FONTS={te:['Mandali','Mallanna','NTR','Suranna','Gidugu','Ramaraja','Tenali Ramakrishna','Gurajada'],kn:['Noto Sans Kannada','Baloo Tamma 2','Hubballi'],hi:['Noto Sans Devanagari','Mukta','Hind','Tiro Devanagari Hindi'],ta:['Noto Sans Tamil','Mukta Malar','Catamaran','Hind Madurai']}[RL];
+const FKEY=RL==='te'?'tefont':'tefont_'+RL, F0=TE_FONTS[0];
+function applyFont(f){
+  if(!TE_FONTS.includes(f)) f=F0;
+  const id='gf-'+f.replace(/ /g,'');
+  if(!document.getElementById(id)){const l=document.createElement('link');l.id=id;l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family='+f.replace(/ /g,'+')+'&display=swap';document.head.append(l)}
+  document.documentElement.style.setProperty('--tefont',`'${f}'`); store.set(FKEY,f);
+}
+applyFont(store.get(FKEY,F0));
+
+/* ---------- nav bar ---------- */
+function buildNav(active,opts){ opts=opts||{};
+  const cat=window.CATALOG||[], isG=cat.some(g=>g.slug===active);
+  const L=(href,key,label,sub)=>`<a href="${href}" class="nl ${active===key?'on':''}">${label}${sub?`<small>${sub}</small>`:''}</a>`;
+  const gcard=g=>`<a href="${g.href}" class="gi ${active===g.slug?'on':''}"><b>${esc(g.title||g.short)}</b><span class="tef notranslate" translate="no">${esc(g.te_title||'')}</span><em>${esc(((g.date||'').match(/(?:c\.\s*)?\d[\d–-]*(?:st|nd|rd|th)?(?:[–-]\d+(?:st|nd|rd|th)?)?\s*(?:century\s*)?B?CE/)||[''])[0])}</em></a>`;
+  const nav=`<nav class="mnav" id="mnav" aria-label="Site">
+    ${L('index.html','home','🏠 Home','मुखपृष्ठ')}
+    <div class="dd ${isG?'on':''}"><button class="nl ddb" aria-expanded="false">📚 Gospels<small>सुसमाचार ▾</small></button>
+      <div class="ddp mega"><div class="ddh">${cat.length} hidden gospels · बाइबिल में शामिल न किए गए सुसमाचार <a href="index.html#library">Library →</a></div><div class="ggrid">${cat.map(gcard).join('')}</div></div></div>
+    <div class="dd ${active==='pamphlets'?'on':''}"><button class="nl ddb" aria-expanded="false">📄 Pamphlets<small>पर्चे ▾</small></button>
+      <div class="ddp"><a href="pamphlets.html#cat-all">📄 All pamphlets · सभी पर्चे</a><a href="pamphlets.html#cat-contra">⚔ Contradiction leaflets · विरोधाभासों के पर्चे</a><a href="pamphlets.html#cat-boothulu">🔞 Ashleelta leaflets · अश्लीलताओं के पर्चे</a></div></div>
+    ${L('contradictions.html','contra','⚔ Contradictions','विरोधाभास')}
+    ${L('boothulu.html','boothulu','🔞 Ashleelta','बाइबिल की अश्लीलताएँ')}
+    ${L('guide.html','guide','❓ Guide','सहायता')}
+  </nav>`;
+  const h=document.createElement('header'); h.className='top';
+  h.innerHTML=`<div class="bar">
+    <a class="brand notranslate" translate="no" href="index.html">📜 Biblical <span>Mirage</span></a>
+    ${nav}
+    <div class="tools">
+      <select class="ibtn rlsel notranslate" translate="no" id="rlSel" title="Language" aria-label="Site language">${RL_LIVE.map(c=>`<option value="${c}" ${c===RL?'selected':''}>${RLS[c].n} + English</option>`).join('')}</select>
+      <button class="ibtn notranslate" translate="no" id="teBtn" title="Translate this whole page into Hindi">अ हिन्दी</button>
+      <select class="ibtn fontsel notranslate" translate="no" id="fontSel" title="हिन्दी फ़ॉन्ट · Hindi font" aria-label="Hindi font">${TE_FONTS.map(f=>`<option value="${f}" ${store.get(FKEY,F0)===f?'selected':''} style="font-family:'${f}'">अ ${f}</option>`).join('')}</select>
+      <span class="seg"><button class="ibtn" id="fsDown" title="Smaller text" aria-label="Smaller text">A−</button><button class="ibtn" id="fsUp" title="Larger text" aria-label="Larger text">A+</button><button class="ibtn" id="theme" title="Light / dark" aria-label="Light or dark theme">◐</button></span>
+      <button class="ibtn hamb" id="hamb" aria-label="Menu" aria-controls="mnav" aria-expanded="false">☰</button>
+    </div></div>
+    <div class="sbar"><div class="gs"><span class="gsi">🔍</span><input type="search" id="topq" autocomplete="off" placeholder="खोजें · Search — यहूदा, Goliath, मत्ती 27…" aria-label="Search the whole site"><div id="topres" class="topres" role="listbox"></div></div></div>
+    <div id="gt"></div>`;
+  document.body.prepend(h);
+  const closeAll=()=>$$('.dd.open').forEach(d=>{d.classList.remove('open');d.querySelector('.ddb').setAttribute('aria-expanded','false')});
+  $$('.ddb').forEach(b=>b.onclick=e=>{e.stopPropagation();const d=b.parentNode,o=!d.classList.contains('open');closeAll();if(o){d.classList.add('open');b.setAttribute('aria-expanded','true')}});
+  document.addEventListener('click',e=>{if(!e.target.closest('.dd'))closeAll()});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeAll();h.classList.remove('menu')}});
+  $('#hamb').onclick=()=>{const o=h.classList.toggle('menu');$('#hamb').setAttribute('aria-expanded',o);$('#hamb').textContent=o?'✕':'☰'};
+  $('#rlSel').onchange=e=>{location.href=langHref(e.target.value)};
+  $('#fontSel').onchange=e=>{applyFont(e.target.value);document.dispatchEvent(new CustomEvent('tefont',{detail:e.target.value}));toast('हिन्दी फ़ॉन्ट: '+e.target.value)};
+  topSearch();
+  if(TE.on) document.documentElement.classList.add('te-on');
+  maybeWelcome();
+  $('#fsDown').onclick=()=>fontStep(-.05); $('#fsUp').onclick=()=>fontStep(.05); $('#theme').onclick=cycleTheme;
+  if(!opts.native) $('#teBtn').onclick=()=>{ if(TE.on){teCookie(null);location.reload();return} TE.on=true;teCookie('/en/'+RL);teBtnUI();setEra();loadGT();pickTe();toast('Translating into Hindi…') };
+  if(TE.on&&!opts.native){teBtnUI();loadGT()}
+}
+
+/* ---------- Hindi (Google Translate, whole page) ---------- */
+const TE={on:new RegExp('googtrans=/en/'+RL).test(document.cookie)};
+function teCookie(val){
+  const hs=[location.hostname,'.'+location.hostname.split('.').slice(-2).join('.')];
+  const exp=val?'':';expires=Thu, 01 Jan 1970 00:00:00 GMT';
+  document.cookie='googtrans='+(val||'')+';path=/'+exp;
+  if(location.hostname) hs.forEach(h=>document.cookie='googtrans='+(val||'')+';path=/;domain='+h+exp);
+}
+function loadGT(){
+  if(window.__gtLoaded) return; window.__gtLoaded=1;
+  window.gtInit=()=>new google.translate.TranslateElement({pageLanguage:'en',includedLanguages:RL+',en',autoDisplay:false},'gt');
+  const s=document.createElement('script'); s.src='https://translate.google.com/translate_a/element.js?cb=gtInit';
+  s.onerror=()=>{toast('Translation needs an internet connection');TE.on=false;teBtnUI()};
+  document.head.appendChild(s);
+}
+function pickTe(n=0){
+  const c=document.querySelector('#gt select.goog-te-combo');
+  if(c&&[...c.options].some(o=>o.value===RL)){c.value=RL;c.dispatchEvent(new Event('change'));return}
+  if(n<60) setTimeout(()=>pickTe(n+1),250); else toast('Could not reach Google Translate');
+}
+function teBtnUI(){const b=$('#teBtn'); if(!b) return; b.classList.toggle('on',TE.on); b.textContent=TE.on?'A English':'अ हिन्दी'; b.title=TE.on?'Back to English':'Translate this whole page into Hindi'}
+
+/* ---------- CE / BCE  →  सा.यु. / सा.यु.पू. in Hindi ---------- */
+// सा.यु. = सामान्य युग (Common Era), सा.यु.पू. = सामान्य युग पूर्व (Before Common Era)
+function eraWrap(root){
+  const re=/(\d[\d,]*(?:st|nd|rd|th)?(?:\s?[–-]\s?\d[\d,]*(?:st|nd|rd|th)?)?s?(?:\s(?:century|centuries))?)\s(BCE|CE)\b/g, nodes=[];
+  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>/\d\S*(?:\scentur(?:y|ies))?\s(B?CE)\b/.test(n.nodeValue)&&!n.parentNode.closest('script,style,textarea,.era')?1:3});
+  while(w.nextNode()) nodes.push(w.currentNode);
+  nodes.forEach(n=>{
+    const f=document.createDocumentFragment(); let last=0,s=n.nodeValue,m; re.lastIndex=0;
+    while((m=re.exec(s))){
+      f.append(s.slice(last,m.index));
+      const sp=document.createElement('span'); sp.className='era notranslate'; sp.setAttribute('translate','no');
+      const pre=m[2]==='BCE'?'सा.यु.पू. ':'सा.यु. ';
+      let num=m[1];
+      const cent=/centur/.test(num);
+      num=num.replace(/\s?centur(?:y|ies)/,'').replace(/(\d)(?:st|nd|rd|th)/g,'$1');
+      const te=pre+(cent?num+' शताब्दी':num.replace(/s$/,' का दशक'));
+      sp.dataset.en=m[0]; sp.dataset.te=te; sp.textContent=TE.on?te:m[0]; f.append(sp); last=re.lastIndex;
+    }
+    f.append(s.slice(last)); n.replaceWith(f);
+  });
+}
+function setEra(){$$('.era').forEach(e=>e.textContent=TE.on?e.dataset.te:e.dataset.en)}
+
+/* ---------- Bible links: Bible Gateway (English, KJV) + Sajeeva Vahini (Hindi BSI) ---------- */
+const BK=['Genesis','Exodus','Leviticus','Numbers','Deuteronomy','Joshua','Judges','Ruth','1 Samuel','2 Samuel','1 Kings','2 Kings','1 Chronicles','2 Chronicles','Ezra','Nehemiah','Esther','Job','Psalms','Proverbs','Ecclesiastes','Song of Solomon','Isaiah','Jeremiah','Lamentations','Ezekiel','Daniel','Hosea','Joel','Amos','Obadiah','Jonah','Micah','Nahum','Habakkuk','Zephaniah','Haggai','Zechariah','Malachi','Matthew','Mark','Luke','John','Acts','Romans','1 Corinthians','2 Corinthians','Galatians','Ephesians','Philippians','Colossians','1 Thessalonians','2 Thessalonians','1 Timothy','2 Timothy','Titus','Philemon','Hebrews','James','1 Peter','2 Peter','1 John','2 John','3 John','Jude','Revelation'];
+const SV_SLUG={'psalm':'psalms','song of songs':'song-of-solomon'};
+function parseRef(ref){const m=String(ref).match(/^((?:[123] )?[A-Z][A-Za-z]+(?: of [A-Z][a-z]+)?)\s+(\d+)(?::(\d+))?/);return m?{book:m[1],ch:m[2],vs:m[3]||'1'}:null}
+function bibleUrls(ref){
+  const p=parseRef(ref); if(!p) return null;
+  const slug=(SV_SLUG[p.book.toLowerCase()]||p.book.toLowerCase()).replace(/ /g,'-');
+  return {en:`https://www.biblegateway.com/passage/?search=${encodeURIComponent(ref.replace(/–/g,'-'))}&version=KJV`,
+          te:RL==='te'?`https://www.sajeevavahini.com/mobile-bible/telugu-bible-bsi/${slug}/${p.ch}/${p.vs}`:`https://sajeevavahini.com/bible/?booknumber=${BK.indexOf(p.book)+1}&chapterid=${p.ch}&b1=${RLS[RL].sv}&b2=1&versenumber=${p.vs}`};
+}
+function parPill(ref){
+  const u=bibleUrls(ref); if(!u) return `<span class="par"><span class="r">${esc(ref)}</span></span>`;
+  return `<span class="par"><span class="r notranslate" translate="no">${esc(ref)}</span><a href="${u.en}" target="_blank" rel="noopener" title="Read ${esc(ref)} in English (KJV, Bible Gateway)">Bible Gateway ↗</a><a class="tel notranslate" translate="no" href="${u.te}" target="_blank" rel="noopener" title="${esc(ref)} — हिन्दी बाइबिल (Sajeeva Vahini)">सजीव वाहिनी ↗</a></span>`;
+}
+function bibleGroup(ref){const b=(parseRef(ref)||{}).book||'';
+  if(['Matthew','Mark','Luke','John'].includes(b)) return b;
+  if(b==='Acts') return 'Acts';
+  if(/Romans|Corinthians|Galatians|Ephesians|Philippians|Colossians|Thessalonians|Timothy|Titus|Philemon|Hebrews/.test(b)) return 'Paul';
+  if(/James|Peter|Jude|Revelation|^[123] John$/.test(b)) return 'OtherNT';
+  if(b==='Psalms') return 'Psalms';
+  if(b==='Genesis') return 'Genesis';
+  return b?'OtherOT':'';
+}
+
+/* ---------- first-visit welcome guide ---------- */
+function maybeWelcome(){
+  if(store.get('welcomed',false)||/guide\.html/.test(location.pathname)) return;
+  const d=document.createElement('div'); d.className='welcome'; d.setAttribute('role','dialog'); d.setAttribute('aria-label','Welcome');
+  d.innerHTML=`<div class="wbox"><h2>📜 Biblical Mirage में स्वागत है · Welcome</h2>
+   <ol>
+    <li><b>🏠 Dashboard</b> — बाइबिल में शामिल न किए गए 11 सुसमाचार; कोई भी चुनकर पूरा पढ़ें। <span>11 gospels left out of the Bible — pick one and read it all.</span></li>
+    <li><b>📄 Pamphlets · पर्चे</b> — भाग-वार बाइबिल प्रश्नों के पर्चे; ऑनलाइन पढ़ें या PDF डाउनलोड करें। <span>Bible-question pamphlets by category — read online or download PDFs.</span></li>
+    <li><b>⚔ Contradictions · विरोधाभास</b> — बाइबिल के विरोधाभास, हर पद पुराने (1851/1879) & नए अनुवादों के साथ; 🎤 बोलकर खोजें। <span>Bible contradictions with old and new translations; search by voice.</span></li>
+    <li><b>अ हिन्दी / A English</b> — भाषा बदलें; <b>अ Noto ▾</b> — अपना पसंदीदा हिन्दी फ़ॉन्ट चुनें। <span>Switch language and choose your Hindi font.</span></li>
+    <li><b>EN ↗ · सजीव वाहिनी ↗ · Bible Gateway ↗</b> — हर पद को अपनी बाइबिल में जाँचें। <span>Check every verse in your own Bible.</span></li>
+    <li><b>🔗</b> किसी भी पद का लिंक कॉपी करके शेयर करें। <span>Copy a link to any verse and share it.</span></li>
+   </ol>
+   <div class="wact"><button class="btn" id="wGo">पढ़ना शुरू करें · Start reading</button><a class="btn ghost" href="guide.html">पूरी गाइड · Full guide</a></div></div>`;
+  document.body.append(d);
+  const close=()=>{store.set('welcomed',true);d.remove()};
+  d.querySelector('#wGo').onclick=close; d.onclick=e=>{if(e.target===d) close()};
+}
+
+function finishPage(){ eraWrap(document.body); setEra(); }
+
+/* ---------- 🎤 voice search (Hindi / English) for every search box ---------- */
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+function micify(inp,compact){
+  if(!inp||inp.dataset.mic) return; inp.dataset.mic=1;
+  const g=document.createElement('span'); g.className='micg notranslate'; g.setAttribute('translate','no');
+  g.innerHTML=`<button type="button" class="mic" data-ml="${RLS[RL].sp}" title="हिन्दी में बोलकर खोजें · Speak in Hindi">🎤 ${compact?'हि':'हिन्दी'}</button><button type="button" class="mic" data-ml="en-IN" title="Speak in English to search">🎤 ${compact?'EN':'English'}</button>`;
+  if(compact) g.classList.add('cmp');
+  inp.insertAdjacentElement('afterend',g);
+  let rec=null;
+  g.querySelectorAll('.mic').forEach(b=>b.onclick=()=>{
+    if(!SR){toast('इस ब्राउज़र में माइक खोज नहीं है — Chrome / Edge / Safari इस्तेमाल करें · Voice search needs Chrome, Edge or Safari');return}
+    if(rec){rec.abort();return}
+    rec=new SR(); rec.lang=b.dataset.ml; rec.interimResults=true; rec.maxAlternatives=1;
+    b.classList.add('rec'); toast(b.dataset.ml!=='en-IN'?'🎤 बोलिए…':'🎤 Speak now…');
+    rec.onresult=e=>{let t='';for(const r of e.results) t+=r[0].transcript; inp.value=t.trim(); inp.dispatchEvent(new Event('input',{bubbles:true}))};
+    rec.onerror=e=>toast(e.error==='not-allowed'?'माइक की अनुमति दें · Allow the microphone':'🎤 '+e.error);
+    rec.onend=()=>{b.classList.remove('rec');rec=null;inp.focus()};
+    rec.start();
+  });
+}
+function micifyAll(){$$('input[type="search"]').forEach(i=>micify(i,i.id==='topq'))}
+window.addEventListener('load',()=>{micifyAll();setTimeout(micifyAll,800)});
+
+/* ---------- 🔍 site-wide search (top bar) ---------- */
+function topSearch(){
+  const inp=$('#topq'), box=$('#topres'); if(!inp) return;
+  micify(inp,true);
+  const norm=x=>String(x||'').toLowerCase().replace(/[​-‍]/g,'').replace(/[.,;:!?()"'’“”·—–-]/g,' ').replace(/\s+/g,' ').trim();
+  const TY={c:['⚔','विरोधाभास','Contradiction'],g:['📚','सुसमाचार','Gospel'],p:['📄','पर्चा','Pamphlet'],b:['🔞','अश्लीलताएँ','Ashleelta']};
+  let ready=false, loading=false, sel=-1, hits=[];
+  const load=cb=>{ if(ready) return cb&&cb(); if(loading) return; loading=true;
+    const sc=document.createElement('script'); sc.src='data/sindex.js?v='+((window.HUB&&HUB.v)||Math.floor(Date.now()/36e5));
+    sc.onload=()=>{ready=true; (window.SINDEX||[]).forEach(e=>{e._n=norm(e[1]+' '+e[2]+' '+e[4]); e._t=norm(e[1]+' '+e[2])}); cb&&cb()};
+    sc.onerror=()=>{loading=false;toast('Search needs an internet connection')}; document.head.append(sc)};
+  const lang=()=>store.get('blang','te');
+  function run(){
+    const q=inp.value, w=norm(q).split(' ').filter(Boolean);
+    if(!w.length){box.classList.remove('on');box.innerHTML='';return}
+    if(!ready){load(run);box.innerHTML='<div class="trow muted">⏳ …</div>';box.classList.add('on');return}
+    const all=(window.SINDEX||[]).filter(e=>w.every(x=>e._n.includes(x)));
+    all.forEach(e=>e._s=w.filter(x=>e._t.includes(x)).length);
+    all.sort((a,b)=>b._s-a._s);
+    hits=[]; const per={c:6,g:3,p:4,b:3};
+    ['c','g','p','b'].forEach(t=>hits.push(...all.filter(e=>e[0]===t).slice(0,per[t])));
+    const nc=all.filter(e=>e[0]==='c').length, L=lang(), qq=encodeURIComponent(q.trim());
+    const ttl=e=>L==='en'?esc(e[2]||e[1]):`<span class="tef">${esc(e[1]||e[2])}</span>${e[2]&&e[1]?`<small>${esc(e[2])}</small>`:''}`;
+    box.innerHTML=(hits.length?hits.map((e,i)=>`<a class="trow ${i===sel?'sel':''}" href="${e[3]}"><span class="ti">${TY[e[0]][0]}</span><span class="tt">${ttl(e)}</span><span class="tk">${L==='en'?TY[e[0]][2]:TY[e[0]][1]}</span></a>`).join(''):`<div class="trow muted">${L==='en'?'Nothing found — try another word':'कुछ नहीं मिला — कोई और शब्द आज़माएँ'}</div>`)
+      +`<div class="tfoot">${nc?`<a href="contradictions.html#q=${qq}">⚔ ${L==='en'?`All ${nc} contradiction results`:`सभी ${nc} विरोधाभास परिणाम`} →</a>`:''}<a href="index.html#q=${qq}">📚 ${L==='en'?'Search inside the gospel texts':'सुसमाचार के पदों में खोजें'} →</a></div>`;
+    box.classList.add('on');
+  }
+  let t; inp.addEventListener('input',()=>{sel=-1;clearTimeout(t);t=setTimeout(run,180)});
+  inp.addEventListener('focus',()=>{load();if(inp.value.trim())run()});
+  inp.addEventListener('keydown',e=>{
+    const rows=[...box.querySelectorAll('a.trow')];
+    if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault(); if(!rows.length)return; sel=(sel+(e.key==='ArrowDown'?1:-1)+rows.length)%rows.length; rows.forEach((r,i)=>r.classList.toggle('sel',i===sel)); rows[sel].scrollIntoView({block:'nearest'})}
+    if(e.key==='Enter'){e.preventDefault(); const r=rows[sel>=0?sel:0]; if(r) location.href=r.href; else if(inp.value.trim()) location.href='contradictions.html#q='+encodeURIComponent(inp.value.trim())}
+    if(e.key==='Escape'){box.classList.remove('on');inp.blur()}
+  });
+  document.addEventListener('click',e=>{if(!e.target.closest('.gs')) box.classList.remove('on')});
+  box.addEventListener('click',e=>{const a=e.target.closest('a'); if(a){box.classList.remove('on'); if(a.getAttribute('href').split('#')[0]===location.pathname.split('/').pop()) setTimeout(()=>dispatchEvent(new HashChangeEvent('hashchange')),0)}});
+}

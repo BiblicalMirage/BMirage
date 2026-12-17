@@ -7,7 +7,7 @@ function toast(m){let t=$('#toast');if(!t){t=document.createElement('div');t.id=
 /* ---------- regional language of this copy of the site (te = root site; kn/hi/ta = sub-folders) ---------- */
 const RL=window.RL||'te';
 const RLS={te:{n:'\u0c24\u0c46\u0c32\u0c41\u0c17\u0c41',e:'Telugu',sp:'te-IN',sv:0,dir:''},kn:{n:'\u0c95\u0ca8\u0ccd\u0ca8\u0ca1',e:'Kannada',sp:'kn-IN',sv:21,dir:'kn/'},hi:{n:'\u0939\u093f\u0928\u094d\u0926\u0940',e:'Hindi',sp:'hi-IN',sv:18,dir:'hi/'},ta:{n:'\u0ba4\u0bae\u0bbf\u0bb4\u0bcd',e:'Tamil',sp:'ta-IN',sv:42,dir:'ta/'}};
-const RL_LIVE=window.RL_LIVE||['te','kn'];
+const RL_LIVE=window.RL_LIVE||['te','kn','hi'];
 const OLDBIB=Object.assign({year:'1881',view:p=>`https://archive.org/details/holybiblecontain00madr/page/n${p-1}/mode/1up`,img:p=>`https://archive.org/download/holybiblecontain00madr/page/n${p-1}_w1100.jpg`,pageimg:n=>`img/boothulu/pages/p${n}.jpg`,max:1330},window.OLDBIB||{});
 /* PDF path for section dir/id in language l ('te' = regional, 'en', 'both'); tf = Telugu font suffix (root site only) */
 function pdfPath(dir,id,l,tf){ if(RL==='te') return l==='en'?`${dir}/${id}_en.pdf`:`${dir}/${id}_${l}${tf?'_'+tf:''}.pdf`;
