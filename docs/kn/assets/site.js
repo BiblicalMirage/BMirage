@@ -44,6 +44,7 @@ function buildNav(active,opts){ opts=opts||{};
     <div class="dd ${active==='pamphlets'?'on':''}"><button class="nl ddb" aria-expanded="false">📄 Pamphlets<small>ಕರಪತ್ರಗಳು ▾</small></button>
       <div class="ddp"><a href="pamphlets.html#cat-all">📄 All pamphlets · ಎಲ್ಲಾ ಕರಪತ್ರಗಳು</a><a href="pamphlets.html#cat-contra">⚔ Contradiction leaflets · ವಿರೋಧಾಭಾಸಗಳ ಕರಪತ್ರಗಳು</a><a href="pamphlets.html#cat-boothulu">🔞 Ashleela leaflets · ಅಶ್ಲೀಲತೆಗಳ ಕರಪತ್ರಗಳು</a></div></div>
     ${L('contradictions.html','contra','⚔ Contradictions','ವಿರೋಧಾಭಾಸಗಳು')}
+    ${L('family.html','family','👪 Families','ಕುಟುಂಬಗಳು')}
     ${L('boothulu.html','boothulu','🔞 Ashleela','ಬೈಬಲ್ ಅಶ್ಲೀಲತೆಗಳು')}
     ${L('guide.html','guide','❓ Guide','ಸಹಾಯ')}
   </nav>`;
