@@ -835,7 +835,7 @@ function wireCam(){
 
 /* ---------- page ---------- */
 function refLinks(refs){return (refs||[]).map(r=>{const u=bibleUrls(r);if(!u) return esc(r);return `<span class="rf notranslate" translate="no"><b>${esc(refName(r))}</b> <a href="${u.te}" target="_blank" rel="noopener">${NL==='te'?'సజీవ వాహిని':'Sajeeva Vahini'} ↗</a> <a href="${u.en}" target="_blank" rel="noopener">Bible Gateway ↗</a></span>`}).join(' ')}
-const pdfHref=(c,l)=>l==='en'?(NL==='te'?'':'../')+`family/${c.id}_en.pdf`:`family/${c.id}_${NL}.pdf`;
+const pdfHref=(c,l)=>F.pdfbase?F.pdfbase+`${c.id}_${l==='en'?'en':NL}.pdf`:l==='en'?(NL==='te'?'':'../')+`family/${c.id}_en.pdf`:`family/${c.id}_${NL}.pdf`;
 function render(){
   const chs=[...F.chapters].sort((a,b)=>a.order-b.order);
   main.innerHTML=`<section class="fam-hero"><h1 class="${mode==='en'?'':'tef'}">👪 ${U('title')}</h1><p>${U('sub')}</p></section>
@@ -848,7 +848,7 @@ function render(){
     <button class="ibtn ${st.voice?'on':''}" id="fvoice" aria-pressed="${st.voice}">🔊 ${UN('voice')}</button>
     <span class="seg"><button class="ibtn ${mode==='te'?'on':''}" data-l="te">${LNAME[NL]}</button><button class="ibtn ${mode==='en'?'on':''}" data-l="en">English</button><button class="ibtn ${mode==='both'?'on':''}" data-l="both">${BOTH[NL]} · Both</button></span>
     <span class="grow"></span>
-    ${(F.pdfs||[]).includes(CH.id)?`<a class="ibtn" href="${pdfHref(CH,'n')}" target="_blank" rel="noopener">📄 ${UN('pdf')}</a>${NL==='te'?`<a class="ibtn" href="${pdfHref(CH,'en')}" target="_blank" rel="noopener">📄 English</a>`:''}`:''}
+    ${(F.pdfs||[]).includes(CH.id)?`<a class="ibtn" href="${pdfHref(CH,'n')}" target="_blank" rel="noopener">📄 ${UN('pdf')}</a>`:''}${(F.pdfsEn||[]).includes(CH.id)?`<a class="ibtn" href="${pdfHref(CH,'en')}" target="_blank" rel="noopener">📄 English</a>`:''}
   </div>
   <div id="fme" style="margin:6px 0;font-size:.92em">${meLine()}</div>
   <div class="fam-stage">
@@ -1116,7 +1116,7 @@ function renderBook(){
   const draw=()=>{ const pages=bookPages();
     main.innerHTML=`<div class="bkbar"><a class="ibtn" href="family.html#c=${CH.id}">🌳 ${esc(UN('toTree'))}</a>
       <span class="seg"><button class="ibtn ${mode==='te'?'on':''}" data-l="te">${LNAME[NL]}</button><button class="ibtn ${mode==='en'?'on':''}" data-l="en">English</button><button class="ibtn ${mode==='both'?'on':''}" data-l="both">${BOTH[NL]} · Both</button></span>
-      <button class="ibtn" id="bkvoice">🔊 ${esc(UN('voice'))}</button><span class="grow"></span>${(F.pdfs||[]).includes(CH.id)?`<a class="ibtn" href="${pdfHref(CH,mode==='en'&&NL==='te'?'en':'n')}" target="_blank" rel="noopener">📄 PDF</a>`:''}</div>
+      <button class="ibtn" id="bkvoice">🔊 ${esc(UN('voice'))}</button><span class="grow"></span>${(F.pdfs||[]).includes(CH.id)?`<a class="ibtn" href="${pdfHref(CH,'n')}" target="_blank" rel="noopener">📄 PDF</a>`:''}${(F.pdfsEn||[]).includes(CH.id)?`<a class="ibtn" href="${pdfHref(CH,'en')}" target="_blank" rel="noopener">📄 English PDF</a>`:''}</div>
       <div class="bkbook">${pages.join('')}</div>`;
     fitBookNames();
     $$('.bkbar [data-l]').forEach(b=>b.onclick=()=>{mode=b.dataset.l;store.set('blang',mode);draw()});
@@ -1130,6 +1130,10 @@ function renderBook(){
 }
 function renderBookPrint(){
   document.body.classList.add('fbook','fbprint'); const pages=bookPages(); main.innerHTML=pages.join(''); $$('.bkpage').forEach(p=>p.classList.add('in')); fitBookNames();
+  // every page must fit its A4 sheet (Edge's printer fails on overflowing pages): shrink the picture, then the text
+  $$('.bkpage').forEach(pg=>{ const ill=pg.querySelector('.bkill'); let k=1;
+    if(ill&&pg.scrollHeight>pg.clientHeight+1) ill.style.minHeight='38mm';
+    while(pg.scrollHeight>pg.clientHeight+1&&k>.62){k-=.04;pg.style.fontSize=(k*100)+'%';pg.querySelectorAll('.bktext,.bkknow,.bkvio,.bkwho,.bkref').forEach(e=>e.style.zoom=k)} });
   const mx=+QS.get('max')||0; if(mx) $$('.bkpage').forEach((p,i)=>{if(i>=mx)p.remove()});
   const pk=QS.get('pages'); if(pk){const k=pk.split(',').map(Number);$$('.bkpage').forEach((p,i)=>{if(!k.includes(i))p.remove()})}
   const pg=document.createElement('style');pg.textContent='@page{size:A4 portrait;margin:0}'+(QS.get('xcss')||'');document.head.appendChild(pg);
