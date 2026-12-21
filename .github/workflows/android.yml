@@ -59,7 +59,7 @@ jobs:
           APP_VERSION_CODE: ${{ github.run_number }}
         run: |
           set -o pipefail
-          flutter build apk --release --build-name "2.0.${{ github.run_number }}" 2>&1 | tee -a "$RUNNER_TEMP/build.log"
+          flutter build apk --release --build-name "2.0.${{ github.run_number }}" --dart-define=APP_RELEASE=${{ github.run_number }} 2>&1 | tee -a "$RUNNER_TEMP/build.log"
           cp build/app/outputs/flutter-apk/app-release.apk ../BiblicalMirage.apk
           ls -la ../BiblicalMirage.apk
 

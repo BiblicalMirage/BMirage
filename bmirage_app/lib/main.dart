@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'data/app_state.dart';
+import 'data/updater.dart';
 import 'screens/contra.dart';
 import 'screens/gospels.dart';
 import 'screens/home.dart';
@@ -63,6 +64,12 @@ class Shell extends StatefulWidget {
 class _ShellState extends State<Shell> {
   int _i = 0;
   final _keys = List.generate(5, (_) => GlobalKey<NavigatorState>());
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) { if (mounted) Updater.checkOnStart(context); });
+  }
 
   void go(int i) {
     if (i == _i) { _keys[i].currentState?.popUntil((r) => r.isFirst); } else { setState(() => _i = i); }

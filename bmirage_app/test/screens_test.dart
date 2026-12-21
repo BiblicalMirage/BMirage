@@ -41,7 +41,7 @@ Future<Map<String, Widget Function()>> screensFor(WidgetTester t, String lang) a
     'contra-detail': () => ContraDetail(item: longest),
     'gospel-list': () => const GospelList(),
     'gospel-reader': () => const GospelReader(slug: 'thomas', pdfs: {'te': 'gospels/thomas_te.pdf', 'en': 'gospels/thomas_en.pdf'}),
-    'gospel-section': () => SectionReader(title: g['te_title'], secs: secs, index: 1),
+    'gospel-section': () => SectionReader(title: g['title_r'] ?? g['te_title'], titleEn: g['title'], secs: secs, index: 1),
     'pamphlet-list': () => const PamphletList(),
     'pamphlet': () => PamphletReader(p: Map<String, dynamic>.from(pam['PAMPHLETS'][0])),
     'pamphlet-nt': () => PntReader(pnt: Map<String, dynamic>.from(pam['PNT'])),
@@ -88,7 +88,7 @@ void main() {
         await warm(t, lang);
         final screens = await screensFor(t, lang);
         final bad = <String>[];
-        for (final name in ['home', 'contra-detail', 'family-detail', 'settings', 'pamphlet', 'explicit-item', 'contra-topics', 'gospel-reader']) {
+        for (final name in ['home', 'contra-detail', 'family-detail', 'settings', 'pamphlet', 'explicit-item', 'contra-topics', 'gospel-reader', 'gospel-section']) {
           await t.pumpWidget(harness(screens[name]!(), stateFor(lang, mode: mode), dark: true));
           await settle(t);
           for (var i = 0; i < 4; i++) {
@@ -98,6 +98,10 @@ void main() {
             ];
             for (final x in texts) {
               if (mode == ReadMode.regional && englishUi.any((e) => x.contains(e))) bad.add('$name: "$x"');
+              // the hidden gospels are translated: no English sentences in the regional reader
+              if (mode == ReadMode.regional && name.startsWith('gospel') && !hasIndic(x) && RegExp(r'[A-Za-z]').allMatches(x).length > 30) {
+                bad.add('$name: "${x.length > 40 ? x.substring(0, 40) : x}"');
+              }
               if (mode == ReadMode.english && hasIndic(x) && !S.native.values.any((n) => x.startsWith(n)) && !_mostlyLatin(x)) bad.add('$name: "${x.length > 40 ? x.substring(0, 40) : x}"');
             }
             final sc = find.byType(Scrollable);

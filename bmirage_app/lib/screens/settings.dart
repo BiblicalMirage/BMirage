@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import '../data/app_state.dart';
+import '../data/updater.dart';
 import '../l10n/strings.dart';
 import '../theme/app_theme.dart';
 import '../theme/tokens.dart';
 import '../widgets/page.dart';
 import '../widgets/ui.dart';
 
-const appVersion = '2.0.0';
 
 class SettingsScreen extends StatelessWidget {
   const SettingsScreen({super.key});
@@ -56,14 +56,17 @@ class SettingsScreen extends StatelessWidget {
             const SizedBox(width: 14),
             Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Text('Biblical Mirage', style: T.title(context, regional: false, lang: lang, size: 22)),
-              Text('${S.r(lang, 'version')} $appVersion', style: T.label(context, lang: lang, size: 13, color: d.muted, w: 500)),
+              Text('${S.r(lang, 'version')} ${Updater.version}', style: T.label(context, lang: lang, size: 13, color: d.muted, w: 500)),
             ])),
           ]),
           const SizedBox(height: 14),
           _Fact(icon: Icons.wifi_off_rounded, text: S.r(lang, 'offline')),
           _Fact(icon: Icons.lock_open_rounded, text: S.r(lang, 'openSource')),
           const SizedBox(height: 8),
-          LineButton(text: S.r(lang, 'website'), icon: Icons.public_rounded, onPressed: () => openUrl(siteBase(lang))),
+          Wrap(spacing: 10, runSpacing: 10, children: [
+            if (Updater.supported) GoldButton(text: S.r(lang, 'checkUpdate'), icon: Icons.system_update_rounded, onPressed: () => Updater.checkNow(context)),
+            LineButton(text: S.r(lang, 'website'), icon: Icons.public_rounded, onPressed: () => openUrl(siteBase(lang))),
+          ]),
         ])),
       ]))],
     );

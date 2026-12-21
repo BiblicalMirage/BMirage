@@ -3,6 +3,9 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
+import { fileURLToPath } from 'node:url';
+
+const I18N = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'i18n');
 
 const [docs, out] = process.argv.slice(2);
 const LANGS = { te: '', kn: 'kn', hi: 'hi', ta: 'ta' };
@@ -22,12 +25,36 @@ const write = (lang, name, obj) => {
   return fs.statSync(p).size;
 };
 
+const readJson = f => fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')) : null;
+
+// Add the regional gospel text (from i18n/gospels_<lang>.json) next to the English: *_r fields.
+function withRegional(all, tr) {
+  for (const [slug, g] of Object.entries(all)) {
+    const t = tr[slug]; if (!t) continue;
+    g.title_r = t.title; g.translation_r = t.translation; g.meta_r = { ...(t.meta || {}), summary: t.summary };
+    for (const s of g.sections || []) {
+      const ts = (t.sections || {})[s.id] || {};
+      s.title_r = ts.title; s.intro_r = ts.intro;
+      for (const v of s.verses || []) {
+        const tv = (t.verses || {})[v.n] || {};
+        v.t_r = tv.t; v.note_r = tv.note;
+      }
+    }
+  }
+  return all;
+}
+
 for (const [lang, dir] of Object.entries(LANGS)) {
   const d = path.join(docs, dir, 'data');
   let total = 0;
   const w = load(['hub.js', 'catalog.js', 'contra.js', 'pamphlets.js', 'boothulu.js', 'family.js', 'sindex.js']
     .map(f => path.join(d, f)));
   total += write(lang, 'hub', w.HUB || {});
+  const gtr = readJson(path.join(I18N, `gospels_${lang}.json`)) || {};
+  for (const e of w.CATALOG || []) {
+    const t = gtr[e.slug]; if (!t) continue;
+    e.title_r = t.title; e.summary_r = t.summary; e.type_r = t.meta?.type;
+  }
   total += write(lang, 'catalog', w.CATALOG || []);
   const contraKeys = Object.keys(w).filter(k => !['HUB', 'CATALOG', 'BOOTHULU', 'FAMILY', 'SINDEX'].includes(k) && !k.startsWith('P'));
   const contra = {}; for (const k of contraKeys) contra[k] = w[k];
@@ -44,6 +71,6 @@ for (const [lang, dir] of Object.entries(LANGS)) {
     total += write(lang, 'verses', cw.CV || {});
   }
   const g = load(GOSPELS.map(s => path.join(d, s + '.js')));
-  total += write(lang, 'gospels', g.GDATA || {});
+  total += write(lang, 'gospels', withRegional(g.GDATA || {}, gtr));
   console.log(`${lang}: ${(total / 1e6).toFixed(1)} MB  (window keys: ${Object.keys(w).join(', ')})`);
 }

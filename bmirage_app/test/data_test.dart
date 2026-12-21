@@ -5,6 +5,9 @@ import 'package:bmirage/l10n/strings.dart';
 import 'package:bmirage/screens/families.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+/// Gospels whose verse text is still English only (their titles, intros and facts are translated).
+const untranslatedVerses = {'pistis'};
+
 dynamic load(String l, String n) => jsonDecode(File('assets/data/$l/$n.json').readAsStringSync());
 
 void main() {
@@ -25,6 +28,29 @@ void main() {
       }
     });
 
+    test('$l: every hidden gospel reads in the language', () {
+      final all = Map<String, dynamic>.from(load(l, 'gospels'));
+      expect(all.length, 11);
+      final indic = RegExp(r'[\u0900-\u0DFF]');
+      for (final MapEntry(key: slug, value: g) in all.entries) {
+        expect('${g['title_r'] ?? ''}', matches(indic), reason: '$slug title');
+        expect('${g['meta_r']?['summary'] ?? ''}', matches(indic), reason: '$slug summary');
+        if ((g['meta']['jesus'] ?? '').toString().isNotEmpty) expect('${g['meta_r']['jesus'] ?? ''}', matches(indic), reason: '$slug jesus');
+        expect((g['meta_r']['themes'] as List?)?.length ?? 0, (g['meta']['themes'] as List?)?.length ?? 0, reason: '$slug themes');
+        var verses = 0, done = 0;
+        for (final s in g['sections']) {
+          expect('${s['title_r'] ?? ''}', matches(indic), reason: '$slug ${s['id']} title');
+          for (final v in s['verses']) {
+            if (RegExp(r'[A-Za-z]').allMatches('${v['t']}').length < 4) continue; // fragments like "E."
+            verses++;
+            if ('${v['t_r'] ?? ''}'.contains(indic)) done++;
+            if ((v['note'] ?? '').toString().isNotEmpty) expect('${v['note_r'] ?? ''}', matches(indic), reason: '$slug ${v['n']} note');
+          }
+        }
+        if (!untranslatedVerses.contains(slug)) expect(done, verses, reason: '$slug verses');
+      }
+    });
+
     test('$l: interface words are complete', () {
       for (final k in ['home', 'contra', 'gospels', 'search', 'settings', 'boothulu', 'tagline', 'checkBible', 'start']) {
         expect(S.r(l, k), isNot(S.english(k)), reason: '$l is missing "$k"');
@@ -36,7 +62,7 @@ void main() {
     for (final l in ['kn', 'hi', 'ta']) {
       expect(S.r(l, 'boothulu').contains('బూతు'), isFalse);
       expect(S.r(l, 'boothulu').toLowerCase().contains('boothulu'), isFalse);
-      for (final n in ['hub', 'search', 'boothulu']) {
+      for (final n in ['hub', 'search', 'boothulu', 'gospels']) {
         final txt = File('assets/data/$l/$n.json').readAsStringSync();
         expect(txt.contains('బూతులు'), isFalse, reason: '$l/$n.json');
       }
