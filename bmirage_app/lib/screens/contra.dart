@@ -7,6 +7,7 @@ import '../theme/app_theme.dart';
 import '../theme/tokens.dart';
 import '../widgets/page.dart';
 import '../widgets/ui.dart';
+import 'search.dart';
 
 /// Kinds of question, with words in each language.
 class Kinds {
@@ -43,7 +44,7 @@ class ContraTopics extends StatelessWidget {
       final topics = List<Map<String, dynamic>>.from(data['topics']);
       final n = (data['items'] as List).length;
       return DCPage(
-        eyebrow: '${S.en('contra')} · $n', title: S.r(lang, 'contra'), titleEn: S.en('contra'), sub: S.r(lang, 'checkBible'),
+        eyebrow: '${S.en('contra')} · $n', title: S.r(lang, 'contra'), titleEn: S.en('contra'), sub: S.r(lang, 'checkBible'), actions: const [SearchButton()],
         slivers: [SliverPadding(padding: const EdgeInsets.symmetric(horizontal: 20), sliver: SliverList.builder(
           itemCount: topics.length + 1,
           itemBuilder: (c, i) {

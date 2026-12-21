@@ -6,7 +6,10 @@ import '../theme/app_theme.dart';
 import '../theme/tokens.dart';
 import '../widgets/page.dart';
 import '../widgets/ui.dart';
+import 'pdfs.dart';
 
+
+const youtubeUrl = 'https://www.youtube.com/@BMirage';
 
 class SettingsScreen extends StatelessWidget {
   const SettingsScreen({super.key});
@@ -49,6 +52,12 @@ class SettingsScreen extends StatelessWidget {
           ]),
           Bi(r: S.r(lang, 'tagline'), en: S.english('tagline'), style: (r) => T.body(context, regional: r, lang: lang, size: 16)),
         ])),
+        SectionHead(S.pair(lang, 'more')),
+        _LinkCard(icon: Icons.picture_as_pdf_rounded, color: d.gold, title: S.r(lang, 'allPdfs'), sub: S.r(lang, 'allPdfsSub'),
+            onTap: () => push(context, const PdfLibrary())),
+        const SizedBox(height: 12),
+        _LinkCard(icon: Icons.smart_display_rounded, color: d.ruby, title: S.r(lang, 'youtube'), sub: '@BMirage · ${S.r(lang, 'youtubeSub')}',
+            onTap: () => openUrl(youtubeUrl)),
         SectionHead(S.en('about')),
         GlassCard(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Row(children: [
@@ -66,6 +75,7 @@ class SettingsScreen extends StatelessWidget {
           Wrap(spacing: 10, runSpacing: 10, children: [
             if (Updater.supported) GoldButton(text: S.r(lang, 'checkUpdate'), icon: Icons.system_update_rounded, onPressed: () => Updater.checkNow(context)),
             LineButton(text: S.r(lang, 'website'), icon: Icons.public_rounded, onPressed: () => openUrl(siteBase(lang))),
+            LineButton(text: 'YouTube', icon: Icons.smart_display_rounded, onPressed: () => openUrl(youtubeUrl)),
           ]),
         ])),
       ]))],
@@ -119,5 +129,26 @@ class _Segment<V> extends StatelessWidget {
         ]))),
       ],
     ]);
+  }
+}
+
+
+class _LinkCard extends StatelessWidget {
+  final IconData icon; final Color color; final String title, sub; final VoidCallback onTap;
+  const _LinkCard({required this.icon, required this.color, required this.title, required this.sub, required this.onTap});
+  @override
+  Widget build(BuildContext context) {
+    final d = DC.of(context); final lang = AppScope.of(context).lang ?? 'te';
+    return GlassCard(tint: color, onTap: onTap, padding: const EdgeInsets.all(16), child: Row(children: [
+      Container(width: 46, height: 46, decoration: BoxDecoration(shape: BoxShape.circle, color: d.surface),
+          child: Icon(icon, color: color, size: 26)),
+      const SizedBox(width: 14),
+      Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Text(title, style: T.title(context, regional: hasIndic(title), lang: lang, size: 18)),
+        const SizedBox(height: 2),
+        Text(sub, style: T.body(context, regional: hasIndic(sub), lang: lang, size: 13.5, color: d.muted)),
+      ])),
+      Icon(Icons.chevron_right_rounded, color: d.muted),
+    ]));
   }
 }

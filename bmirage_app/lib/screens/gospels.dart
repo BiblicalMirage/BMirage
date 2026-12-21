@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
 import '../data/app_state.dart';
+import '../data/downloads.dart';
 import '../data/repo.dart';
 import '../l10n/strings.dart';
 import '../theme/app_theme.dart';
 import '../theme/tokens.dart';
 import '../widgets/page.dart';
 import '../widgets/ui.dart';
+import 'search.dart';
 
 class GospelList extends StatelessWidget {
   const GospelList({super.key});
@@ -14,7 +16,7 @@ class GospelList extends StatelessWidget {
     final lang = AppScope.of(context).lang!; final d = DC.of(context);
     final cols = [d.amethyst, d.sapphire, d.teal, d.emerald, d.amber, d.ruby];
     return Loader<List>(future: Repo.catalog(lang), builder: (c, cat) => DCPage(
-      eyebrow: '${S.en('gospels')} · ${cat.length}', title: S.r(lang, 'gospels'), titleEn: S.en('gospels'), accent: d.amethyst,
+      eyebrow: '${S.en('gospels')} · ${cat.length}', title: S.r(lang, 'gospels'), titleEn: S.en('gospels'), accent: d.amethyst, actions: const [SearchButton()],
       slivers: [SliverPadding(padding: const EdgeInsets.symmetric(horizontal: 20), sliver: SliverList.builder(
         itemCount: cat.length,
         itemBuilder: (c, i) {
@@ -54,8 +56,8 @@ class GospelReader extends StatelessWidget {
         title: title, titleEn: g['title'], sub: mr['summary'] ?? meta['summary'], subEn: meta['summary'],
         slivers: [SliverPadding(padding: const EdgeInsets.symmetric(horizontal: 20), sliver: SliverList.list(children: [
           Wrap(spacing: 10, runSpacing: 10, children: [
-            if (pdf('te') != null) GoldButton(text: '${S.r(lang, 'pdf')} · ${S.ui == 'en' ? S.englishName[lang] : S.native[lang]}', icon: Icons.download_rounded, onPressed: () => openUrl(pdf('te')!)),
-            if (pdf('en') != null) LineButton(text: 'PDF · English', icon: Icons.download_rounded, onPressed: () => openUrl(pdf('en')!)),
+            if (pdf('te') != null) GoldButton(text: '${S.r(lang, 'pdf')} · ${S.ui == 'en' ? S.englishName[lang] : S.native[lang]}', icon: Icons.download_rounded, onPressed: () => Downloads.pdf(c, pdf('te')!, title: '${g['title_r'] ?? g['title']} · PDF')),
+            if (pdf('en') != null) LineButton(text: 'PDF · English', icon: Icons.download_rounded, onPressed: () => Downloads.pdf(c, pdf('en')!, title: '${g['title']} · PDF')),
           ]),
           if (S.ui != 'en' && pdf('te') != null && !regional) ...[
             const SizedBox(height: 14),

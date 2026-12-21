@@ -13,6 +13,7 @@ import 'package:bmirage/screens/onboarding.dart';
 import 'package:bmirage/screens/pamphlets.dart';
 import 'package:bmirage/screens/search.dart';
 import 'package:bmirage/screens/settings.dart';
+import 'package:bmirage/screens/pdfs.dart';
 import 'package:bmirage/l10n/strings.dart';
 import 'package:bmirage/theme/tokens.dart';
 import 'package:flutter/material.dart';
@@ -53,6 +54,7 @@ Future<Map<String, Widget Function()>> screensFor(WidgetTester t, String lang) a
     'storybook': () => StoryBook(book: Map<String, dynamic>.from(chs[0]['book']), emoji: '🌳'),
     'search': () => const SearchScreen(),
     'settings': () => const SettingsScreen(),
+    'pdfs': () => const PdfLibrary(),
   };
 }
 
@@ -88,7 +90,7 @@ void main() {
         await warm(t, lang);
         final screens = await screensFor(t, lang);
         final bad = <String>[];
-        for (final name in ['home', 'contra-detail', 'family-detail', 'settings', 'pamphlet', 'explicit-item', 'contra-topics', 'gospel-reader', 'gospel-section']) {
+        for (final name in ['home', 'contra-detail', 'family-detail', 'settings', 'pamphlet', 'explicit-item', 'contra-topics', 'gospel-reader', 'gospel-section', 'pdfs']) {
           await t.pumpWidget(harness(screens[name]!(), stateFor(lang, mode: mode), dark: true));
           await settle(t);
           for (var i = 0; i < 4; i++) {

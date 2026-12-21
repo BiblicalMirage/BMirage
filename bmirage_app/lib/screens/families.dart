@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../data/app_state.dart';
+import '../data/downloads.dart';
 import '../data/repo.dart';
 import '../l10n/strings.dart';
 import '../theme/app_theme.dart';
@@ -80,8 +81,8 @@ class FamilyDetail extends StatelessWidget {
       slivers: [SliverPadding(padding: const EdgeInsets.symmetric(horizontal: 20), sliver: SliverList.list(children: [
         Wrap(spacing: 10, runSpacing: 10, children: [
           if (book != null) GoldButton(text: S.r(lang, 'story'), icon: Icons.auto_stories_rounded, onPressed: () => push(context, StoryBook(book: Map<String, dynamic>.from(book), emoji: '${ch['emoji'] ?? ''}'))),
-          if (pdf != null) LineButton(text: S.r(lang, 'pdf'), icon: Icons.download_rounded, onPressed: () => openUrl(pdf)),
-          if (pdfEn != null) LineButton(text: 'PDF · English', icon: Icons.download_rounded, onPressed: () => openUrl(pdfEn)),
+          if (pdf != null) LineButton(text: S.r(lang, 'pdf'), icon: Icons.download_rounded, onPressed: () => Downloads.pdf(context, pdf)),
+          if (pdfEn != null) LineButton(text: 'PDF · English', icon: Icons.download_rounded, onPressed: () => Downloads.pdf(context, pdfEn)),
         ]),
         if (bad.isNotEmpty) ...[
           const SizedBox(height: 16),

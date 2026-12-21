@@ -6,6 +6,7 @@ import '../theme/app_theme.dart';
 import '../theme/tokens.dart';
 import '../widgets/page.dart';
 import '../widgets/ui.dart';
+import 'search.dart';
 
 /// Explicit passages. The section name differs per language (never "Boothulu" outside Telugu).
 class BoothuluList extends StatelessWidget {
@@ -16,7 +17,7 @@ class BoothuluList extends StatelessWidget {
     return Loader<List>(future: Repo.boothulu(lang), builder: (c, secs) {
       final n = secs.fold<int>(0, (a, s) => a + (s['items'] as List).length);
       return DCPage(
-        eyebrow: '${S.en('boothulu')} · $n', title: S.r(lang, 'boothulu'), titleEn: S.en('boothulu'), accent: d.amber,
+        eyebrow: '${S.en('boothulu')} · $n', title: S.r(lang, 'boothulu'), titleEn: S.en('boothulu'), accent: d.amber, actions: const [SearchButton()],
         slivers: [SliverPadding(padding: const EdgeInsets.symmetric(horizontal: 20), sliver: SliverList.list(children: [
           GlassCard(tint: d.amber, padding: const EdgeInsets.all(14), child: Row(children: [
             Icon(Icons.warning_amber_rounded, color: d.amber), const SizedBox(width: 12),

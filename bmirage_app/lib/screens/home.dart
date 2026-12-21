@@ -6,6 +6,7 @@ import '../l10n/strings.dart';
 import '../theme/app_theme.dart';
 import '../theme/tokens.dart';
 import '../widgets/ui.dart';
+import 'search.dart';
 import 'boothulu.dart';
 import 'contra.dart';
 import 'families.dart';
@@ -80,6 +81,7 @@ class _Header extends StatelessWidget {
           TextSpan(text: 'Biblical ', style: T.title(context, regional: false, lang: lang, size: 21)),
           TextSpan(text: 'Mirage', style: T.title(context, regional: false, lang: lang, size: 21, color: d.gold)),
         ]))),
+        const SearchButton(),
         _LangSwitch(lang: lang),
       ]),
     );

@@ -7,7 +7,7 @@ import 'screens/contra.dart';
 import 'screens/gospels.dart';
 import 'screens/home.dart';
 import 'screens/onboarding.dart';
-import 'screens/search.dart';
+import 'screens/boothulu.dart';
 import 'screens/settings.dart';
 import 'l10n/strings.dart';
 import 'theme/app_theme.dart';
@@ -92,7 +92,7 @@ class _ShellState extends State<Shell> with WidgetsBindingObserver {
   @override
   Widget build(BuildContext context) {
     final lang = AppScope.of(context).lang!;
-    final pages = [const HomeScreen(), const ContraTopics(), const GospelList(), const SearchScreen(), const SettingsScreen()];
+    final pages = [const HomeScreen(), const ContraTopics(), const GospelList(), const BoothuluList(), const SettingsScreen()];
     return PopScope(
       canPop: false,
       onPopInvokedWithResult: (didPop, _) async {
@@ -113,7 +113,7 @@ class _ShellState extends State<Shell> with WidgetsBindingObserver {
             NavigationDestination(icon: const Icon(Icons.auto_awesome_outlined), selectedIcon: const Icon(Icons.auto_awesome), label: S.navWords(lang)[0]),
             NavigationDestination(icon: const Icon(Icons.balance_outlined), selectedIcon: const Icon(Icons.balance), label: S.navWords(lang)[1]),
             NavigationDestination(icon: const Icon(Icons.menu_book_outlined), selectedIcon: const Icon(Icons.menu_book), label: S.navWords(lang)[2]),
-            NavigationDestination(icon: const Icon(Icons.search_rounded), label: S.navWords(lang)[3]),
+            NavigationDestination(icon: const Icon(Icons.local_fire_department_outlined), selectedIcon: const Icon(Icons.local_fire_department), label: S.navWords(lang)[3]),
             NavigationDestination(icon: const Icon(Icons.tune_rounded), label: S.navWords(lang)[4]),
           ],
         ),

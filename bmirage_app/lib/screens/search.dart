@@ -120,3 +120,15 @@ class _BoothuluById extends StatelessWidget {
     return const BoothuluList();
   });
 }
+
+
+/// The magnifier at the top of the main screens (search left the tab bar to make room for the explicit passages).
+class SearchButton extends StatelessWidget {
+  const SearchButton({super.key});
+  @override
+  Widget build(BuildContext context) {
+    final lang = AppScope.of(context).lang ?? 'te';
+    return IconButton(icon: Icon(Icons.search_rounded, color: DC.of(context).gold), tooltip: S.r(lang, 'search'),
+        onPressed: () => push(context, const SearchScreen()));
+  }
+}

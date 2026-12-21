@@ -12,7 +12,7 @@ import 'support/harness.dart';
 void main() {
   setUpAll(loadRealFonts);
   const shots = {
-    'te': ['shell', 'contra-detail', 'family-detail', 'storybook', 'settings', 'onboarding', 'gospel-reader'],
+    'te': ['shell', 'contra-detail', 'family-detail', 'storybook', 'settings', 'onboarding', 'gospel-reader', 'pdfs', 'explicit-list'],
     'ta': ['home', 'contra-list', 'pamphlet'],
     'hi': ['gospel-section', 'explicit-item', 'search'],
     'kn': ['family-list', 'gospel-reader', 'contra-topics'],
