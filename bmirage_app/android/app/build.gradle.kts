@@ -15,7 +15,7 @@ val ksPass: String = System.getenv("KEYSTORE_PASSWORD")
 
 android {
     namespace = "io.github.biblicalmirage.bmirage"
-    compileSdk = flutter.compileSdkVersion
+    compileSdk = 37 // flutter_local_notifications and androidx.core 1.19 need 37 (backward compatible; targetSdk unchanged)
     ndkVersion = flutter.ndkVersion
 
     compileOptions {
