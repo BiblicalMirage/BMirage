@@ -1,0 +1,162 @@
+Resolving dependencies...
+Downloading packages...
+  cupertino_icons 1.0.9 (2.0.0 available)
+  material_color_utilities 0.13.0 (0.13.1 available)
+! shared_preferences_foundation 2.5.4 (overridden) (2.6.2 available)
+  test_api 0.7.14 (0.7.16 available)
+  vector_math 2.4.3 (2.4.4 available)
+Got dependencies!
+5 packages have newer versions incompatible with dependency constraints.
+Try `flutter pub outdated` for more information.
+Analyzing bmirage_app...                                        
+No issues found! (ran in 6.2s)
+Resolving dependencies...
+Downloading packages...
+  cupertino_icons 1.0.9 (2.0.0 available)
+  material_color_utilities 0.13.0 (0.13.1 available)
+! shared_preferences_foundation 2.5.4 (overridden) (2.6.2 available)
+  test_api 0.7.14 (0.7.16 available)
+  vector_math 2.4.3 (2.4.4 available)
+Got dependencies!
+5 packages have newer versions incompatible with dependency constraints.
+Try `flutter pub outdated` for more information.
+
+::group::✅ Passing tests
+✅ /home/runner/work/BMirage/BMirage/bmirage_app/test/contrast_test.dart: night: ink and muted text on all surfaces (>= 4.5)
+✅ /home/runner/work/BMirage/BMirage/bmirage_app/test/data_test.dart: te: every verse quoted in a contradiction has regional text
+✅ /home/runner/work/BMirage/BMirage/bmirage_app/test/contrast_test.dart: night: jewel and gold text on their own tinted cards (>= 4.5)
+✅ /home/runner/work/BMirage/BMirage/bmirage_app/test/contrast_test.dart: night: gold button text
+✅ /home/runner/work/BMirage/BMirage/bmirage_app/test/data_test.dart: te: every family relation has a word
+✅ /home/runner/work/BMirage/BMirage/bmirage_app/test/contrast_test.dart: night: every colour that comes from the content data
+✅ /home/runner/work/BMirage/BMirage/bmirage_app/test/contrast_test.dart: day: ink and muted text on all surfaces (>= 4.5)
+✅ /home/runner/work/BMirage/BMirage/bmirage_app/test/contrast_test.dart: day: jewel and gold text on their own tinted cards (>= 4.5)
+✅ /home/runner/work/BMirage/BMirage/bmirage_app/test/contrast_test.dart: day: gold button text
+✅ /home/runner/work/BMirage/BMirage/bmirage_app/test/data_test.dart: te: every hidden gospel reads in the language
+✅ /home/runner/work/BMirage/BMirage/bmirage_app/test/data_test.dart: te: interface words are complete
+✅ /home/runner/work/BMirage/BMirage/bmirage_app/test/contrast_test.dart: day: every colour that comes from the content data
+✅ /home/runner/work/BMirage/BMirage/bmirage_app/test/data_test.dart: kn: every verse quoted in a contradiction has regional text
+✅ /home/runner/work/BMirage/BMirage/bmirage_app/test/data_test.dart: kn: every family relation has a word
+✅ /home/runner/work/BMirage/BMirage/bmirage_app/test/data_test.dart: kn: every hidden gospel reads in the language
+✅ /home/runner/work/BMirage/BMirage/bmirage_app/test/data_test.dart: kn: interface words are complete
+✅ /home/runner/work/BMirage/BMirage/bmirage_app/test/data_test.dart: hi: every verse quoted in a contradiction has regional text
+✅ /home/runner/work/BMirage/BMirage/bmirage_app/test/data_test.dart: hi: every family relation has a word
+✅ /home/runner/work/BMirage/BMirage/bmirage_app/test/data_test.dart: hi: every hidden gospel reads in the language
+✅ /home/runner/work/BMirage/BMirage/bmirage_app/test/data_test.dart: hi: interface words are complete
+✅ /home/runner/work/BMirage/BMirage/bmirage_app/test/data_test.dart: ta: every verse quoted in a contradiction has regional text
+✅ /home/runner/work/BMirage/BMirage/bmirage_app/test/data_test.dart: ta: every family relation has a word
+✅ /home/runner/work/BMirage/BMirage/bmirage_app/test/data_test.dart: ta: every hidden gospel reads in the language
+✅ /home/runner/work/BMirage/BMirage/bmirage_app/test/data_test.dart: ta: interface words are complete
+✅ /home/runner/work/BMirage/BMirage/bmirage_app/test/screens_test.dart: tab bar words fit on one line (340pt phone, 130% text)
+✅ /home/runner/work/BMirage/BMirage/bmirage_app/test/data_test.dart: the Telugu word "Boothulu" never appears in other languages
+✅ /home/runner/work/BMirage/BMirage/bmirage_app/test/screens_test.dart: first launch (no language yet) shows onboarding without errors
+✅ /home/runner/work/BMirage/BMirage/bmirage_app/test/screens_test.dart: te regional: only the chosen language is shown
+✅ /home/runner/work/BMirage/BMirage/bmirage_app/test/screens_test.dart: te english: only the chosen language is shown
+✅ /home/runner/work/BMirage/BMirage/bmirage_app/test/screens_test.dart: kn regional: only the chosen language is shown
+✅ /home/runner/work/BMirage/BMirage/bmirage_app/test/screens_test.dart: kn english: only the chosen language is shown
+✅ /home/runner/work/BMirage/BMirage/bmirage_app/test/screens_test.dart: hi regional: only the chosen language is shown
+✅ /home/runner/work/BMirage/BMirage/bmirage_app/test/screens_test.dart: hi english: only the chosen language is shown
+✅ /home/runner/work/BMirage/BMirage/bmirage_app/test/screens_test.dart: ta regional: only the chosen language is shown
+✅ /home/runner/work/BMirage/BMirage/bmirage_app/test/screens_test.dart: ta english: only the chosen language is shown
+✅ /home/runner/work/BMirage/BMirage/bmirage_app/test/screens_test.dart: te day: every screen fits a 340pt phone at 130% text
+✅ /home/runner/work/BMirage/BMirage/bmirage_app/test/screens_test.dart: te night: every screen fits a 340pt phone at 130% text
+✅ /home/runner/work/BMirage/BMirage/bmirage_app/test/screens_test.dart: kn day: every screen fits a 340pt phone at 130% text
+✅ /home/runner/work/BMirage/BMirage/bmirage_app/test/screens_test.dart: kn night: every screen fits a 340pt phone at 130% text
+✅ /home/runner/work/BMirage/BMirage/bmirage_app/test/screens_test.dart: hi day: every screen fits a 340pt phone at 130% text
+✅ /home/runner/work/BMirage/BMirage/bmirage_app/test/screens_test.dart: hi night: every screen fits a 340pt phone at 130% text
+✅ /home/runner/work/BMirage/BMirage/bmirage_app/test/screens_test.dart: ta day: every screen fits a 340pt phone at 130% text
+✅ /home/runner/work/BMirage/BMirage/bmirage_app/test/screens_test.dart: ta night: every screen fits a 340pt phone at 130% text
+::endgroup::
+
+🎉 43 tests passed.
+Resolving dependencies...
+Downloading packages...
+  cupertino_icons 1.0.9 (2.0.0 available)
+  material_color_utilities 0.13.0 (0.13.1 available)
+! shared_preferences_foundation 2.5.4 (overridden) (2.6.2 available)
+  test_api 0.7.14 (0.7.16 available)
+  vector_math 2.4.3 (2.4.4 available)
+Got dependencies!
+5 packages have newer versions incompatible with dependency constraints.
+Try `flutter pub outdated` for more information.
+Running Gradle task 'assembleRelease'...                        
+Warning: The plugin flutter_local_notifications requires Android SDK version 37 or higher.
+For more information about build configuration, see https://flutter.dev/to/review-gradle-config.
+WARNING: Your app uses the following plugins that apply Kotlin Gradle Plugin (KGP): workmanager_android
+Future versions of Flutter will fail to build if your app uses plugins that apply KGP.
+
+Please check the changelogs of these plugins and upgrade to a version that supports Built-in Kotlin.
+If no such version exists, report the issue to the plugin. If necessary, here is a guide on filing
+an issue against a plugin: https://docs.flutter.dev/release/breaking-changes/migrate-to-built-in-kotlin/for-app-developers#report-incompatible-kotlin-gradle-plugin-usage-to-plugin-authors
+
+If you are a plugin author, please migrate your plugin to Built-in Kotlin using this guide: https://docs.flutter.dev/release/breaking-changes/migrate-to-built-in-kotlin/for-plugin-authors
+Your project is configured to compile against Android SDK 36, but the following plugin(s) require to be compiled against a higher Android SDK version:
+- flutter_local_notifications compiles against Android SDK 37
+Fix this issue by compiling against the highest Android SDK version (they are backward compatible).
+Add the following to /home/runner/work/BMirage/BMirage/bmirage_app/android/app/build.gradle.kts:
+
+    android {
+        compileSdk = 37
+        ...
+    }
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':app:checkReleaseAarMetadata' (registered by plugin 'com.android.internal.application').
+> A failure occurred while executing com.android.build.gradle.internal.tasks.CheckAarMetadataWorkAction
+   > 3 issues were found when checking AAR metadata:
+
+       1.  Dependency ':flutter_local_notifications' requires libraries and applications that
+           depend on it to compile against version 37 or later of the
+           Android APIs.
+
+           :app is currently compiled against android-36.
+
+           Recommended action: Update this project to use a newer compileSdk
+           of at least 37, for example 37.1.
+
+           Note that updating a library or application's compileSdk (which
+           allows newer APIs to be used) can be done separately from updating
+           targetSdk (which opts the app in to new runtime behavior) and
+           minSdk (which determines which devices the app can be installed
+           on).
+
+       2.  Dependency 'androidx.core:core-ktx:1.19.0' requires libraries and applications that
+           depend on it to compile against version 37 or later of the
+           Android APIs.
+
+           :app is currently compiled against android-36.
+
+           Recommended action: Update this project to use a newer compileSdk
+           of at least 37, for example 37.1.
+
+           Note that updating a library or application's compileSdk (which
+           allows newer APIs to be used) can be done separately from updating
+           targetSdk (which opts the app in to new runtime behavior) and
+           minSdk (which determines which devices the app can be installed
+           on).
+
+       3.  Dependency 'androidx.core:core:1.19.0' requires libraries and applications that
+           depend on it to compile against version 37 or later of the
+           Android APIs.
+
+           :app is currently compiled against android-36.
+
+           Recommended action: Update this project to use a newer compileSdk
+           of at least 37, for example 37.1.
+
+           Note that updating a library or application's compileSdk (which
+           allows newer APIs to be used) can be done separately from updating
+           targetSdk (which opts the app in to new runtime behavior) and
+           minSdk (which determines which devices the app can be installed
+           on).
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+> Get more help at https://help.gradle.org.
+
+BUILD FAILED in 3m 8s
+Running Gradle task 'assembleRelease'...                          188.9s
+Gradle task assembleRelease failed with exit code 1
