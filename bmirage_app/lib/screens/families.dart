@@ -255,7 +255,7 @@ class _StoryBookState extends State<StoryBook> {
     final quiz = List<Map<String, dynamic>>.from(b['quiz'] ?? const []);
     final pages = <Widget>[
       _page(context, [
-        Center(child: Text(widget.emoji, style: const TextStyle(fontSize: 56))),
+        Center(child: Text(widget.emoji, style: const TextStyle(fontSize: 56, fontFamilyFallback: Fonts.emoji))),
         const SizedBox(height: 18),
         Bi(r: b['title']?['n'], en: b['title']?['en'], align: TextAlign.center, style: (r) => T.display(context, regional: r, lang: lang, size: 32)),
         const SizedBox(height: 18),

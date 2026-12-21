@@ -60,6 +60,8 @@ class Fonts {
   static const display = 'Cormorant';
   static const ui = 'Inter';
   static const mono = 'JetMono';
+  /// Emoji face (the phone's own on Android; named so screenshots can load the same one).
+  static const emoji = ['Noto Color Emoji', 'Apple Color Emoji'];
 
   static const _sans = {'te': 'NotoSansTelugu', 'kn': 'NotoSansKannada', 'hi': 'NotoSansDevanagari', 'ta': 'NotoSansTamil'};
   static const _serif = {'te': 'NotoSerifTelugu', 'kn': 'NotoSerifKannada', 'hi': 'NotoSerifDevanagari', 'ta': 'NotoSerifTamil'};

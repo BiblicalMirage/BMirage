@@ -207,7 +207,7 @@ class _TopicChipCard extends StatelessWidget {
       onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => ContraList(topicId: t['id'] as String))),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Row(children: [
-          Text('${t['icon'] ?? ''}', style: const TextStyle(fontSize: 20)), const Spacer(),
+          Text('${t['icon'] ?? ''}', style: const TextStyle(fontSize: 20, fontFamilyFallback: Fonts.emoji)), const Spacer(),
           Text('${t['n'] ?? ''}', style: T.label(context, lang: lang, size: 13, color: col, w: 700)),
         ]),
         const Spacer(),

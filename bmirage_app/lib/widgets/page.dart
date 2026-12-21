@@ -170,7 +170,7 @@ class EntryCard extends StatelessWidget {
           width: 44, height: 44, alignment: Alignment.center,
           decoration: BoxDecoration(shape: BoxShape.circle, color: d.surface, border: Border.all(color: color.withValues(alpha: .55))),
           child: icon != null ? Icon(icon, color: color, size: 22) : Text(lead ?? '', style: lead != null && lead!.length <= 3 && RegExp(r'^\d+$').hasMatch(lead!)
-              ? T.title(context, regional: false, lang: lang, size: 19, color: color) : const TextStyle(fontSize: 20)),
+              ? T.title(context, regional: false, lang: lang, size: 19, color: color) : const TextStyle(fontSize: 20, fontFamilyFallback: Fonts.emoji)),
         ),
         const SizedBox(width: 14),
         Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [

@@ -16,15 +16,17 @@ void main() {
     'ta': ['home', 'contra-list', 'pamphlet'],
     'hi': ['gospel-section', 'explicit-item', 'search'],
     'kn': ['family-list', 'gospel-reader', 'contra-topics'],
+    'en': ['home', 'contra-detail'],
   };
   for (final lang in shots.keys) {
     for (final dark in [true, false]) {
       testWidgets('$lang ${dark ? 'night' : 'day'} screenshots', (t) async {
         setPhone(t, const Size(390, 844));
-        await warm(t, lang);
-        final screens = await screensFor(t, lang);
+        final dl = lang == 'en' ? 'te' : lang;
+        await warm(t, dl);
+        final screens = await screensFor(t, dl);
         for (final name in shots[lang]!) {
-          await t.pumpWidget(RepaintBoundary(key: const ValueKey('shot'), child: harness(screens[name]!(), stateFor(lang, mode: lang == 'te' ? ReadMode.regional : ReadMode.both), dark: dark)));
+          await t.pumpWidget(RepaintBoundary(key: const ValueKey('shot'), child: harness(screens[name]!(), stateFor(dl, mode: lang == 'en' ? ReadMode.english : lang == 'te' ? ReadMode.regional : ReadMode.both), dark: dark)));
           await settle(t);
           await expectLater(find.byKey(const ValueKey('shot')), matchesGoldenFile('goldens/${lang}_${dark ? 'night' : 'day'}_$name.png'));
         }

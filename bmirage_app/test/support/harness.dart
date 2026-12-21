@@ -17,6 +17,12 @@ Future<void> loadRealFonts() async {
     final l = FontLoader(e.key)..addFont(rootBundle.load('assets/fonts/${e.value}.ttf'));
     await l.load();
   }
+  // Emoji for screenshots: set EMOJI_FONT to a Noto Color Emoji .ttf (optional).
+  final emoji = File(Platform.environment['EMOJI_FONT'] ?? '/private/tmp/claude-502/s/986979610915/scratchpad/emoji/NotoColorEmoji.ttf');
+  if (emoji.existsSync()) {
+    final l = FontLoader('Noto Color Emoji')..addFont(Future.value(ByteData.view(emoji.readAsBytesSync().buffer)));
+    await l.load();
+  }
   final flutterRoot = Platform.environment['FLUTTER_ROOT'] ?? '${Platform.environment['HOME']}/development/flutter';
   final icons = File('$flutterRoot/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf');
   if (icons.existsSync()) {
