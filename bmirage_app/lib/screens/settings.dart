@@ -1,0 +1,123 @@
+import 'package:flutter/material.dart';
+import '../data/app_state.dart';
+import '../l10n/strings.dart';
+import '../theme/app_theme.dart';
+import '../theme/tokens.dart';
+import '../widgets/page.dart';
+import '../widgets/ui.dart';
+
+const appVersion = '2.0.0';
+
+class SettingsScreen extends StatelessWidget {
+  const SettingsScreen({super.key});
+  @override
+  Widget build(BuildContext context) {
+    final st = AppScope.of(context); final lang = st.lang!; final d = DC.of(context);
+    String two(String k) => '${S.r(lang, k)} · ${S.en(k)}';
+    return DCPage(
+      eyebrow: S.en('settings'), title: S.r(lang, 'settings'), titleEn: S.en('settings'),
+      slivers: [SliverPadding(padding: const EdgeInsets.symmetric(horizontal: 20), sliver: SliverList.list(children: [
+        SectionHead(S.en('language')),
+        LayoutBuilder(builder: (context, box) => Wrap(spacing: 10, runSpacing: 10, children: [
+          for (final l in S.langs) SizedBox(width: (box.maxWidth - 10) / 2, child: _Choice(
+            selected: l == lang, onTap: () => st.setLang(l),
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text(S.native[l]!, style: T.title(context, regional: true, lang: l, size: 19)),
+              Text(S.englishName[l]!, style: T.label(context, lang: l, size: 12.5, color: d.muted, w: 500)),
+            ]),
+          )),
+        ])),
+        SectionHead(two('theme')),
+        _Segment<ThemeMode>(value: st.themeMode, onChanged: st.setTheme, options: [
+          (ThemeMode.system, Icons.brightness_auto_rounded, S.r(lang, 'system')),
+          (ThemeMode.light, Icons.light_mode_rounded, S.r(lang, 'light')),
+          (ThemeMode.dark, Icons.dark_mode_rounded, S.r(lang, 'dark')),
+        ]),
+        SectionHead(two('reading')),
+        _Segment<ReadMode>(value: st.readMode, onChanged: st.setRead, options: [
+          (ReadMode.regional, Icons.translate_rounded, S.native[lang]!),
+          (ReadMode.english, Icons.abc_rounded, 'English'),
+          (ReadMode.both, Icons.view_agenda_outlined, S.r(lang, 'both')),
+        ]),
+        SectionHead(two('textSize')),
+        GlassCard(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Row(children: [
+            Text('A', style: T.label(context, lang: lang, size: 13, color: d.muted)),
+            Expanded(child: Slider(value: st.textScale, min: .85, max: 1.4, divisions: 11, activeColor: d.gold, inactiveColor: d.surface2,
+                label: '${(st.textScale * 100).round()}%', onChanged: st.setScale)),
+            Text('A', style: T.label(context, lang: lang, size: 22, color: d.muted)),
+          ]),
+          Bi(r: S.r(lang, 'tagline'), en: S.en('tagline'), style: (r) => T.body(context, regional: r, lang: lang, size: 16)),
+        ])),
+        SectionHead(S.en('about')),
+        GlassCard(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Row(children: [
+            ClipRRect(borderRadius: BorderRadius.circular(14), child: Image.asset('assets/icon.jpg', width: 56, height: 56, fit: BoxFit.cover)),
+            const SizedBox(width: 14),
+            Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text('Biblical Mirage', style: T.title(context, regional: false, lang: lang, size: 22)),
+              Text('${S.en('version')} $appVersion', style: T.label(context, lang: lang, size: 13, color: d.muted, w: 500)),
+            ])),
+          ]),
+          const SizedBox(height: 14),
+          _Fact(icon: Icons.wifi_off_rounded, text: S.r(lang, 'offline')),
+          _Fact(icon: Icons.lock_open_rounded, text: '${S.r(lang, 'openSource')} · MIT'),
+          const SizedBox(height: 8),
+          Wrap(spacing: 10, runSpacing: 10, children: [
+            LineButton(text: 'Website', icon: Icons.public_rounded, onPressed: () => openUrl(siteBase(lang))),
+            LineButton(text: 'GitHub', icon: Icons.code_rounded, onPressed: () => openUrl('https://github.com/BiblicalMirage/BMirage')),
+          ]),
+        ])),
+      ]))],
+    );
+  }
+}
+
+class _Fact extends StatelessWidget {
+  final IconData icon; final String text;
+  const _Fact({required this.icon, required this.text});
+  @override
+  Widget build(BuildContext context) {
+    final d = DC.of(context); final lang = AppScope.of(context).lang!;
+    return Padding(padding: const EdgeInsets.only(bottom: 8), child: Row(children: [
+      Icon(icon, size: 18, color: d.emerald), const SizedBox(width: 10),
+      Expanded(child: Text(text, style: T.body(context, regional: true, lang: lang, size: 14.5))),
+    ]));
+  }
+}
+
+class _Choice extends StatelessWidget {
+  final bool selected; final VoidCallback onTap; final Widget child;
+  const _Choice({required this.selected, required this.onTap, required this.child});
+  @override
+  Widget build(BuildContext context) {
+    final d = DC.of(context);
+    return Semantics(selected: selected, button: true, child: Material(
+      color: selected ? d.gold.withValues(alpha: .14) : d.surface,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16), side: BorderSide(color: selected ? d.gold : d.line, width: selected ? 1.6 : 1)),
+      child: InkWell(borderRadius: BorderRadius.circular(16), onTap: onTap, child: Padding(padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12), child: Row(children: [
+        Expanded(child: child),
+        if (selected) Icon(Icons.check_circle_rounded, color: d.gold, size: 20),
+      ]))),
+    ));
+  }
+}
+
+class _Segment<V> extends StatelessWidget {
+  final V value; final ValueChanged<V> onChanged; final List<(V, IconData, String)> options;
+  const _Segment({required this.value, required this.onChanged, required this.options});
+  @override
+  Widget build(BuildContext context) {
+    final d = DC.of(context); final lang = AppScope.of(context).lang!;
+    return Row(children: [
+      for (var i = 0; i < options.length; i++) ...[
+        if (i > 0) const SizedBox(width: 8),
+        Expanded(child: _Choice(selected: options[i].$1 == value, onTap: () => onChanged(options[i].$1), child: Column(mainAxisSize: MainAxisSize.min, children: [
+          Icon(options[i].$2, color: options[i].$1 == value ? d.gold : d.muted),
+          const SizedBox(height: 4),
+          Text(options[i].$3, maxLines: 2, textAlign: TextAlign.center, overflow: TextOverflow.ellipsis, style: T.label(context, lang: lang, size: 12.5, w: 600)),
+        ]))),
+      ],
+    ]);
+  }
+}

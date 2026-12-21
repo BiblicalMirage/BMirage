@@ -1,0 +1,3 @@
+tags:
+  golden:
+    # pixel screenshots depend on the OS font renderer; run locally, skipped in CI

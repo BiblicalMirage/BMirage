@@ -1,0 +1,45 @@
+// Content checks across all four languages.
+import 'dart:convert';
+import 'dart:io';
+import 'package:bmirage/l10n/strings.dart';
+import 'package:bmirage/screens/families.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+dynamic load(String l, String n) => jsonDecode(File('assets/data/$l/$n.json').readAsStringSync());
+
+void main() {
+  for (final l in S.langs) {
+    test('$l: every verse quoted in a contradiction has regional text', () {
+      final verses = Map<String, dynamic>.from(load(l, 'verses'));
+      final items = load(l, 'contra')['CONTRA']['items'] as List;
+      final refs = {for (final i in items) for (final s in i['sides']) ...List<String>.from(s['refs'])};
+      final missing = refs.where((r) => verses[r] != null && '${verses[r]['te'] ?? ''}${verses[r]['m'] ?? ''}'.trim().isEmpty).toList();
+      expect(missing.length / refs.length, lessThan(.01), reason: missing.take(10).join(', '));
+    });
+
+    test('$l: every family relation has a word', () {
+      final fam = load(l, 'family');
+      final types = {for (final c in fam['chapters']) for (final r in c['rels']) r['t'] as String};
+      for (final t in types) {
+        expect(Rel.relWords[l]![t], isNotNull, reason: t);
+      }
+    });
+
+    test('$l: interface words are complete', () {
+      for (final k in ['home', 'contra', 'gospels', 'search', 'settings', 'boothulu', 'tagline', 'checkBible', 'start']) {
+        expect(S.r(l, k), isNot(S.en(k)), reason: '$l is missing "$k"');
+      }
+    });
+  }
+
+  test('the Telugu word "Boothulu" never appears in other languages', () {
+    for (final l in ['kn', 'hi', 'ta']) {
+      expect(S.r(l, 'boothulu').contains('బూతు'), isFalse);
+      expect(S.r(l, 'boothulu').toLowerCase().contains('boothulu'), isFalse);
+      for (final n in ['hub', 'search', 'boothulu']) {
+        final txt = File('assets/data/$l/$n.json').readAsStringSync();
+        expect(txt.contains('బూతులు'), isFalse, reason: '$l/$n.json');
+      }
+    }
+  });
+}

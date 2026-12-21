@@ -217,7 +217,7 @@ function appCard(){
     kn:['📱 ಆಂಡ್ರಾಯ್ಡ್ ಆ್ಯಪ್','ಇಡೀ ಸೈಟ್ ನಿಮ್ಮ ಫೋನ್‌ನಲ್ಲಿ — ಇಂಟರ್ನೆಟ್ ಇಲ್ಲದೆಯೂ ಓದಿ.','APK ಡೌನ್‌ಲೋಡ್',['APK ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ','ಡೌನ್‌ಲೋಡ್ ಆದ ಫೈಲ್ ತೆರೆಯಿರಿ','“ಈ ಮೂಲದಿಂದ ಅನುಮತಿಸಿ” ಆನ್ ಮಾಡಿ','ಇನ್‌ಸ್ಟಾಲ್ ಒತ್ತಿರಿ']],
     hi:['📱 एंड्रॉइड ऐप','पूरी साइट आपके फ़ोन में — बिना इंटरनेट के भी पढ़ें।','APK डाउनलोड',['APK डाउनलोड करें','डाउनलोड हुई फ़ाइल खोलें','“इस स्रोत से अनुमति दें” चालू करें','इंस्टॉल दबाएँ']],
     ta:['📱 ஆண்ட்ராய்டு செயலி','முழு தளமும் உங்கள் போனில் — இணையம் இல்லாமலும் படியுங்கள்.','APK பதிவிறக்கம்',['APK-ஐப் பதிவிறக்குங்கள்','பதிவிறக்கிய கோப்பைத் திறங்கள்','“இந்த மூலத்திலிருந்து அனுமதி” என்பதை இயக்குங்கள்','நிறுவு என்பதை அழுத்துங்கள்']]};
-  const E=['Android app','The whole site on your phone — every page works even without internet. Desert Cult light & dark theme, voice search, read-aloud, PDF downloads. Free and open source.','Download APK',['Download the APK (about 100 MB)','Open the downloaded file','Allow installs from this source','Tap Install — the app tells you when an update is ready']];
+  const E=['Android app','The native app: contradictions with the verses side by side, hidden gospels, family trees and storybooks, pamphlets. Desert Cult day & night themes, works without internet. Free and open source.','Download APK',['Download the APK','Open the downloaded file','Allow installs from this source','Tap Install — it also updates the earlier app']];
   const t=T[RL]||T.te;
   if(!document.getElementById('appdlcss')){const st=document.createElement('style'); st.id='appdlcss'; st.textContent=`
 .appdl{position:relative;overflow:hidden;display:grid;grid-template-columns:auto 1fr auto;gap:14px 18px;align-items:center;margin:4px 0 16px;padding:16px 18px;border-radius:18px;color:#fff6e6;
