@@ -1,0 +1,18 @@
+<resources>
+  <style name="Theme.Desert" parent="Theme.AppCompat.DayNight.NoActionBar">
+    <item name="colorPrimary">@color/gold</item>
+    <item name="colorPrimaryDark">@color/night</item>
+    <item name="colorAccent">@color/gold</item>
+    <item name="android:windowBackground">@color/night</item>
+    <item name="android:statusBarColor">@color/night</item>
+    <item name="android:navigationBarColor">@color/night</item>
+    <item name="android:windowLightStatusBar">false</item>
+    <item name="android:windowLightNavigationBar">false</item>
+  </style>
+  <style name="Theme.Desert.Splash" parent="Theme.SplashScreen">
+    <item name="windowSplashScreenBackground">@color/night</item>
+    <item name="windowSplashScreenAnimatedIcon">@drawable/ic_splash</item>
+    <item name="windowSplashScreenAnimationDuration">900</item>
+    <item name="postSplashScreenTheme">@style/Theme.Desert</item>
+  </style>
+</resources>
