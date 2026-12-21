@@ -3,6 +3,7 @@
 @Tags(['golden'])
 library;
 
+import 'package:bmirage/data/app_state.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'screens_test.dart' show screensFor;
@@ -11,7 +12,7 @@ import 'support/harness.dart';
 void main() {
   setUpAll(loadRealFonts);
   const shots = {
-    'te': ['shell', 'contra-detail', 'family-detail', 'storybook', 'settings', 'onboarding'],
+    'te': ['shell', 'contra-detail', 'family-detail', 'storybook', 'settings', 'onboarding', 'gospel-reader'],
     'ta': ['home', 'contra-list', 'pamphlet'],
     'hi': ['gospel-section', 'explicit-item', 'search'],
     'kn': ['family-list', 'gospel-reader', 'contra-topics'],
@@ -23,7 +24,7 @@ void main() {
         await warm(t, lang);
         final screens = await screensFor(t, lang);
         for (final name in shots[lang]!) {
-          await t.pumpWidget(RepaintBoundary(key: const ValueKey('shot'), child: harness(screens[name]!(), stateFor(lang), dark: dark)));
+          await t.pumpWidget(RepaintBoundary(key: const ValueKey('shot'), child: harness(screens[name]!(), stateFor(lang, mode: lang == 'te' ? ReadMode.regional : ReadMode.both), dark: dark)));
           await settle(t);
           await expectLater(find.byKey(const ValueKey('shot')), matchesGoldenFile('goldens/${lang}_${dark ? 'night' : 'day'}_$name.png'));
         }

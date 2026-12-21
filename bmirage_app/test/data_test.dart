@@ -27,7 +27,7 @@ void main() {
 
     test('$l: interface words are complete', () {
       for (final k in ['home', 'contra', 'gospels', 'search', 'settings', 'boothulu', 'tagline', 'checkBible', 'start']) {
-        expect(S.r(l, k), isNot(S.en(k)), reason: '$l is missing "$k"');
+        expect(S.r(l, k), isNot(S.english(k)), reason: '$l is missing "$k"');
       }
     });
   }

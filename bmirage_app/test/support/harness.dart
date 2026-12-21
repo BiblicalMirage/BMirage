@@ -32,7 +32,7 @@ Future<void> warm(WidgetTester t, String lang) => t.runAsync(() => Future.wait([
     ]));
 
 AppState stateFor(String lang, {double scale = 1.0, ReadMode mode = ReadMode.both}) =>
-    AppState()..lang = lang..textScale = scale..readMode = mode;
+    AppState()..lang = lang..textScale = scale..setRead(mode);
 
 Widget harness(Widget child, AppState st, {required bool dark}) => AppScope(
       state: st,

@@ -23,7 +23,8 @@ class Kinds {
     'hi': ['विरोधाभास', 'असंगति', 'वैज्ञानिक ग़लती', 'ऐतिहासिक समस्या', 'नैतिक समस्या', 'पूरी न हुई भविष्यवाणी', 'अन्य प्रश्न'],
     'ta': ['முரண்பாடு', 'அபத்தம்', 'அறிவியல் பிழை', 'வரலாற்றுச் சிக்கல்', 'நெறிச் சிக்கல்', 'நிறைவேறாத தீர்க்கதரிசனம்', 'பிற கேள்வி'],
   };
-  static String r(String lang, String k) { final i = order.indexOf(k); return i < 0 ? k : _r[lang]![i]; }
+  static String r(String lang, String k) { if (S.ui == 'en') return en[k] ?? k; final i = order.indexOf(k); return i < 0 ? k : _r[lang]![i]; }
+  static String label(String lang, String k) => S.alsoEnglish && S.ui != 'en' ? '${r(lang, k)} · ${en[k]}' : r(lang, k);
   static Color color(BuildContext c, String k) {
     final d = DC.of(c);
     return switch (k) { 'contradiction' => d.ruby, 'absurdity' => d.amethyst, 'science' => d.sapphire, 'history' => d.amber,
@@ -53,7 +54,7 @@ class ContraTopics extends StatelessWidget {
             final t = topics[i - 1];
             return EntryCard(
               color: dataColor(c, t['color']), lead: '${t['icon'] ?? ''}', r: t['title_te'], en: t['title_en'],
-              meta: '${t['n']} ${S.en('questions')}', sub: t['intro_te'],
+              meta: '${t['n']} ${S.en('questions')}', sub: t['intro_te'], subEn: t['intro_en'],
               onTap: () => push(c, ContraList(topicId: t['id'])),
             );
           },
@@ -91,8 +92,8 @@ class _ContraListState extends State<ContraList> {
       }
       final accent = topic != null ? dataColor(c, topic['color']) : d.gold;
       return DCPage(
-        eyebrow: '${topic?['title_en'] ?? S.en('contra')} · ${items.length}', accent: accent,
-        title: topic?['title_te'] ?? S.r(lang, 'contra'), titleEn: topic?['title_en'] ?? S.en('contra'), sub: topic?['intro_te'],
+        eyebrow: '${S.en('contra')} · ${items.length}', accent: accent,
+        title: topic?['title_te'] ?? S.r(lang, 'contra'), titleEn: topic?['title_en'] ?? S.en('contra'), sub: topic?['intro_te'], subEn: topic?['intro_en'],
         slivers: [
           SliverToBoxAdapter(child: Padding(padding: const EdgeInsets.fromLTRB(20, 0, 20, 12), child: TextField(
             onChanged: (v) => setState(() => _q = v),
@@ -114,8 +115,8 @@ class _ContraListState extends State<ContraList> {
             itemCount: items.length,
             itemBuilder: (c, i) {
               final it = items[i]; final k = it['k'] as String;
-              return EntryCard(color: Kinds.color(c, k), icon: Kinds.icons[k], meta: '${Kinds.r(lang, k)} · ${Kinds.en[k]}',
-                  r: it['title_te'], en: it['title_en'], sub: it['q_te'], onTap: () => push(c, ContraDetail(item: it)));
+              return EntryCard(color: Kinds.color(c, k), icon: Kinds.icons[k], meta: Kinds.label(lang, k),
+                  r: it['title_te'], en: it['title_en'], sub: it['q_te'], subEn: it['q_en'], onTap: () => push(c, ContraDetail(item: it)));
             },
           )),
         ],
@@ -180,7 +181,7 @@ class _Detail extends StatelessWidget {
     final marked = st.bookmarks.contains(id);
     final sideCols = [d.sapphire, d.ruby, d.amethyst, d.teal];
     return DCPage(
-      eyebrow: topic?['title_en'], accent: kc,
+      eyebrow: topic == null ? null : pick(topic['title_te'], topic['title_en']), accent: kc,
       title: it['title_te'], titleEn: it['title_en'],
       actions: [
         IconButton(tooltip: S.en('share'), icon: Icon(Icons.copy_rounded, color: d.muted), onPressed: () {
@@ -192,7 +193,7 @@ class _Detail extends StatelessWidget {
             icon: Icon(marked ? Icons.bookmark_rounded : Icons.bookmark_border_rounded, color: marked ? d.gold : d.muted)),
       ],
       slivers: [SliverPadding(padding: const EdgeInsets.symmetric(horizontal: 20), sliver: SliverList.list(children: [
-        Wrap(spacing: 8, runSpacing: 8, children: [Badge2('${Kinds.r(lang, k)} · ${Kinds.en[k]}', color: kc, icon: Kinds.icons[k])]),
+        Wrap(spacing: 8, runSpacing: 8, children: [Badge2(Kinds.label(lang, k), color: kc, icon: Kinds.icons[k])]),
         const SizedBox(height: 18),
         for (var i = 0; i < sides.length; i++) ...[
           if (i > 0) _Versus(color: kc),

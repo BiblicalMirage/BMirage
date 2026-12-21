@@ -13,31 +13,31 @@ class SettingsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final st = AppScope.of(context); final lang = st.lang!; final d = DC.of(context);
-    String two(String k) => '${S.r(lang, k)} · ${S.en(k)}';
+    String two(String k) => S.pair(lang, k);
     return DCPage(
       eyebrow: S.en('settings'), title: S.r(lang, 'settings'), titleEn: S.en('settings'),
       slivers: [SliverPadding(padding: const EdgeInsets.symmetric(horizontal: 20), sliver: SliverList.list(children: [
-        SectionHead(S.en('language')),
+        SectionHead(S.pair(lang, 'language')),
         LayoutBuilder(builder: (context, box) => Wrap(spacing: 10, runSpacing: 10, children: [
-          for (final l in S.langs) SizedBox(width: (box.maxWidth - 10) / 2, child: _Choice(
-            selected: l == lang, onTap: () => st.setLang(l),
+          for (final c in S.choices) SizedBox(width: c == 'en' ? box.maxWidth : (box.maxWidth - 10) / 2, child: _Choice(
+            selected: c == st.choice, onTap: () => st.setChoice(c),
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text(S.native[l]!, style: T.title(context, regional: true, lang: l, size: 19)),
-              Text(S.englishName[l]!, style: T.label(context, lang: l, size: 12.5, color: d.muted, w: 500)),
+              Text(S.choiceName(c), style: T.title(context, regional: c != 'en', lang: c == 'en' ? lang : c, size: 19)),
+              Text(S.choiceSub(c), style: T.label(context, lang: c == 'en' ? lang : c, size: 12.5, color: d.muted, w: 500)),
             ]),
           )),
         ])),
+        SectionHead(two('reading')),
+        _Segment<ReadMode>(value: st.readMode, onChanged: st.setRead, options: [
+          (ReadMode.regional, Icons.translate_rounded, S.native[lang]!),
+          (ReadMode.english, Icons.abc_rounded, 'English'),
+          (ReadMode.both, Icons.view_agenda_outlined, '${S.native[lang]} + English'),
+        ]),
         SectionHead(two('theme')),
         _Segment<ThemeMode>(value: st.themeMode, onChanged: st.setTheme, options: [
           (ThemeMode.system, Icons.brightness_auto_rounded, S.r(lang, 'system')),
           (ThemeMode.light, Icons.light_mode_rounded, S.r(lang, 'light')),
           (ThemeMode.dark, Icons.dark_mode_rounded, S.r(lang, 'dark')),
-        ]),
-        SectionHead(two('reading')),
-        _Segment<ReadMode>(value: st.readMode, onChanged: st.setRead, options: [
-          (ReadMode.regional, Icons.translate_rounded, S.native[lang]!),
-          (ReadMode.english, Icons.abc_rounded, 'English'),
-          (ReadMode.both, Icons.view_agenda_outlined, S.r(lang, 'both')),
         ]),
         SectionHead(two('textSize')),
         GlassCard(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -47,7 +47,7 @@ class SettingsScreen extends StatelessWidget {
                 label: '${(st.textScale * 100).round()}%', onChanged: st.setScale)),
             Text('A', style: T.label(context, lang: lang, size: 22, color: d.muted)),
           ]),
-          Bi(r: S.r(lang, 'tagline'), en: S.en('tagline'), style: (r) => T.body(context, regional: r, lang: lang, size: 16)),
+          Bi(r: S.r(lang, 'tagline'), en: S.english('tagline'), style: (r) => T.body(context, regional: r, lang: lang, size: 16)),
         ])),
         SectionHead(S.en('about')),
         GlassCard(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -56,17 +56,14 @@ class SettingsScreen extends StatelessWidget {
             const SizedBox(width: 14),
             Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Text('Biblical Mirage', style: T.title(context, regional: false, lang: lang, size: 22)),
-              Text('${S.en('version')} $appVersion', style: T.label(context, lang: lang, size: 13, color: d.muted, w: 500)),
+              Text('${S.r(lang, 'version')} $appVersion', style: T.label(context, lang: lang, size: 13, color: d.muted, w: 500)),
             ])),
           ]),
           const SizedBox(height: 14),
           _Fact(icon: Icons.wifi_off_rounded, text: S.r(lang, 'offline')),
-          _Fact(icon: Icons.lock_open_rounded, text: '${S.r(lang, 'openSource')} · MIT'),
+          _Fact(icon: Icons.lock_open_rounded, text: S.r(lang, 'openSource')),
           const SizedBox(height: 8),
-          Wrap(spacing: 10, runSpacing: 10, children: [
-            LineButton(text: 'Website', icon: Icons.public_rounded, onPressed: () => openUrl(siteBase(lang))),
-            LineButton(text: 'GitHub', icon: Icons.code_rounded, onPressed: () => openUrl('https://github.com/BiblicalMirage/BMirage')),
-          ]),
+          LineButton(text: S.r(lang, 'website'), icon: Icons.public_rounded, onPressed: () => openUrl(siteBase(lang))),
         ])),
       ]))],
     );

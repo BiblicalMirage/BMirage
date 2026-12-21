@@ -141,6 +141,9 @@ class Eyebrow extends StatelessWidget {
   }
 }
 
+/// The text to show for the chosen language: English when English is chosen, else the regional one.
+String pick(dynamic r, dynamic en) { final a = '${r ?? ''}', b = '${en ?? ''}'; return S.ui == 'en' ? (b.isNotEmpty ? b : a) : (a.isNotEmpty ? a : b); }
+
 final _indicRe = RegExp(r'[\u0900-\u0DFF]');
 
 /// True when the text contains Devanagari, Tamil, Telugu or Kannada letters.

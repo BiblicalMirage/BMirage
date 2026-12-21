@@ -39,33 +39,40 @@ class GospelReader extends StatelessWidget {
       final meta = Map<String, dynamic>.from(g['meta'] ?? const {});
       final secs = List<Map<String, dynamic>>.from(g['sections'] ?? const []);
       String? pdf(String k) => pdfs[k] == null ? null : Uri.parse(siteBase(lang)).resolve(pdfs[k]).toString();
-      final facts = [('Date', meta['date']), ('Language', meta['language']), ('Manuscript', meta['manuscript']), ('Found', meta['discovered'])]
+      final facts = [(S.en('date'), meta['date']), (S.en('textLang'), meta['language']), (S.en('manuscript'), meta['manuscript']), (S.en('found'), meta['discovered'])]
           .where((f) => (f.$2 ?? '').toString().isNotEmpty).toList();
       return DCPage(
         eyebrow: '${meta['type'] ?? ''} · ${secs.length} ${S.en('sections')}', accent: d.amethyst,
         title: g['te_title'] ?? g['title'], titleEn: g['title'], sub: meta['summary'],
         slivers: [SliverPadding(padding: const EdgeInsets.symmetric(horizontal: 20), sliver: SliverList.list(children: [
           Wrap(spacing: 10, runSpacing: 10, children: [
-            if (pdf('te') != null) GoldButton(text: '${S.r(lang, 'pdf')} · ${S.native[lang]}', icon: Icons.download_rounded, onPressed: () => openUrl(pdf('te')!)),
+            if (pdf('te') != null) GoldButton(text: '${S.r(lang, 'pdf')} · ${S.ui == 'en' ? S.englishName[lang] : S.native[lang]}', icon: Icons.download_rounded, onPressed: () => openUrl(pdf('te')!)),
             if (pdf('en') != null) LineButton(text: 'PDF · English', icon: Icons.download_rounded, onPressed: () => openUrl(pdf('en')!)),
           ]),
+          if (S.ui != 'en' && pdf('te') != null) ...[
+            const SizedBox(height: 14),
+            GlassCard(tint: d.amethyst, padding: const EdgeInsets.all(14), child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Icon(Icons.info_outline_rounded, color: d.amethyst), const SizedBox(width: 12),
+              Expanded(child: Text(S.r(lang, 'gospelPdfNote'), style: T.body(c, regional: true, lang: lang, size: 14.5))),
+            ])),
+          ],
           const SizedBox(height: 18),
           GlassCard(padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6), child: Column(children: [
             for (final f in facts) Padding(padding: const EdgeInsets.symmetric(vertical: 10), child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              SizedBox(width: 112, child: Text(f.$1.toUpperCase(), style: T.eyebrow(c, lang: lang, color: d.gold))),
+              SizedBox(width: 112, child: Text(hasIndic(f.$1) ? f.$1 : f.$1.toUpperCase(), style: hasIndic(f.$1) ? T.label(c, lang: lang, size: 13, color: d.gold, w: 650) : T.eyebrow(c, lang: lang, color: d.gold))),
               Expanded(child: Text('${f.$2}', style: T.body(c, regional: false, lang: lang, size: 14.5))),
             ])),
           ])),
           if ((meta['jesus'] ?? '').toString().isNotEmpty) ...[
-            SectionHead('Jesus in this book'),
+            SectionHead(S.en('jesusInBook')),
             GlassCard(tint: d.amethyst, child: Text(meta['jesus'], style: T.body(c, regional: false, lang: lang, size: 15.5))),
           ],
           if (meta['themes'] is List && (meta['themes'] as List).isNotEmpty) ...[
-            SectionHead('Themes'),
+            SectionHead(S.en('themes')),
             for (final t in meta['themes']) _Bullet(text: '$t', color: d.teal),
           ],
           if (meta['history'] is List && (meta['history'] as List).isNotEmpty) ...[
-            SectionHead('History'),
+            SectionHead(S.en('history')),
             for (final t in meta['history']) _Bullet(text: '$t', color: d.amber),
           ],
           SectionHead('${S.en('sections')} · ${secs.length}'),
@@ -131,7 +138,7 @@ class _SectionReaderState extends State<SectionReader> {
                 Text('${v['t']}', style: T.body(c, regional: false, lang: lang, size: 16.5)),
                 if (par.isNotEmpty) ...[
                   const SizedBox(height: 10),
-                  Text(S.en('parallels').toUpperCase(), style: T.eyebrow(c, lang: lang, color: d.muted)),
+                  Text(S.en('parallels'), style: hasIndic(S.en('parallels')) ? T.label(c, lang: lang, size: 12.5, color: d.muted, w: 650) : T.eyebrow(c, lang: lang, color: d.muted)),
                   const SizedBox(height: 6),
                   Wrap(spacing: 8, runSpacing: 8, children: [for (final p in par) RefChip(p)]),
                 ],

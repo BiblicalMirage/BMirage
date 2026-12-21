@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../l10n/strings.dart';
 import 'tokens.dart';
 
 /// One place for every text style. Text in the regional language uses the script's
@@ -13,6 +14,7 @@ class T {
   /// Big display heading (hero, screen titles).
   static TextStyle display(BuildContext c, {required bool regional, required String lang, double size = 34}) {
     final d = DC.of(c);
+    regional = regional && S.ui != 'en';
     return regional
         ? _s(Fonts.serifFor(lang), [Fonts.display, ...Fonts.serifFallback(lang)], size * .82, 650, d.ink, h: 1.3)
         : _s(Fonts.display, Fonts.serifFallback(lang), size, 600, d.ink, h: 1.08, ls: .2);
@@ -21,6 +23,7 @@ class T {
   /// Card / section titles.
   static TextStyle title(BuildContext c, {required bool regional, required String lang, double size = 21, Color? color}) {
     final d = DC.of(c);
+    regional = regional && S.ui != 'en';
     return regional
         ? _s(Fonts.serifFor(lang), [Fonts.display, ...Fonts.serifFallback(lang)], size * .86, 620, color ?? d.ink, h: 1.35)
         : _s(Fonts.display, Fonts.serifFallback(lang), size * 1.05, 650, color ?? d.ink, h: 1.15);
@@ -29,6 +32,7 @@ class T {
   /// Reading text.
   static TextStyle body(BuildContext c, {required bool regional, required String lang, double size = 16, Color? color, double w = 400}) {
     final d = DC.of(c);
+    regional = regional && S.ui != 'en';
     return regional
         ? _s(Fonts.sansFor(lang), [Fonts.ui, ...Fonts.sansFallback(lang)], size, w, color ?? d.ink, h: 1.7)
         : _s(Fonts.ui, Fonts.sansFallback(lang), size, w, color ?? d.ink, h: 1.6);

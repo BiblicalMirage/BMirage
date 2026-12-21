@@ -1,6 +1,8 @@
 // Renders every screen in all four languages, in Day and Night, on a small phone with
 // large text, scrolls to the bottom, and fails on any layout overflow or exception.
+import 'package:bmirage/data/app_state.dart';
 import 'package:bmirage/data/repo.dart';
+import 'package:bmirage/widgets/ui.dart';
 import 'package:bmirage/main.dart';
 import 'package:bmirage/screens/boothulu.dart';
 import 'package:bmirage/screens/contra.dart';
@@ -76,6 +78,40 @@ void main() {
     expect(t.takeException(), isNull);
   });
 
+  // What the reader picked is what they see.
+  const englishUi = ['Question of the day', 'Family tree', 'Why it matters', 'Settings', 'Appearance', 'The question',
+    'Marriages & relations', 'Explore', 'Bible Contradictions', 'One passage says', 'Context', 'Text size', 'Reading language'];
+  for (final lang in ['te', 'kn', 'hi', 'ta']) {
+    for (final mode in [ReadMode.regional, ReadMode.english]) {
+      testWidgets('$lang ${mode.name}: only the chosen language is shown', (t) async {
+        setPhone(t, const Size(390, 844));
+        await warm(t, lang);
+        final screens = await screensFor(t, lang);
+        final bad = <String>[];
+        for (final name in ['home', 'contra-detail', 'family-detail', 'settings', 'pamphlet', 'explicit-item', 'contra-topics', 'gospel-reader']) {
+          await t.pumpWidget(harness(screens[name]!(), stateFor(lang, mode: mode), dark: true));
+          await settle(t);
+          for (var i = 0; i < 4; i++) {
+            final texts = [
+              ...t.widgetList<Text>(find.byType(Text)).map((w) => w.data ?? w.textSpan?.toPlainText() ?? ''),
+              ...t.widgetList<RichText>(find.byType(RichText)).map((w) => w.text.toPlainText()),
+            ];
+            for (final x in texts) {
+              if (mode == ReadMode.regional && englishUi.any((e) => x.contains(e))) bad.add('$name: "$x"');
+              if (mode == ReadMode.english && hasIndic(x) && !S.native.values.any((n) => x.startsWith(n)) && !_mostlyLatin(x)) bad.add('$name: "${x.length > 40 ? x.substring(0, 40) : x}"');
+            }
+            final sc = find.byType(Scrollable);
+            if (sc.evaluate().isEmpty) break;
+            await t.drag(sc.first, const Offset(0, -700), warnIfMissed: false);
+            await settle(t);
+          }
+        }
+        await t.pumpWidget(const SizedBox());
+        expect(bad.toSet().toList(), isEmpty);
+      });
+    }
+  }
+
   for (final lang in ['te', 'kn', 'hi', 'ta']) {
     for (final dark in [false, true]) {
       testWidgets('$lang ${dark ? 'night' : 'day'}: every screen fits a 340pt phone at 130% text', (t) async {
@@ -101,4 +137,10 @@ void main() {
       });
     }
   }
+}
+
+/// English explanations sometimes quote a regional word on purpose; those are fine.
+bool _mostlyLatin(String x) {
+  final latin = RegExp(r'[A-Za-z]').allMatches(x).length, indic = RegExp(r'[\u0900-\u0DFF]').allMatches(x).length;
+  return latin >= indic;
 }

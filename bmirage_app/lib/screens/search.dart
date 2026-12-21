@@ -65,7 +65,7 @@ class _SearchScreenState extends State<SearchScreen> {
           if (q.isNotEmpty && hits.isEmpty) SliverToBoxAdapter(child: Padding(padding: const EdgeInsets.all(32),
               child: Text(S.r(lang, 'noResults'), textAlign: TextAlign.center, style: T.body(c, regional: true, lang: lang, color: d.muted)))),
           if (q.isEmpty && saved.isNotEmpty) SliverPadding(padding: const EdgeInsets.symmetric(horizontal: 20), sliver: SliverList.list(children: [
-            const SectionHead('Saved'),
+            SectionHead(S.en('saved')),
             Loader<Map<String, dynamic>>(future: Repo.contra(lang), builder: (c, data) {
               final items = {for (final i in List<Map<String, dynamic>>.from(data['items'])) i['id']: i};
               return Column(children: [for (final id in saved) if (items[id] != null) EntryCard(color: d.gold, icon: Icons.bookmark_rounded,

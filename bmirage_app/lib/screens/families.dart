@@ -18,11 +18,12 @@ class Rel {
     'ta': {'wife': "மனைவி", 'concubine': "மறுமனையாட்டி", 'levirate': "மனைவி (இறந்த சகோதரனின் மனைவி)", 'betrothed': "நிச்சயிக்கப்பட்ட பெண்", 'incest': "முறைகேடான உறவு (நெருங்கிய உறவினருடன்)", 'adultery': "கள்ள உறவு (விபசாரம்)", 'rape': "பாலியல் வன்முறை", 'attempt': "பாலியல் வன்முறை முயற்சி", 'prostitute': "வேசியுடன் உறவு"},
     'en': {'wife': "wife", 'concubine': "concubine", 'levirate': "wife (dead brother's widow)", 'betrothed': "fiancée", 'incest': "incest (sex within the family)", 'adultery': "adultery / illicit affair", 'rape': "rape", 'attempt': "attempted rape / forced attempt", 'prostitute': "with a prostitute"},
   };
-  static String r(String lang, String t) => relWords[lang]?[t] ?? t;
+  static String r(String lang, String t) => relWords[S.ui == 'en' ? 'en' : lang]?[t] ?? t;
+  static String label(String lang, String t) => S.alsoEnglish && S.ui != 'en' ? '${r(lang, t)} · ${en(t)}' : r(lang, t);
   static String en(String t) => relWords['en']?[t] ?? t;
 }
 
-String _n(Map? m, {bool en = false}) => m == null ? '' : '${en ? (m['en'] ?? '') : (m['n'] ?? m['en'] ?? '')}';
+String _n(Map? m, {bool en = false}) => m == null ? '' : '${en || S.ui == 'en' ? (m['en'] ?? m['n'] ?? '') : (m['n'] ?? m['en'] ?? '')}';
 
 // ───────────────────────── list ─────────────────────────
 
@@ -42,7 +43,7 @@ class FamilyList extends StatelessWidget {
             final bad = (ch['rels'] as List).where((r) => Rel.violent.contains(r['t'])).length;
             return EntryCard(color: bad > 0 ? d.ruby : d.emerald, lead: '${ch['emoji'] ?? ''}', r: _n(ch['title']), en: _n(ch['title'], en: true),
                 meta: '${ch['era']} · ${(ch['people'] as List).length} ${S.en('people')}${bad > 0 ? '  ·  ⚠ $bad' : ''}',
-                sub: _n(ch['intro']), onTap: () => push(c, FamilyDetail(ch: ch, fam: fam)));
+                sub: _n(ch['intro']), subEn: _n(ch['intro'], en: true), onTap: () => push(c, FamilyDetail(ch: ch, fam: fam)));
           },
         ))],
       );
@@ -93,10 +94,10 @@ class FamilyDetail extends StatelessWidget {
             ])),
           ])),
         ],
-        SectionHead('Family tree', color: d.emerald),
+        SectionHead(S.en('familyTree'), color: d.emerald),
         _Tree(people: people, rels: rels),
         if (rels.isNotEmpty) ...[
-          SectionHead('Marriages & relations · ${rels.length}'),
+          SectionHead('${S.en('relations')} · ${rels.length}'),
           for (final r in rels) _RelCard(r: r, people: people),
         ],
         if (contra.isNotEmpty) ...[
@@ -221,7 +222,7 @@ class _RelCard extends StatelessWidget {
     return Padding(padding: const EdgeInsets.only(bottom: 10), child: GlassCard(tint: Rel.illicit.contains(t) ? col : null, padding: const EdgeInsets.all(14), child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
       Text('${_n(people[r['a']])}  —  ${_n(people[r['b']])}', style: T.title(context, regional: true, lang: lang, size: 17)),
       const SizedBox(height: 6),
-      Badge2('${Rel.r(lang, t)} · ${Rel.en(t)}', color: col, icon: Rel.violent.contains(t) ? Icons.report_rounded : Rel.illicit.contains(t) ? Icons.warning_amber_rounded : Icons.favorite_border_rounded),
+      Badge2(Rel.label(lang, t), color: col, icon: Rel.violent.contains(t) ? Icons.report_rounded : Rel.illicit.contains(t) ? Icons.warning_amber_rounded : Icons.favorite_border_rounded),
       if (r['note'] != null) ...[const SizedBox(height: 8), Bi(r: r['note']['n'], en: r['note']['en'], style: (x) => T.body(context, regional: x, lang: lang, size: 14))],
       if ((r['refs'] as List?)?.isNotEmpty ?? false) ...[const SizedBox(height: 8), Wrap(spacing: 8, runSpacing: 8, children: [for (final x in List<String>.from(r['refs'])) RefChip(x)])],
     ])));
@@ -278,7 +279,7 @@ class _StoryBookState extends State<StoryBook> {
         Bi(r: b['end']?['n'], en: b['end']?['en'], gap: 12, style: (r) => T.body(context, regional: r, lang: lang, size: 16.5)),
       ]),
       if (quiz.isNotEmpty) _page(context, [
-        Text('Quiz', style: T.display(context, regional: false, lang: lang, size: 32)),
+        Text(S.r(lang, 'quiz'), style: T.display(context, regional: true, lang: lang, size: 32)),
         const SizedBox(height: 14),
         for (var i = 0; i < quiz.length; i++) Padding(padding: const EdgeInsets.only(bottom: 12), child: GlassCard(
           tint: _shown.contains(i) ? d.emerald : null, padding: const EdgeInsets.all(14),

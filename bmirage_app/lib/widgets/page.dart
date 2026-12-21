@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../data/app_state.dart';
+import '../l10n/strings.dart';
 import '../theme/app_theme.dart';
 import '../theme/tokens.dart';
 import 'ui.dart';
@@ -10,12 +11,12 @@ String siteBase(String lang) => 'https://biblicalmirage.github.io/BMirage/${lang
 /// The one page layout every screen uses: night sky, a pinned bar that fades in
 /// a compact title, a large heading block, then the content slivers.
 class DCPage extends StatefulWidget {
-  final String? eyebrow, title, titleEn, sub;
+  final String? eyebrow, title, titleEn, sub, subEn;
   final List<Widget> slivers;
   final List<Widget> actions;
   final Color? accent;
   final ScrollController? controller;
-  const DCPage({super.key, this.eyebrow, this.title, this.titleEn, this.sub, required this.slivers, this.actions = const [], this.accent, this.controller});
+  const DCPage({super.key, this.eyebrow, this.title, this.titleEn, this.sub, this.subEn, required this.slivers, this.actions = const [], this.accent, this.controller});
   @override
   State<DCPage> createState() => _DCPageState();
 }
@@ -38,6 +39,15 @@ class _DCPageState extends State<DCPage> {
     final d = DC.of(context); final lang = (AppScope.of(context).lang ?? "te");
     final canPop = Navigator.of(context).canPop();
     final w = widget;
+    final en = S.ui == 'en';
+    final title = en && (w.titleEn ?? '').isNotEmpty ? w.titleEn : w.title;
+    final sub = en ? (w.subEn ?? (hasIndic(w.sub) ? null : w.sub)) : w.sub;
+    // never repeat the title in the small line above it
+    var eyebrow = w.eyebrow;
+    if (eyebrow != null && title != null && eyebrow.startsWith(title)) {
+      eyebrow = eyebrow.substring(title.length).replaceFirst(RegExp(r'^\s*·\s*'), '').trim();
+      if (eyebrow.isEmpty) eyebrow = null;
+    }
     return Scaffold(
       backgroundColor: Colors.transparent,
       body: StarField(child: CustomScrollView(controller: _sc, slivers: [
@@ -49,25 +59,25 @@ class _DCPageState extends State<DCPage> {
           leading: canPop ? IconButton(tooltip: MaterialLocalizations.of(context).backButtonTooltip, icon: Icon(Icons.arrow_back_rounded, color: d.ink), onPressed: () => Navigator.of(context).maybePop()) : null,
           titleSpacing: canPop ? 0 : 20,
           title: AnimatedOpacity(
-            opacity: _compact || w.title == null ? 1 : 0, duration: const Duration(milliseconds: 180),
-            child: w.title == null && !canPop
+            opacity: _compact || title == null ? 1 : 0, duration: const Duration(milliseconds: 180),
+            child: title == null && !canPop
                 ? Row(children: [const StarMark(size: 22), const SizedBox(width: 10), Text('Biblical Mirage', style: T.title(context, regional: false, lang: lang, size: 19))])
-                : Text(w.title ?? '', maxLines: 1, overflow: TextOverflow.ellipsis, style: T.title(context, regional: hasIndic(w.title), lang: lang, size: 18)),
+                : Text(title ?? '', maxLines: 1, overflow: TextOverflow.ellipsis, style: T.title(context, regional: hasIndic(title), lang: lang, size: 18)),
           ),
           actions: [...w.actions, const SizedBox(width: 6)],
         ),
-        if (w.title != null) SliverPadding(
+        if (title != null) SliverPadding(
           padding: const EdgeInsets.fromLTRB(20, 4, 20, 18),
           sliver: SliverToBoxAdapter(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            if (w.eyebrow != null) ...[Eyebrow(w.eyebrow!, color: w.accent), const SizedBox(height: 10)],
-            Text(w.title!, style: T.display(context, regional: hasIndic(w.title), lang: lang, size: 34)),
-            if (w.titleEn != null && w.titleEn!.isNotEmpty && w.titleEn != w.title && AppScope.of(context).showEnglish) ...[
+            if (eyebrow != null) ...[Eyebrow(eyebrow, color: w.accent), const SizedBox(height: 10)],
+            Text(title, style: T.display(context, regional: hasIndic(title), lang: lang, size: 34)),
+            if (!en && w.titleEn != null && w.titleEn!.isNotEmpty && w.titleEn != title && AppScope.of(context).alsoEnglish) ...[
               const SizedBox(height: 4),
               Text(w.titleEn!, style: T.title(context, regional: false, lang: lang, size: 19, color: d.muted)),
             ],
-            if (w.sub != null && w.sub!.isNotEmpty) ...[
+            if (sub != null && sub.isNotEmpty) ...[
               const SizedBox(height: 10),
-              Text(w.sub!, style: T.body(context, regional: hasIndic(w.sub), lang: lang, size: 15, color: d.muted)),
+              Text(sub, style: T.body(context, regional: hasIndic(sub), lang: lang, size: 15, color: d.muted)),
             ],
           ])),
         ),
@@ -147,11 +157,12 @@ class LineButton extends StatelessWidget {
 
 /// A list entry card used by every index screen.
 class EntryCard extends StatelessWidget {
-  final Color color; final String? lead; final IconData? icon; final String? r, en, sub, meta; final VoidCallback onTap; final int subLines;
-  const EntryCard({super.key, required this.color, this.lead, this.icon, this.r, this.en, this.sub, this.meta, required this.onTap, this.subLines = 2});
+  final Color color; final String? lead; final IconData? icon; final String? r, en, sub, subEn, meta; final VoidCallback onTap; final int subLines;
+  const EntryCard({super.key, required this.color, this.lead, this.icon, this.r, this.en, this.sub, this.subEn, this.meta, required this.onTap, this.subLines = 2});
   @override
   Widget build(BuildContext context) {
     final d = DC.of(context); final lang = (AppScope.of(context).lang ?? "te");
+    final sub = S.ui == 'en' ? (subEn ?? (hasIndic(this.sub) ? null : this.sub)) : this.sub;
     return Padding(
       padding: const EdgeInsets.only(bottom: 12),
       child: GlassCard(tint: color, onTap: onTap, padding: const EdgeInsets.fromLTRB(16, 14, 14, 14), child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -166,9 +177,9 @@ class EntryCard extends StatelessWidget {
           if (meta != null) ...[Text(meta!, style: T.label(context, lang: lang, size: 12, color: color, w: 650), maxLines: 1, overflow: TextOverflow.ellipsis), const SizedBox(height: 4)],
           Bi(r: r, en: en, maxLines: 3, gap: 2, style: (reg) => T.title(context, regional: reg, lang: lang, size: 18),
               enStyle: T.body(context, regional: false, lang: lang, size: 14.5, w: 560)),
-          if (sub != null && sub!.isNotEmpty) ...[
+          if (sub != null && sub.isNotEmpty) ...[
             const SizedBox(height: 6),
-            Text(sub!, maxLines: subLines, overflow: TextOverflow.ellipsis, style: T.body(context, regional: hasIndic(sub), lang: lang, size: 13.5, color: d.muted)),
+            Text(sub, maxLines: subLines, overflow: TextOverflow.ellipsis, style: T.body(context, regional: hasIndic(sub), lang: lang, size: 13.5, color: d.muted)),
           ],
         ])),
         const SizedBox(width: 6),

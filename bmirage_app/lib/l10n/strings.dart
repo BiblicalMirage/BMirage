@@ -19,6 +19,7 @@ class S {
     'about': 'About', 'parallels': 'Bible parallels', 'explore': 'Explore', 'searchHint': 'Search names, verses, topics…',
     'continue': 'Continue', 'chapters': 'families', 'sideA': 'One passage says', 'sideB': 'Another says',
     'offline': 'Everything works offline', 'version': 'Version', 'openSource': 'Free and open source',
+    'familyTree': 'Family tree', 'relations': 'Marriages & relations', 'context': 'Context', 'oldBible': 'Old Bible', 'modernBible': 'Modern Bible', 'whatChanged': 'What changed', 'themes': 'Themes', 'history': 'History', 'jesusInBook': 'Jesus in this book', 'saved': 'Saved', 'quiz': 'Quiz', 'date': 'Date', 'textLang': 'Language', 'manuscript': 'Manuscript', 'found': 'Found', 'website': 'Website', 'alsoEnglish': 'Show English too', 'alsoEnglishSub': 'Each text with its English beside it', 'gospelPdfNote': 'The full text in your language is in the PDF above; the reading view below is in English.',
   };
 
   static const _r = {
@@ -35,6 +36,7 @@ class S {
       'about': 'గురించి', 'parallels': 'బైబిల్ సమాంతర వచనాలు', 'explore': 'అన్వేషించండి', 'searchHint': 'పేర్లు, వచనాలు, అంశాలు వెతకండి…',
       'continue': 'కొనసాగించండి', 'chapters': 'కుటుంబాలు', 'sideA': 'ఒక వచనం ఇలా చెబుతుంది', 'sideB': 'మరో వచనం ఇలా',
       'offline': 'ఇంటర్నెట్ లేకుండానే అన్నీ పనిచేస్తాయి', 'version': 'వెర్షన్', 'openSource': 'ఉచితం, ఓపెన్ సోర్స్',
+      'familyTree': 'కుటుంబ వృక్షం', 'relations': 'వివాహాలు, సంబంధాలు', 'context': 'నేపథ్యం', 'oldBible': 'పాత బైబిల్', 'modernBible': 'కొత్త అనువాదం', 'whatChanged': 'ఏమి మారింది', 'themes': 'ముఖ్య అంశాలు', 'history': 'చరిత్ర', 'jesusInBook': 'ఈ గ్రంథంలో యేసు', 'saved': 'దాచినవి', 'quiz': 'ప్రశ్నోత్తరాలు', 'date': 'కాలం', 'textLang': 'భాష', 'manuscript': 'ప్రతి', 'found': 'దొరికింది', 'website': 'వెబ్‌సైట్', 'alsoEnglish': 'ఇంగ్లీష్ కూడా చూపించు', 'alsoEnglishSub': 'ప్రతి విషయం కింద ఇంగ్లీష్ కూడా', 'gospelPdfNote': 'ఈ గ్రంథం పూర్తి తెలుగు అనువాదం పైన ఉన్న PDF లో ఉంది; కింద చదివే భాగం ఇంగ్లీష్‌లో ఉంది.',
     },
     'kn': {
       'home': 'ಮುಖಪುಟ', 'gospels': 'ರಹಸ್ಯ ಸುವಾರ್ತೆಗಳು', 'contra': 'ಬೈಬಲ್ ವಿರೋಧಾಭಾಸಗಳು', 'pamphlets': 'ಕರಪತ್ರಗಳು',
@@ -49,6 +51,7 @@ class S {
       'about': 'ಬಗ್ಗೆ', 'parallels': 'ಬೈಬಲ್ ಸಮಾನಾಂತರ ವಚನಗಳು', 'explore': 'ಅನ್ವೇಷಿಸಿ', 'searchHint': 'ಹೆಸರು, ವಚನ, ವಿಷಯ ಹುಡುಕಿ…',
       'continue': 'ಮುಂದುವರಿಸಿ', 'chapters': 'ಕುಟುಂಬಗಳು', 'sideA': 'ಒಂದು ವಚನ ಹೀಗೆ ಹೇಳುತ್ತದೆ', 'sideB': 'ಇನ್ನೊಂದು ಹೀಗೆ',
       'offline': 'ಇಂಟರ್ನೆಟ್ ಇಲ್ಲದೆಯೂ ಎಲ್ಲವೂ ಕೆಲಸ ಮಾಡುತ್ತದೆ', 'version': 'ಆವೃತ್ತಿ', 'openSource': 'ಉಚಿತ, ಓಪನ್ ಸೋರ್ಸ್',
+      'familyTree': 'ಕುಟುಂಬ ವೃಕ್ಷ', 'relations': 'ವಿವಾಹಗಳು ಮತ್ತು ಸಂಬಂಧಗಳು', 'context': 'ಹಿನ್ನೆಲೆ', 'oldBible': 'ಹಳೆಯ ಬೈಬಲ್', 'modernBible': 'ಹೊಸ ಅನುವಾದ', 'whatChanged': 'ಏನು ಬದಲಾಯಿತು', 'themes': 'ಮುಖ್ಯ ವಿಷಯಗಳು', 'history': 'ಇತಿಹಾಸ', 'jesusInBook': 'ಈ ಗ್ರಂಥದಲ್ಲಿ ಯೇಸು', 'saved': 'ಉಳಿಸಿದವು', 'quiz': 'ರಸಪ್ರಶ್ನೆ', 'date': 'ಕಾಲ', 'textLang': 'ಭಾಷೆ', 'manuscript': 'ಹಸ್ತಪ್ರತಿ', 'found': 'ಸಿಕ್ಕಿದ್ದು', 'website': 'ವೆಬ್‌ಸೈಟ್', 'alsoEnglish': 'ಇಂಗ್ಲಿಷ್ ಕೂಡ ತೋರಿಸಿ', 'alsoEnglishSub': 'ಪ್ರತಿ ಪಠ್ಯದ ಕೆಳಗೆ ಇಂಗ್ಲಿಷ್ ಕೂಡ', 'gospelPdfNote': 'ಈ ಗ್ರಂಥದ ಪೂರ್ಣ ಕನ್ನಡ ಅನುವಾದ ಮೇಲಿನ PDF ನಲ್ಲಿದೆ; ಕೆಳಗಿನ ಓದುವ ಭಾಗ ಇಂಗ್ಲಿಷ್‌ನಲ್ಲಿದೆ.',
     },
     'hi': {
       'home': 'होम', 'gospels': 'गुप्त सुसमाचार', 'contra': 'बाइबिल के विरोधाभास', 'pamphlets': 'पर्चे',
@@ -63,6 +66,7 @@ class S {
       'about': 'परिचय', 'parallels': 'बाइबिल की समानांतर आयतें', 'explore': 'खोज करें', 'searchHint': 'नाम, आयत, विषय खोजें…',
       'continue': 'जारी रखें', 'chapters': 'परिवार', 'sideA': 'एक आयत कहती है', 'sideB': 'दूसरी कहती है',
       'offline': 'बिना इंटरनेट के सब कुछ चलता है', 'version': 'संस्करण', 'openSource': 'मुफ़्त और ओपन सोर्स',
+      'familyTree': 'वंश वृक्ष', 'relations': 'विवाह और संबंध', 'context': 'पृष्ठभूमि', 'oldBible': 'पुरानी बाइबिल', 'modernBible': 'नया अनुवाद', 'whatChanged': 'क्या बदला', 'themes': 'मुख्य विषय', 'history': 'इतिहास', 'jesusInBook': 'इस ग्रंथ में यीशु', 'saved': 'सहेजे गए', 'quiz': 'प्रश्नोत्तरी', 'date': 'समय', 'textLang': 'भाषा', 'manuscript': 'पांडुलिपि', 'found': 'खोज', 'website': 'वेबसाइट', 'alsoEnglish': 'अंग्रेज़ी भी दिखाएँ', 'alsoEnglishSub': 'हर पाठ के साथ अंग्रेज़ी भी', 'gospelPdfNote': 'इस ग्रंथ का पूरा हिन्दी अनुवाद ऊपर दिए PDF में है; नीचे पढ़ने वाला भाग अंग्रेज़ी में है।',
     },
     'ta': {
       'home': 'முகப்பு', 'gospels': 'மறைவான சுவிசேஷங்கள்', 'contra': 'பைபிள் முரண்பாடுகள்', 'pamphlets': 'துண்டுப்பிரசுரங்கள்',
@@ -77,22 +81,47 @@ class S {
       'about': 'பற்றி', 'parallels': 'பைபிள் இணை வசனங்கள்', 'explore': 'ஆராயுங்கள்', 'searchHint': 'பெயர், வசனம், தலைப்பு தேடுங்கள்…',
       'continue': 'தொடருங்கள்', 'chapters': 'குடும்பங்கள்', 'sideA': 'ஒரு வசனம் சொல்வது', 'sideB': 'இன்னொன்று சொல்வது',
       'offline': 'இணையம் இல்லாமலும் அனைத்தும் இயங்கும்', 'version': 'பதிப்பு', 'openSource': 'இலவசம், திறந்த மூலம்',
+      'familyTree': 'குடும்ப மரம்', 'relations': 'திருமணங்கள், உறவுகள்', 'context': 'பின்னணி', 'oldBible': 'பழைய பைபிள்', 'modernBible': 'புதிய மொழிபெயர்ப்பு', 'whatChanged': 'என்ன மாறியது', 'themes': 'முக்கிய கருத்துகள்', 'history': 'வரலாறு', 'jesusInBook': 'இந்நூலில் இயேசு', 'saved': 'சேமித்தவை', 'quiz': 'வினாடி வினா', 'date': 'காலம்', 'textLang': 'மொழி', 'manuscript': 'கையெழுத்துப் பிரதி', 'found': 'கண்டெடுப்பு', 'website': 'இணையதளம்', 'alsoEnglish': 'ஆங்கிலமும் காட்டு', 'alsoEnglishSub': 'ஒவ்வொன்றின் கீழும் ஆங்கிலமும்', 'gospelPdfNote': 'இந்நூலின் முழு தமிழ் மொழிபெயர்ப்பு மேலே உள்ள PDF-இல் உள்ளது; கீழே படிக்கும் பகுதி ஆங்கிலத்தில் உள்ளது.',
     },
   };
 
-  /// Interface word in the regional language.
   /// Short words for the bottom tab bar (one line at 130% text on a 340pt phone; see test).
   static const nav = {
     'te': ['హోమ్', 'వైరుధ్యం', 'సువార్తలు', 'వెతకండి', 'అమరిక'],
     'kn': ['ಹೋಮ್', 'ವಿರೋಧ', 'ಸುವಾರ್ತೆ', 'ಹುಡುಕಿ', 'ಆಯ್ಕೆ'],
     'hi': ['होम', 'विरोध', 'सुसमाचार', 'खोजें', 'सेटिंग्स'],
     'ta': ['முகப்பு', 'முரண்', 'சுவடி', 'தேடல்', 'அமை'],
+    'en': ['Home', 'Questions', 'Gospels', 'Search', 'Settings'],
   };
 
-  static String r(String lang, String key) => _r[lang]?[key] ?? _en[key] ?? key;
+  /// The five reading languages the user can pick. 'en' = English only.
+  static const choices = ['en', 'te', 'kn', 'hi', 'ta'];
+  static String choiceName(String c) => c == 'en' ? 'English' : native[c]!;
+  static String choiceSub(String c) => c == 'en' ? 'All content in English' : englishName[c]!;
 
-  /// Interface word in English.
-  static String en(String key) => _en[key] ?? key;
+  /// What the app is showing now (kept in step by AppState): the chosen language,
+  /// and whether English is shown alongside a regional language.
+  static String ui = 'te';
+  static bool alsoEnglish = false;
+  static String _dataLang = 'te';
+  static void sync({required String choice, required String dataLang, required bool alsoEnglish}) {
+    ui = choice; _dataLang = dataLang; S.alsoEnglish = alsoEnglish;
+  }
+
+  static List<String> navWords(String lang) => nav[ui == 'en' ? 'en' : lang]!;
+
+  /// Interface word in the chosen language (English when English is chosen).
+
+  static String r(String lang, String key) => ui == 'en' ? (_en[key] ?? key) : (_r[lang]?[key] ?? _en[key] ?? key);
+
+  /// Secondary label: English only when English is shown alongside; otherwise the chosen language.
+  static String en(String key) => (ui == 'en' || alsoEnglish) ? (_en[key] ?? key) : r(_dataLang, key);
+
+  /// "regional · English" when both are shown, otherwise just the chosen language's word.
+  static String pair(String lang, String key) => (alsoEnglish && ui != 'en') ? '${r(lang, key)} · ${_en[key] ?? key}' : r(lang, key);
+
+  /// Plain English (for the contrast/test tables and English-only spots).
+  static String english(String key) => _en[key] ?? key;
 
   static Iterable<String> get keys => _en.keys;
   static Map<String, String>? table(String lang) => _r[lang];

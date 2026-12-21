@@ -39,8 +39,6 @@ class _HomeScreenState extends State<HomeScreen> {
             SliverPadding(
               padding: const EdgeInsets.fromLTRB(20, 8, 20, 0),
               sliver: SliverList.list(children: [
-                Eyebrow(S.en('tagline')),
-                const SizedBox(height: 10),
                 Text(S.r(lang, 'tagline'), style: T.display(c, regional: true, lang: lang, size: 34)),
                 const SizedBox(height: 10),
                 Text(S.r(lang, 'checkBible'), style: T.body(c, regional: true, lang: lang, size: 15, color: d.muted)),
@@ -93,20 +91,23 @@ class _LangSwitch extends StatelessWidget {
   const _LangSwitch({required this.lang});
   @override
   Widget build(BuildContext context) {
-    final d = DC.of(context);
+    final d = DC.of(context); final st = AppScope.of(context);
     return PopupMenuButton<String>(
-      tooltip: S.en('language'),
+      tooltip: S.r(lang, 'language'),
       color: d.surface,
-      onSelected: (l) => AppScope.read(context).setLang(l),
-      itemBuilder: (_) => [for (final l in S.langs) PopupMenuItem(value: l, child: Text('${S.native[l]}  ·  ${S.englishName[l]}',
-          style: T.label(context, lang: l, size: 15, color: l == lang ? d.gold : d.ink)))],
+      onSelected: st.setChoice,
+      itemBuilder: (_) => [for (final c in S.choices) PopupMenuItem(value: c, child: Row(children: [
+        Expanded(child: Text(S.choiceName(c), style: T.label(context, lang: c == 'en' ? lang : c, size: 15.5, color: c == st.choice ? d.gold : d.ink, w: 650))),
+        if (c == st.choice) Icon(Icons.check_rounded, size: 18, color: d.gold),
+      ]))],
       child: Container(
         constraints: const BoxConstraints(minHeight: 40),
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
         decoration: BoxDecoration(borderRadius: BorderRadius.circular(99), border: Border.all(color: d.line), color: d.surface.withValues(alpha: .7)),
         child: Row(mainAxisSize: MainAxisSize.min, children: [
-          Text(S.native[lang]!, style: T.label(context, lang: lang, size: 14, w: 650)),
-          const SizedBox(width: 4), Icon(Icons.expand_more_rounded, size: 18, color: d.muted),
+          Icon(Icons.translate_rounded, size: 16, color: d.gold), const SizedBox(width: 6),
+          Text(S.choiceName(st.choice), style: T.label(context, lang: lang, size: 14, w: 650)),
+          const SizedBox(width: 2), Icon(Icons.expand_more_rounded, size: 18, color: d.muted),
         ]),
       ),
     );
@@ -125,7 +126,7 @@ class _QuestionCard extends StatelessWidget {
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Row(children: [
           Icon(Icons.help_outline_rounded, size: 18, color: col), const SizedBox(width: 8),
-          Expanded(child: Text('${S.r(lang, 'qotd')} · ${S.en('qotd')}', style: T.label(context, lang: lang, size: 13, color: col, w: 650))),
+          Expanded(child: Text(S.pair(lang, 'qotd'), style: T.label(context, lang: lang, size: 13, color: col, w: 650))),
         ]),
         const SizedBox(height: 12),
         Bi(r: f['title_te'], en: f['title_en'], style: (r) => T.title(context, regional: r, lang: lang, size: 22)),
@@ -186,7 +187,7 @@ class _SectionGrid extends StatelessWidget {
               Text(it.$5, style: T.label(context, lang: lang, size: 12.5, color: d.muted, w: 500)),
               const SizedBox(height: 8),
               Text(S.r(lang, it.$1), style: T.title(context, regional: true, lang: lang, size: 18), maxLines: 2),
-              Text(S.en(it.$1), style: T.label(context, lang: lang, size: 12.5, color: d.muted, w: 500), maxLines: 1, overflow: TextOverflow.ellipsis),
+              if (S.alsoEnglish) Text(S.english(it.$1), style: T.label(context, lang: lang, size: 12.5, color: d.muted, w: 500), maxLines: 1, overflow: TextOverflow.ellipsis),
             ]),
           )),
       ]);
@@ -210,8 +211,8 @@ class _TopicChipCard extends StatelessWidget {
           Text('${t['n'] ?? ''}', style: T.label(context, lang: lang, size: 13, color: col, w: 700)),
         ]),
         const Spacer(),
-        Text('${t['te'] ?? ''}', style: T.title(context, regional: true, lang: lang, size: 16), maxLines: 2, overflow: TextOverflow.ellipsis),
-        Text('${t['en'] ?? ''}', style: T.label(context, lang: lang, size: 12, color: d.muted, w: 450), maxLines: 1, overflow: TextOverflow.ellipsis),
+        Text(pick(t['te'], t['en']), style: T.title(context, regional: true, lang: lang, size: 16), maxLines: 2, overflow: TextOverflow.ellipsis),
+        if (S.alsoEnglish) Text('${t['en'] ?? ''}', style: T.label(context, lang: lang, size: 12, color: d.muted, w: 450), maxLines: 1, overflow: TextOverflow.ellipsis),
       ]),
     ));
   }

@@ -20,14 +20,14 @@ class PamphletList extends StatelessWidget {
       return DCPage(
         eyebrow: '${S.en('pamphlets')} · $total', title: S.r(lang, 'pamphlets'), titleEn: S.en('pamphlets'), accent: d.sapphire,
         slivers: [SliverPadding(padding: const EdgeInsets.symmetric(horizontal: 20), sliver: SliverList.list(children: [
-          EntryCard(color: dataColor(c, '#b08a3a'), icon: Icons.menu_book_rounded, r: pnt['title_te'], en: pnt['title_en'], meta: '${pnt['kicker_en']} · ${pnt['count'] ?? ''}',
-              sub: pnt['intro_te'], onTap: () => push(c, PntReader(pnt: pnt))),
+          EntryCard(color: dataColor(c, '#b08a3a'), icon: Icons.menu_book_rounded, r: pnt['title_te'], en: pnt['title_en'], meta: pick(pnt['kicker_te'], pnt['kicker_en']),
+              sub: pnt['intro_te'], subEn: pnt['intro_en'], onTap: () => push(c, PntReader(pnt: pnt))),
           for (final cat in cats) ...[
-            SectionHead('${cat['icon'] ?? ''}  ${cat['en']}'),
+            SectionHead('${cat['icon'] ?? ''}  ${pick(cat['te'], cat['en'])}'),
             for (final id in List<String>.from(cat['topics'] ?? const []))
               if (all[id] != null) EntryCard(
                 color: dataColor(c, all[id]!['color']), lead: '${all[id]!['num']}', r: all[id]!['title_te'], en: all[id]!['title_en'],
-                sub: all[id]!['subtitle_te'], meta: '${(all[id]!['points'] as List).length} ${S.en('questions')}',
+                sub: all[id]!['subtitle_te'], subEn: all[id]!['subtitle_en'], meta: '${(all[id]!['points'] as List).length} ${S.en('questions')}',
                 onTap: () => push(c, PamphletReader(p: all[id]!)),
               ),
           ],
@@ -52,7 +52,8 @@ class VerseGroups extends StatelessWidget {
       for (var i = 0; i < n; i++) ...[
         const SizedBox(height: 10),
         VerseBlock(
-          label: [if (i < te.length) te[i]['ref'], if (i < en.length && (i >= te.length || en[i]['ref'] != te[i]['ref'])) en[i]['ref']].whereType<String>().join('  ·  '),
+          label: S.ui == 'en' ? (i < en.length ? en[i]['ref'] : null)
+              : [if (i < te.length) te[i]['ref'], if (S.alsoEnglish && i < en.length && (i >= te.length || en[i]['ref'] != te[i]['ref'])) en[i]['ref']].whereType<String>().join('  ·  '),
           r: i < te.length ? join(te[i]) : null, en: i < en.length ? join(en[i]) : null,
         ),
       ],
@@ -70,12 +71,12 @@ class PamphletReader extends StatelessWidget {
     final pts = List<Map<String, dynamic>>.from(p['points'] ?? const []);
     final key = p['key'] as Map?;
     return DCPage(
-      eyebrow: '${S.en('pamphlets')} · ${p['num']}', accent: col, title: p['title_te'], titleEn: p['title_en'], sub: p['subtitle_te'],
+      eyebrow: '${S.en('pamphlets')} · ${p['num']}', accent: col, title: p['title_te'], titleEn: p['title_en'], sub: p['subtitle_te'], subEn: p['subtitle_en'],
       slivers: [SliverPadding(padding: const EdgeInsets.symmetric(horizontal: 20), sliver: SliverList.list(children: [
         GlassCard(child: Bi(r: p['intro_te'], en: p['intro_en'], gap: 10, style: (r) => T.body(context, regional: r, lang: lang, size: 15.5))),
         if (key != null) ...[
           const SizedBox(height: 14),
-          VerseBlock(label: [key['te']?['ref'], key['en']?['ref']].whereType<String>().toSet().join('  ·  '),
+          VerseBlock(label: _keyLabel(key),
               r: List.from(key['te']?['v'] ?? const []).map((x) => '${x[0]} ${x[1]}').join('  '),
               en: List.from(key['en']?['v'] ?? const []).map((x) => '${x[0]} ${x[1]}').join('  ')),
         ],
@@ -114,12 +115,10 @@ class PntReader extends StatelessWidget {
     final cols = {'A': d.sapphire, 'B': d.ruby, 'C': d.amber};
     var n = 0;
     return DCPage(
-      eyebrow: '${pnt['kicker_en']} · ${entries.length}', title: pnt['title_te'], titleEn: pnt['title_en'], sub: pnt['intro_te'], accent: d.gold,
+      eyebrow: '${pick(pnt['kicker_te'], pnt['kicker_en'])} · ${entries.length}', title: pnt['title_te'], titleEn: pnt['title_en'], sub: pnt['intro_te'], subEn: pnt['intro_en'], accent: d.gold,
       slivers: [SliverPadding(padding: const EdgeInsets.symmetric(horizontal: 20), sliver: SliverList.list(children: [
         for (final s in secs.keys) ...[
-          SectionHead(secs[s]['en'], color: cols[s]),
-          if (AppScope.of(context).showRegional) Padding(padding: const EdgeInsets.only(bottom: 12),
-              child: Text(secs[s]['te'], style: T.title(context, regional: true, lang: lang, size: 19))),
+          SectionHead(pick(secs[s]['te'], secs[s]['en']), color: cols[s]),
           for (final e in entries.where((e) => e['sec'] == s)) Padding(padding: const EdgeInsets.only(bottom: 14), child: GlassCard(tint: cols[s], child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Text('${++n}', style: T.label(context, lang: lang, size: 13, color: cols[s], w: 750)),
             const SizedBox(height: 6),
@@ -137,4 +136,10 @@ class PntReader extends StatelessWidget {
       ]))],
     );
   }
+}
+
+String _keyLabel(Map key) {
+  final te = (key['te'] as Map?)?['ref'] as String?, en = (key['en'] as Map?)?['ref'] as String?;
+  if (S.ui == 'en') return en ?? te ?? '';
+  return {?te, if (S.alsoEnglish) ?en}.join('  ·  ');
 }
