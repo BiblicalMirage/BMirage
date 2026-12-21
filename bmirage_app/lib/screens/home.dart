@@ -75,7 +75,7 @@ class _Header extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.fromLTRB(20, 10, 12, 6),
       child: Row(children: [
-        const StarMark(size: 26), const SizedBox(width: 10),
+        const StarMark(size: 42), const SizedBox(width: 12),
         Expanded(child: Text.rich(TextSpan(children: [
           TextSpan(text: 'Biblical ', style: T.title(context, regional: false, lang: lang, size: 21)),
           TextSpan(text: 'Mirage', style: T.title(context, regional: false, lang: lang, size: 21, color: d.gold)),

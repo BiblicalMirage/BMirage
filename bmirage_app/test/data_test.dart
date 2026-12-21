@@ -5,9 +5,6 @@ import 'package:bmirage/l10n/strings.dart';
 import 'package:bmirage/screens/families.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-/// Gospels whose verse text is still English only (their titles, intros and facts are translated).
-const untranslatedVerses = {'pistis'};
-
 dynamic load(String l, String n) => jsonDecode(File('assets/data/$l/$n.json').readAsStringSync());
 
 void main() {
@@ -47,7 +44,7 @@ void main() {
             if ((v['note'] ?? '').toString().isNotEmpty) expect('${v['note_r'] ?? ''}', matches(indic), reason: '$slug ${v['n']} note');
           }
         }
-        if (!untranslatedVerses.contains(slug)) expect(done, verses, reason: '$slug verses');
+        expect(done, verses, reason: '$slug verses');
       }
     });
 
@@ -62,6 +59,7 @@ void main() {
     for (final l in ['kn', 'hi', 'ta']) {
       expect(S.r(l, 'boothulu').contains('బూతు'), isFalse);
       expect(S.r(l, 'boothulu').toLowerCase().contains('boothulu'), isFalse);
+      expect(File('assets/data/$l/gospels.json').readAsStringSync().contains(RegExp(r'ಬೂತ|बूथ|பூத்தில்|బూతు')), isFalse);
       for (final n in ['hub', 'search', 'boothulu', 'gospels']) {
         final txt = File('assets/data/$l/$n.json').readAsStringSync();
         expect(txt.contains('బూతులు'), isFalse, reason: '$l/$n.json');

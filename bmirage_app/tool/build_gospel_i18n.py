@@ -9,6 +9,7 @@ Sources (read only):
   <extra_dir>/meta_<lang>.json               fact panel, themes, history, translation line
   <extra_dir>/notes_<lang>.json              verse notes
   <extra_dir>/pistis_sections_<lang>.json    Pistis Sophia title, summary, section titles and intros
+  <extra_dir>/pistis_v<K>_<lang>.json         Pistis Sophia verse text, in chunks
 Output shape per slug: {title, summary, translation, meta, sections: {id: {title, intro}}, verses: {n: {t, note}}}
 """
 import json
@@ -50,6 +51,10 @@ for lang in ('te', 'kn', 'hi', 'ta'):
         d = site(lang, slug) or (pist if slug == 'pistis' else None) or {}
         m = meta.get(slug, {})
         verses = {str(n): {'t': t} for n, t in (d.get('verses') or {}).items()}
+        if slug == 'pistis':  # verse text in chunks: pistis_v<K>_<lang>.json = {n: text}
+            for k in range(1, 20):
+                for n, t in (load(os.path.join(extra, f'pistis_v{k}_{lang}.json')) or {}).items():
+                    verses[str(n)] = {'t': t}
         for n, note in notes.get(slug, {}).items():
             verses.setdefault(str(n), {})['note'] = note
         res[slug] = {'title': d.get('title'), 'summary': d.get('summary'), 'translation': m.get('translation'),

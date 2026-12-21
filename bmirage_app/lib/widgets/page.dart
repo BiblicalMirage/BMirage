@@ -61,7 +61,7 @@ class _DCPageState extends State<DCPage> {
           title: AnimatedOpacity(
             opacity: _compact || title == null ? 1 : 0, duration: const Duration(milliseconds: 180),
             child: title == null && !canPop
-                ? Row(children: [const StarMark(size: 22), const SizedBox(width: 10), Text('Biblical Mirage', style: T.title(context, regional: false, lang: lang, size: 19))])
+                ? Row(children: [const StarMark(size: 32), const SizedBox(width: 10), Text('Biblical Mirage', style: T.title(context, regional: false, lang: lang, size: 19))])
                 : Text(title ?? '', maxLines: 1, overflow: TextOverflow.ellipsis, style: T.title(context, regional: hasIndic(title), lang: lang, size: 18)),
           ),
           actions: [...w.actions, const SizedBox(width: 6)],

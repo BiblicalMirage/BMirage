@@ -75,25 +75,17 @@ class _SkyPainter extends CustomPainter {
 // ───────────────────────── brand ─────────────────────────
 
 /// The Desert Cult eight-point star with a gold centre.
+/// The app's picture (the BMirage icon) in a round gold-ringed frame, used as the brand mark.
 class StarMark extends StatelessWidget {
   final double size; final Color? color;
   const StarMark({super.key, this.size = 26, this.color});
   @override
-  Widget build(BuildContext context) => CustomPaint(size: Size.square(size), painter: _MarkPainter(color ?? DC.of(context).gold));
-}
-
-class _MarkPainter extends CustomPainter {
-  final Color col; _MarkPainter(this.col);
-  @override
-  void paint(Canvas c, Size s) {
-    final p = Paint()..style = PaintingStyle.stroke..strokeWidth = s.width * .06..color = col;
-    final r = Rect.fromCenter(center: s.center(Offset.zero), width: s.width * .56, height: s.width * .56);
-    c.drawRect(r, p);
-    c.save(); c.translate(s.width / 2, s.height / 2); c.rotate(math.pi / 4); c.translate(-s.width / 2, -s.height / 2); c.drawRect(r, p); c.restore();
-    c.drawCircle(s.center(Offset.zero), s.width * .09, Paint()..color = col);
-  }
-  @override
-  bool shouldRepaint(_MarkPainter o) => o.col != col;
+  Widget build(BuildContext context) => Container(
+    width: size, height: size,
+    decoration: BoxDecoration(shape: BoxShape.circle, border: Border.all(color: color ?? DC.of(context).gold, width: size >= 30 ? 1.6 : 1.2)),
+    padding: const EdgeInsets.all(1.2),
+    child: ClipOval(child: Image.asset('assets/icon.jpg', fit: BoxFit.cover, cacheWidth: (size * 3).round(), semanticLabel: 'Biblical Mirage')),
+  );
 }
 
 // ───────────────────────── surfaces ─────────────────────────
