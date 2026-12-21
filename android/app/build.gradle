@@ -1,7 +1,10 @@
 plugins { id 'com.android.application' }
 
 def vCode = (System.getenv('APP_VERSION_CODE') ?: '1').toInteger()
-def ks = System.getenv('KEYSTORE_FILE')
+// Open-source app: the signing key is public in this repo (android/signing), so anyone can rebuild
+// the exact same app and GitHub needs no secrets.
+def ks = System.getenv('KEYSTORE_FILE') ?: rootProject.file('signing/biblicalmirage.p12').path
+def ksPass = System.getenv('KEYSTORE_PASSWORD') ?: 'XSAzgOd8i7tVK7IJLjERsMYnPutq'
 
 android {
   namespace 'io.github.biblicalmirage.app'
@@ -18,9 +21,9 @@ android {
       if (ks) {
         storeFile file(ks)
         storeType 'pkcs12'
-        storePassword System.getenv('KEYSTORE_PASSWORD')
+        storePassword ksPass
         keyAlias 'biblicalmirage'
-        keyPassword System.getenv('KEYSTORE_PASSWORD')
+        keyPassword ksPass
       }
     }
   }

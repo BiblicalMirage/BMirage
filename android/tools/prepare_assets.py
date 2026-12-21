@@ -19,9 +19,11 @@ for root, dirs, files in os.walk(docs):
         shutil.copy2(os.path.join(root, f), dst)
         n += 1; size += os.path.getsize(dst)
 css = open(os.path.join(HERE, 'desert', 'desert.css'), encoding='utf-8').read()
+js = open(os.path.join(HERE, 'desert', 'desert.js'), encoding='utf-8').read()
 themed = 0
 for root, _, files in os.walk(out):
-    if 'site.css' in files:
+    if 'site.css' in files and 'site.js' in files:
         with open(os.path.join(root, 'site.css'), 'a', encoding='utf-8') as fh: fh.write('\n' + css)
+        with open(os.path.join(root, 'site.js'), 'a', encoding='utf-8') as fh: fh.write('\n;' + js)
         themed += 1
-print(f'{n} files, {size/1e6:.1f} MB copied; desert theme added to {themed} stylesheets')
+print(f'{n} files, {size/1e6:.1f} MB copied; Desert Cult theme added to {themed} language folders')

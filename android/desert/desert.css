@@ -1,80 +1,94 @@
 
-/* ================= 🏜️ Desert theme — Android app only (appended to site.css at build) ================= */
+/* ============ Desert Cult look — Android app only (appended to site.css at build) ============
+   Dark  = Desert Cult: night navy, gold lines, glass panels, eight-point stars, gold dust.
+   Light = the same design on ivory parchment. Follows the phone setting; the site's ◐ button switches. */
 :root{
-  --bg:#f3e4c6; --panel:#fbf1dc; --panel2:#f6e7c8; --ink:#2b1a0e; --muted:#7a5b3c; --line:#e0c493;
-  --accent:#9c3f17; --accent-soft:#f2d4a8; --gold:#c98a2b; --hl:#f7cf7a;
-  --shadow:0 1px 2px rgba(90,45,10,.12),0 8px 24px rgba(120,60,10,.10);
-  --sun:#f2b54a; --dune1:#e2b06a; --dune2:#c98444; --dune3:#9c5428; --sky1:#f7d9a2; --sky2:#f0b878;
+  --bg:#f6efe0; --panel:#fffaf0; --panel2:#f8f0de; --ink:#1b1a2b; --muted:#6b6478; --line:rgba(160,115,30,.28);
+  --accent:#9a6a10; --accent-soft:rgba(217,180,90,.24); --gold:#b8893a; --hl:#f6dc8c;
+  --par:#13805a; --par-soft:rgba(52,195,143,.14); --te:#6b3fc0; --te-soft:rgba(167,123,243,.16);
+  --gn:#6b3fc0; --gn-soft:rgba(167,123,243,.16); --ngn:#13805a; --ngn-soft:rgba(52,195,143,.14); --lean:#b8640a; --lean-soft:rgba(242,163,58,.16);
+  --shadow:0 1px 2px rgba(60,40,10,.08),0 10px 30px rgba(60,40,10,.10);
+  --serif:'Cormorant Garamond',Georgia,serif; --mono:'JetBrains Mono',ui-monospace,Menlo,monospace;
+  --dc-gold:#b8893a; --dc-gold2:#8a6414; --dc-glass:rgba(255,255,255,.55); --dc-glass2:rgba(255,255,255,.8);
+  --dc-glow1:rgba(217,180,90,.22); --dc-glow2:rgba(91,141,239,.10); --dc-glow3:rgba(167,123,243,.08);
+  --dc-top:linear-gradient(180deg,rgba(255,250,238,.96),rgba(255,250,238,.82));
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#15111f; --panel:#211a2c; --panel2:#1b1525; --ink:#f2e3c6; --muted:#b9a185; --line:#3b2f45;
-  --accent:#f0b552; --accent-soft:#3d2c1a; --gold:#f0b552; --hl:#5c4318; --shadow:0 6px 20px rgba(0,0,0,.35);
-  --sun:#f4e7c2; --dune1:#3a2a3e; --dune2:#2c2032; --dune3:#1f1726; --sky1:#2a2140; --sky2:#15111f;}}
+  --bg:#070b16; --panel:#0f1629; --panel2:#0d1426; --ink:#efe8d8; --muted:#a8a3b8; --line:rgba(217,180,90,.22);
+  --accent:#d9b45a; --accent-soft:rgba(217,180,90,.16); --gold:#d9b45a; --hl:#5a4a1a;
+  --par:#34c38f; --par-soft:rgba(52,195,143,.12); --te:#a77bf3; --te-soft:rgba(167,123,243,.14);
+  --gn:#a77bf3; --gn-soft:rgba(167,123,243,.14); --ngn:#34c38f; --ngn-soft:rgba(52,195,143,.12); --lean:#f2a33a; --lean-soft:rgba(242,163,58,.14);
+  --shadow:0 10px 30px rgba(0,0,0,.35);
+  --dc-gold:#d9b45a; --dc-gold2:#f4dc94; --dc-glass:rgba(255,255,255,.045); --dc-glass2:rgba(255,255,255,.08);
+  --dc-glow1:rgba(217,180,90,.14); --dc-glow2:rgba(91,141,239,.16); --dc-glow3:rgba(167,123,243,.10);
+  --dc-top:linear-gradient(180deg,rgba(7,11,22,.94),rgba(7,11,22,.7));}}
 :root[data-theme="dark"]{
-  --bg:#15111f; --panel:#211a2c; --panel2:#1b1525; --ink:#f2e3c6; --muted:#b9a185; --line:#3b2f45;
-  --accent:#f0b552; --accent-soft:#3d2c1a; --gold:#f0b552; --hl:#5c4318; --shadow:0 6px 20px rgba(0,0,0,.35);
-  --sun:#f4e7c2; --dune1:#3a2a3e; --dune2:#2c2032; --dune3:#1f1726; --sky1:#2a2140; --sky2:#15111f;}
+  --bg:#070b16; --panel:#0f1629; --panel2:#0d1426; --ink:#efe8d8; --muted:#a8a3b8; --line:rgba(217,180,90,.22);
+  --accent:#d9b45a; --accent-soft:rgba(217,180,90,.16); --gold:#d9b45a; --hl:#5a4a1a;
+  --par:#34c38f; --par-soft:rgba(52,195,143,.12); --te:#a77bf3; --te-soft:rgba(167,123,243,.14);
+  --gn:#a77bf3; --gn-soft:rgba(167,123,243,.14); --ngn:#34c38f; --ngn-soft:rgba(52,195,143,.12); --lean:#f2a33a; --lean-soft:rgba(242,163,58,.14);
+  --shadow:0 10px 30px rgba(0,0,0,.35);
+  --dc-gold:#d9b45a; --dc-gold2:#f4dc94; --dc-glass:rgba(255,255,255,.045); --dc-glass2:rgba(255,255,255,.08);
+  --dc-glow1:rgba(217,180,90,.14); --dc-glow2:rgba(91,141,239,.16); --dc-glow3:rgba(167,123,243,.10);
+  --dc-top:linear-gradient(180deg,rgba(7,11,22,.94),rgba(7,11,22,.7));}
 
-/* sand grain over the whole page */
-body{background:
-  radial-gradient(circle at 20% 10%,rgba(255,255,255,.18),transparent 40%),
-  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .28 0 0 0 0 .1 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E"),
-  var(--bg)}
+/* background: soft colour glows + the animated star/dust canvas (desert.js) */
+body{background:var(--bg)}
+body:before{content:'';position:fixed;inset:0;z-index:-2;pointer-events:none;
+  background:radial-gradient(900px 600px at 12% 8%,var(--dc-glow2),transparent 60%),
+   radial-gradient(800px 600px at 92% 92%,var(--dc-glow1),transparent 60%),
+   radial-gradient(700px 500px at 70% 10%,var(--dc-glow3),transparent 60%)}
+#dcCanvas{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.6}
 
-/* top bar = a strip of dunes at sunset */
-.top{background:linear-gradient(180deg,var(--sky1),color-mix(in srgb,var(--sky2) 85%,transparent));border-bottom:none;box-shadow:0 2px 0 var(--dune2),0 6px 14px rgba(90,40,10,.18)}
-.top:after{content:'';position:absolute;left:0;right:0;bottom:-10px;height:10px;pointer-events:none;
-  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 10' preserveAspectRatio='none'%3E%3Cpath d='M0 0h400v2c-40 8-80 8-120 3S200 0 160 5 80 10 40 6 0 2 0 2z' fill='%23c98444' opacity='.55'/%3E%3C/svg%3E") center/100% 100% no-repeat}
-.brand{font-family:'Cormorant Garamond',Georgia,serif;letter-spacing:.04em;text-transform:uppercase;font-size:1.12em;color:var(--ink)}
-.brand span{color:var(--accent);text-shadow:0 0 12px color-mix(in srgb,var(--sun) 60%,transparent)}
-.gnav a{color:var(--ink);opacity:.8}
-.gnav a.on{background:var(--accent);color:#fff8ea;border-color:var(--accent);opacity:1}
-.ibtn{background:color-mix(in srgb,var(--panel) 85%,transparent);border-color:var(--line)}
+/* top bar = Desert Cult glass topbar */
+.top{background:var(--dc-top);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.brand{font-family:var(--serif);font-weight:600;letter-spacing:.06em;color:var(--ink);display:inline-flex;align-items:center;gap:8px}
+.brand span{color:var(--dc-gold)}
+.brand .dcmark{width:24px;height:24px;flex:none}
+.gnav a,.ibtn{background:var(--dc-glass);border:1px solid var(--line);color:var(--ink);backdrop-filter:blur(6px);transition:all .25s}
+.gnav a:hover,.ibtn:hover{border-color:var(--dc-gold);background:var(--accent-soft)}
+.gnav a.on{background:var(--accent-soft);border-color:var(--dc-gold);color:var(--ink);font-weight:600}
+input[type=search]:focus,input[type=text]:focus{border-color:var(--dc-gold)!important;box-shadow:0 0 0 4px rgba(217,180,90,.15);outline:0}
 
-/* hero = desert horizon with the sun */
-.hero{position:relative;isolation:isolate}
-.hhero h1{position:relative;padding-bottom:62px;margin-bottom:12px}
-.hhero h1:before{content:'';position:absolute;z-index:-1;left:-20px;right:-20px;bottom:0;height:calc(100% + 150px);border-radius:0 0 28px 28px;
-  background:
-   radial-gradient(circle at 80% 58%,var(--sun) 0 30px,color-mix(in srgb,var(--sun) 35%,transparent) 35px,transparent 90px),
-   url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 120' preserveAspectRatio='none'%3E%3Cpath d='M0 70C60 52 110 58 170 74s120 14 230-10v56H0z' fill='%23e2b06a'/%3E%3Cpath d='M0 92c70-18 150-6 210 8s120 6 190-6v26H0z' fill='%23c98444'/%3E%3Cpath d='M0 108c90-10 210-2 400-6v18H0z' fill='%239c5428'/%3E%3C/svg%3E") bottom/100% 66px no-repeat,
-   linear-gradient(180deg,var(--sky1),var(--sky2));opacity:.9}
-:root[data-theme="dark"] .hhero h1:before{filter:brightness(.42) saturate(.8) hue-rotate(-20deg)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .hhero h1:before{filter:brightness(.42) saturate(.8) hue-rotate(-20deg)}}
-.hero h1{font-family:'Cormorant Garamond',Georgia,serif;letter-spacing:.06em;text-transform:uppercase;color:var(--ink);text-shadow:0 2px 0 rgba(255,240,210,.35)}
-.hero h1 span{color:var(--accent)}
-.hhero .hk{display:inline-block;background:color-mix(in srgb,var(--panel) 80%,transparent);border:1px solid var(--line);border-radius:999px;padding:3px 12px}
+/* hero = Desert Cult dashboard hero */
+.hhero{text-align:center}
+.hhero .hk{display:inline-flex;align-items:center;gap:10px;font-weight:600;font-size:.8em;letter-spacing:.04em;color:var(--dc-gold);max-width:100%}
+.hhero .hk:before,.hhero .hk:after{content:'';width:24px;height:1px;background:var(--dc-gold);flex:none}
+.hero h1{font-family:var(--serif);font-weight:600;letter-spacing:.02em;line-height:1;text-wrap:balance}
+.hero h1 span{background:linear-gradient(90deg,var(--dc-gold2),#f2a33a,#f0606f);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hhero .lead{margin-left:auto;margin-right:auto}
+.hhero .hubgrid,.hhero .qotd,.hhero .stats{text-align:left}
 
-/* headings: carved, with a small sun glyph */
-.sec h2{color:var(--accent);letter-spacing:.02em}
-.sec h2:after{content:'';display:block;width:84px;height:3px;margin-top:6px;border-radius:3px;background:linear-gradient(90deg,var(--accent),var(--gold),transparent)}
+/* section headings: eyebrow line + display serif */
+.sec h2{font-family:var(--serif);font-weight:600}
+.sec h2:before{content:'';display:block;width:28px;height:1px;background:var(--dc-gold);margin-bottom:8px}
 
-/* cards = parchment with burnt edges */
-.card{background:
-   radial-gradient(ellipse at top left,rgba(255,250,235,.55),transparent 60%),
-   radial-gradient(ellipse at bottom right,rgba(160,90,30,.08),transparent 55%),var(--panel);
-  border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow),inset 0 0 0 1px rgba(255,255,255,.25),inset 0 0 28px rgba(150,80,20,.08)}
-:root[data-theme="dark"] .card{background:var(--panel);box-shadow:var(--shadow),inset 0 0 0 1px rgba(240,181,82,.08)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .card{background:var(--panel);box-shadow:var(--shadow),inset 0 0 0 1px rgba(240,181,82,.08)}}
+/* panels = glass blocks that rise in */
+.card{background:linear-gradient(160deg,var(--dc-glass2),var(--dc-glass));border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);backdrop-filter:blur(10px)}
 
-.btn{background:linear-gradient(180deg,#b5541f,#8a3412);border-color:#7a2e10;color:#fff7e6;box-shadow:0 2px 0 #5e230b,0 6px 14px rgba(120,50,10,.25)}
-.btn.ghost{background:transparent;color:var(--accent);box-shadow:none;border-color:var(--accent)}
+/* buttons */
+.btn{background:linear-gradient(135deg,#d9b45a,#b8893a);border:0;color:#1a1205;font-weight:600;box-shadow:0 4px 14px rgba(185,137,58,.28)}
+.btn.ghost{background:var(--dc-glass);border:1px solid var(--line);color:var(--ink);box-shadow:none}
+.btn.ghost:hover{border-color:var(--dc-gold)}
 
-/* dashboard tiles = desert stones at different hours of the day */
-.h-gos{--g:linear-gradient(150deg,#7b3b1d,#3f1c0c)}
-.h-con{--g:linear-gradient(150deg,#b3451c,#6d220b)}
-.h-pam{--g:linear-gradient(150deg,#c58a3a,#7f4f17)}
-.h-boo{--g:linear-gradient(150deg,#4a1d14,#1f0b07)}
-.h-gui{--g:linear-gradient(150deg,#8d6a3e,#4f3a1f)}
-.hub{border:1px solid rgba(255,220,160,.25);box-shadow:0 8px 24px rgba(90,40,10,.25)}
-.hub:after{background:radial-gradient(circle,rgba(255,214,140,.25),transparent 70%)}
-.hub:before{content:'';position:absolute;left:0;right:0;bottom:0;height:44px;opacity:.35;pointer-events:none;
-  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 40' preserveAspectRatio='none'%3E%3Cpath d='M0 22c40-14 80-10 120 4s60 8 80 2v12H0z' fill='%23ffe2b0'/%3E%3C/svg%3E") bottom/100% 100% no-repeat}
+/* dashboard tiles = Desert Cult tiles: one jewel colour each, glow in the corner */
+.h-gos{--c:#a77bf3}.h-con{--c:#f0606f}.h-pam{--c:#5b8def}.h-boo{--c:#f2a33a}.h-gui{--c:#34c38f}
+.hub{color:var(--ink);background:linear-gradient(155deg,color-mix(in srgb,var(--c) 22%,transparent),var(--dc-glass) 60%);
+  border:1px solid color-mix(in srgb,var(--c) 45%,transparent);box-shadow:var(--shadow);backdrop-filter:blur(10px);
+  transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s,border-color .3s}
+.hub:after{background:var(--c);opacity:.16;filter:blur(10px);width:150px;height:150px;right:-50px;top:-50px}
+.hub:hover{border-color:var(--c);transform:translateY(-4px)}
+.hub .hn,.hub .go{color:var(--c)}
+.hub h3 span,.hub p,.hub .hl{color:var(--ink)}
+.hub p{opacity:.8}
 
-/* the in-app download card on the dashboard is pointless inside the app */
+/* the dashboard's "download the app" card is not needed inside the app */
 .bmapp .appdl{display:none!important}
 
-/* larger touch targets on phones */
+/* bigger touch targets on phones */
 @media (max-width:720px){.ibtn{padding:7px 12px}.gnav a{padding:7px 12px}}
-
-.hhero .lead{position:relative}
+/* light: deeper jewel colours for text on ivory */
+.hub .hn,.hub .go{color:color-mix(in srgb,var(--c) 72%,#000)}
+:root[data-theme="dark"] .hub .hn,:root[data-theme="dark"] .hub .go{color:var(--c)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .hub .hn,:root:not([data-theme="light"]) .hub .go{color:var(--c)}}
+@media (max-width:720px){.brand{font-size:1em;gap:6px;letter-spacing:.03em}.brand .dcmark{width:20px;height:20px}}
