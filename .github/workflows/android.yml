@@ -89,6 +89,9 @@ jobs:
           git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" ci-log
 
   ios-check:
+    # Manual only (Actions → Android app → Run workflow): GitHub's Mac machines are often
+    # unavailable, and a job that never starts would mark every push as failed.
+    if: github.event_name == 'workflow_dispatch'
     runs-on: macos-latest
     timeout-minutes: 45
     continue-on-error: true
