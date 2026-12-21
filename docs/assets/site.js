@@ -209,6 +209,35 @@ function micify(inp,compact){
 function micifyAll(){$$('input[type="search"]').forEach(i=>micify(i,i.id==='topq'))}
 window.addEventListener('load',()=>{micifyAll();setTimeout(micifyAll,800)});
 
+/* ---------- 📱 Android app download card (dashboard only; hidden inside the app) ---------- */
+function appCard(){
+  const grid=document.querySelector('.hubgrid'); if(!grid||document.querySelector('.appdl')||/BiblicalMirageApp/.test(navigator.userAgent)) return;
+  const APK='https://github.com/BiblicalMirage/BMirage/releases/latest/download/BiblicalMirage.apk';
+  const T={te:['📱 ఆండ్రాయిడ్ యాప్','మొత్తం సైట్ మీ ఫోన్‌లో — ఇంటర్నెట్ లేకుండానే చదవండి.','APK డౌన్‌లోడ్',['APK డౌన్‌లోడ్ చేయండి','డౌన్‌లోడ్ అయిన ఫైల్‌ను తెరవండి','“ఈ మూలం నుండి అనుమతించు” ఆన్ చేయండి','ఇన్‌స్టాల్ నొక్కండి']],
+    kn:['📱 ಆಂಡ್ರಾಯ್ಡ್ ಆ್ಯಪ್','ಇಡೀ ಸೈಟ್ ನಿಮ್ಮ ಫೋನ್‌ನಲ್ಲಿ — ಇಂಟರ್ನೆಟ್ ಇಲ್ಲದೆಯೂ ಓದಿ.','APK ಡೌನ್‌ಲೋಡ್',['APK ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ','ಡೌನ್‌ಲೋಡ್ ಆದ ಫೈಲ್ ತೆರೆಯಿರಿ','“ಈ ಮೂಲದಿಂದ ಅನುಮತಿಸಿ” ಆನ್ ಮಾಡಿ','ಇನ್‌ಸ್ಟಾಲ್ ಒತ್ತಿರಿ']],
+    hi:['📱 एंड्रॉइड ऐप','पूरी साइट आपके फ़ोन में — बिना इंटरनेट के भी पढ़ें।','APK डाउनलोड',['APK डाउनलोड करें','डाउनलोड हुई फ़ाइल खोलें','“इस स्रोत से अनुमति दें” चालू करें','इंस्टॉल दबाएँ']],
+    ta:['📱 ஆண்ட்ராய்டு செயலி','முழு தளமும் உங்கள் போனில் — இணையம் இல்லாமலும் படியுங்கள்.','APK பதிவிறக்கம்',['APK-ஐப் பதிவிறக்குங்கள்','பதிவிறக்கிய கோப்பைத் திறங்கள்','“இந்த மூலத்திலிருந்து அனுமதி” என்பதை இயக்குங்கள்','நிறுவு என்பதை அழுத்துங்கள்']]};
+  const E=['Android app','The whole site on your phone — every page works even without internet. Desert Cult light & dark theme, voice search, read-aloud, PDF downloads. Free and open source.','Download APK',['Download the APK (about 100 MB)','Open the downloaded file','Allow installs from this source','Tap Install — the app tells you when an update is ready']];
+  const t=T[RL]||T.te;
+  if(!document.getElementById('appdlcss')){const st=document.createElement('style'); st.id='appdlcss'; st.textContent=`
+.appdl{position:relative;overflow:hidden;display:grid;grid-template-columns:auto 1fr auto;gap:14px 18px;align-items:center;margin:4px 0 16px;padding:16px 18px;border-radius:18px;color:#fff6e6;
+ background:radial-gradient(circle at 96% 4%,#f6c35c 0 22px,rgba(246,195,92,.35) 23px,transparent 60px),linear-gradient(160deg,#2a1d3a 0%,#8e3b1e 55%,#d9a35e 100%);box-shadow:0 8px 26px rgba(90,40,10,.25)}
+.appdl:after{content:'';position:absolute;left:0;right:0;bottom:0;height:38px;pointer-events:none;opacity:.55;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 40' preserveAspectRatio='none'%3E%3Cpath d='M0 22C70 8 130 12 200 26s130 6 200-8v22H0z' fill='%23f1d6a0'/%3E%3C/svg%3E") bottom/100% 100% no-repeat}
+.appdl .ai{font-size:2.6em;line-height:1;filter:drop-shadow(0 2px 4px rgba(0,0,0,.3))}
+.appdl h3{margin:0;font-family:var(--serif);font-size:1.35em}.appdl h3 small{display:block;font-family:var(--sans);font-size:.62em;opacity:.85;font-weight:500}
+.appdl p{margin:3px 0 0;font-size:.9em;opacity:.95}.appdl p.en{opacity:.8;font-size:.84em}
+.appdl ol{grid-column:1/-1;margin:0;padding:10px 12px 10px 30px;background:rgba(20,10,5,.28);border-radius:12px;font-size:.86em;position:relative;z-index:1}
+.appdl ol li span{opacity:.75;font-size:.92em}
+.appdl .abtn{position:relative;z-index:1;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;text-decoration:none;font-weight:700;color:#3a1a08;background:linear-gradient(180deg,#ffe3a6,#f0b552);border-radius:999px;padding:10px 18px;box-shadow:0 2px 0 #9c5a1a,0 6px 16px rgba(0,0,0,.25)}
+@media (max-width:640px){.appdl{grid-template-columns:auto 1fr}.appdl .abtn{grid-column:1/-1;justify-content:center}}`; document.head.append(st)}
+  const d=document.createElement('div'); d.className='appdl notranslate'; d.setAttribute('translate','no');
+  d.innerHTML=`<div class="ai">🏜️</div><div><h3>${t[0]}<small>${E[0]}</small></h3><p>${t[1]}</p><p class="en">${E[1]}</p></div>
+   <a class="abtn" href="${APK}" download>⬇️ ${t[2]} · ${E[2]}</a>
+   <ol>${t[3].map((x,i)=>`<li>${x} <span>· ${E[3][i]}</span></li>`).join('')}</ol>`;
+  grid.insertAdjacentElement('afterend',d);
+}
+window.addEventListener('load',appCard);
+
 /* ---------- 🔍 site-wide search (top bar) ---------- */
 function topSearch(){
   const inp=$('#topq'), box=$('#topres'); if(!inp) return;
