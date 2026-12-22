@@ -1,0 +1,79 @@
+name: iPhone app
+
+# Builds an unsigned iPhone .ipa of the Flutter app and attaches it to the newest app-vN release
+# (the one the Android workflow just published). Without an Apple Developer account it cannot be
+# signed: install it with Sideloadly or AltStore using your own Apple ID.
+# Kept apart from the Android workflow so a retry here never publishes a new Android release.
+# Runs on Intel Macs: GitHub's Apple-chip (arm64) Macs often stay queued until the job is dropped.
+on:
+  workflow_run:
+    workflows: ['Android app']
+    types: [completed]
+  push:
+    branches: [main]
+    paths: ['.github/workflows/ios.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: iphone-app
+  cancel-in-progress: true
+
+env:
+  FLUTTER_VERSION: '3.50.3'
+
+jobs:
+  ios:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: macos-15-intel
+    timeout-minutes: 90
+    steps:
+      - name: Find the newest app release
+        id: rel
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG=$(gh release view --repo "${{ github.repository }}" --json tagName -q .tagName)
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          echo "n=${TAG#app-v}" >> "$GITHUB_OUTPUT"
+          echo "Building for $TAG"
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+      - name: Export content
+        run: node bmirage_app/tool/export_data.mjs docs bmirage_app/assets/data
+      - name: Build for iPhone (unsigned)
+        working-directory: bmirage_app
+        run: |
+          set -o pipefail
+          N=${{ steps.rel.outputs.n }}
+          flutter build ios --release --no-codesign --build-name "2.0.$N" --build-number "$N" --dart-define=APP_RELEASE=$N 2>&1 | tee "$RUNNER_TEMP/ios.log"
+          mkdir -p "$RUNNER_TEMP/ipa/Payload"
+          cp -R build/ios/iphoneos/Runner.app "$RUNNER_TEMP/ipa/Payload/"
+          (cd "$RUNNER_TEMP/ipa" && zip -qry "$GITHUB_WORKSPACE/BiblicalMirage-iOS-unsigned.ipa" Payload)
+          ls -la "$GITHUB_WORKSPACE/BiblicalMirage-iOS-unsigned.ipa"
+      - name: Attach to the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "${{ steps.rel.outputs.tag }}" BiblicalMirage-iOS-unsigned.ipa --clobber --repo "${{ github.repository }}"
+      - name: Save iOS build log on failure
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/log" && cd "$RUNNER_TEMP/log"
+          git init -q -b ci-log-ios
+          ( [ -f ../ios.log ] && tail -c 300000 ../ios.log || echo "Failed before the build — see the workflow steps." ) > build.log
+          git add build.log
+          git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "iOS build log, run ${{ github.run_number }}"
+          git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" ci-log-ios
