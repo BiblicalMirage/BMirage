@@ -26,7 +26,9 @@ FALLBACK_DESC = {
                   'The Coptic text found in Egypt, in which Jesus speaks with Judas Iscariot.',
 }
 # Google Search Console ownership (HTML tag method), on the home page.
-GOOGLE_VERIFY = 'Js2lvD5kLslPGzHduVRXY605Ti-RPPlAeLnSUVwLwrc'
+# One tag per Google account that owns the property; keep old ones or that owner loses access.
+GOOGLE_VERIFY = ['Js2lvD5kLslPGzHduVRXY605Ti-RPPlAeLnSUVwLwrc',
+                 'Wbxiu-aFRDztWw3Z6HRunf3Y7bfogLYs-a9f8ASfQRs']
 START, END = '<!--seo-->', '<!--/seo-->'
 BLOCK_RE = re.compile(re.escape(START) + r'.*?' + re.escape(END) + r'\n?', re.S)
 
@@ -39,7 +41,7 @@ def tags(folder, code, name, title, desc, pages_in):
     out = [START,
            f'<link rel="canonical" href="{url(folder, name)}">']
     if folder == '' and name == 'index.html':
-        out.append(f'<meta name="google-site-verification" content="{GOOGLE_VERIFY}">')
+        out += [f'<meta name="google-site-verification" content="{v}">' for v in GOOGLE_VERIFY]
     for f, c in LANGS:
         if name in pages_in[f]:
             out.append(f'<link rel="alternate" hreflang="{c}" href="{url(f, name)}">')
