@@ -1,0 +1,33 @@
+name: SEO tags
+
+# Keeps the Google tags (canonical, language links, description, preview card) and
+# docs/sitemap.xml in place after any rebuild of the site: runs tools/seo.py and
+# commits only if something changed (a second run changes nothing, so no loop).
+on:
+  push:
+    branches: [main]
+    paths: ['docs/**/*.html', 'tools/seo.py', '.github/workflows/seo.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: seo-tags
+  cancel-in-progress: false
+
+jobs:
+  tags:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Add tags and sitemap
+        run: python3 tools/seo.py docs
+      - name: Commit if changed
+        run: |
+          if [ -n "$(git status --porcelain docs)" ]; then
+            git add docs && git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "SEO tags and sitemap (automatic)"
+            git push -q
+          else
+            echo "Tags already up to date"
+          fi
