@@ -25,6 +25,8 @@ FALLBACK_DESC = {
     'judas.html': 'The Gospel of Judas, verse by verse, with Bible parallels — English and {lang}. '
                   'The Coptic text found in Egypt, in which Jesus speaks with Judas Iscariot.',
 }
+# Google Search Console ownership (HTML tag method), on the home page.
+GOOGLE_VERIFY = 'Js2lvD5kLslPGzHduVRXY605Ti-RPPlAeLnSUVwLwrc'
 START, END = '<!--seo-->', '<!--/seo-->'
 BLOCK_RE = re.compile(re.escape(START) + r'.*?' + re.escape(END) + r'\n?', re.S)
 
@@ -36,6 +38,8 @@ def url(folder, name):
 def tags(folder, code, name, title, desc, pages_in):
     out = [START,
            f'<link rel="canonical" href="{url(folder, name)}">']
+    if folder == '' and name == 'index.html':
+        out.append(f'<meta name="google-site-verification" content="{GOOGLE_VERIFY}">')
     for f, c in LANGS:
         if name in pages_in[f]:
             out.append(f'<link rel="alternate" hreflang="{c}" href="{url(f, name)}">')
