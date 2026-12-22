@@ -39,6 +39,11 @@ jobs:
           echo "tag=$TAG" >> "$GITHUB_OUTPUT"
           echo "n=${TAG#app-v}" >> "$GITHUB_OUTPUT"
           echo "Building for $TAG"
+      - name: Use Xcode 26 (the iOS 26 SDK; workmanager needs BGContinuedProcessingTask)
+        run: |
+          X=$(ls -d /Applications/Xcode_26*.app | sort -V | tail -1)
+          sudo xcode-select -s "$X/Contents/Developer"
+          xcodebuild -version
       - uses: actions/checkout@v4
         with:
           ref: ${{ github.event.workflow_run.head_sha || github.sha }}
