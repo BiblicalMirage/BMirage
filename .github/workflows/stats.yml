@@ -1,0 +1,29 @@
+name: Download log
+
+# Once a day, records how many times each app release file has been downloaded on the
+# `stats` branch (README.md there is the summary). The Android workflow also records the
+# counts just before it deletes old releases, so none are lost.
+on:
+  schedule:
+    - cron: '30 18 * * *'   # daily, 00:00 India time
+  push:
+    branches: [main]
+    paths: ['tools/download_stats.*', '.github/workflows/stats.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: download-log
+  cancel-in-progress: false
+
+jobs:
+  log:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Update the download log
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash tools/download_stats.sh
