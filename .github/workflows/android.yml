@@ -83,6 +83,8 @@ jobs:
           gh release create "app-v$N" BiblicalMirage.apk --latest \
             --title "Biblical Mirage app 2.0.$N" \
             --notes "Native Android app: Bible contradictions, hidden gospels, family trees and storybooks, pamphlets — in Telugu, Kannada, Hindi and Tamil with English. Desert Cult day and night themes, works offline. Install: open BiblicalMirage.apk on your phone and allow installing from this source. It updates the earlier app in place. iPhone: BiblicalMirage-iOS-unsigned.ipa (added a few minutes later) installs with Sideloadly or AltStore using your Apple ID."
+          # record download counts before old releases (and their counts) are deleted
+          bash tools/download_stats.sh || echo "download log not updated"
           # keep only the 3 newest app releases
           gh release list --limit 100 --json tagName -q '.[].tagName' | grep '^app-v' \
             | sed 's/^app-v//' | sort -n -r | tail -n +4 \
