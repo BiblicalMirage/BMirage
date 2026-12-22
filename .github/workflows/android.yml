@@ -3,7 +3,7 @@ name: Android app
 # Builds the native Biblical Mirage app (Flutter, in bmirage_app/) from the site's
 # content in docs/, runs the contrast / layout / data tests, and publishes the APK
 # as the "latest" GitHub release, so the dashboard link always gives the newest app.
-# The iOS job adds an unsigned iPhone .ipa to the same release (no Apple account yet: sideload only).
+# ios.yml then adds an unsigned iPhone .ipa to the same release (no Apple account yet: sideload only).
 on:
   push:
     branches: [main]
@@ -99,50 +99,3 @@ jobs:
           git add build.log
           git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "Android build log, run ${{ github.run_number }}"
           git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" ci-log
-
-  ios:
-    # iPhone build, published next to the APK on the same release. Without an Apple Developer account
-    # it cannot be signed, so it is an unsigned .ipa for sideloading (Sideloadly / AltStore sign it with
-    # the user's own Apple ID). GitHub's Mac machines are sometimes busy; the Android release does not
-    # wait for this job.
-    needs: android
-    runs-on: macos-latest
-    timeout-minutes: 60
-    continue-on-error: true
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22'
-      - uses: subosito/flutter-action@v2
-        with:
-          flutter-version: ${{ env.FLUTTER_VERSION }}
-          channel: stable
-          cache: true
-      - name: Export content
-        run: node bmirage_app/tool/export_data.mjs docs bmirage_app/assets/data
-      - name: Build for iPhone (unsigned)
-        working-directory: bmirage_app
-        run: |
-          set -o pipefail
-          N=${{ github.run_number }}
-          flutter build ios --release --no-codesign --build-name "2.0.$N" --build-number "$N" --dart-define=APP_RELEASE=$N 2>&1 | tee "$RUNNER_TEMP/ios.log"
-          mkdir -p "$RUNNER_TEMP/ipa/Payload"
-          cp -R build/ios/iphoneos/Runner.app "$RUNNER_TEMP/ipa/Payload/"
-          (cd "$RUNNER_TEMP/ipa" && zip -qry "$GITHUB_WORKSPACE/BiblicalMirage-iOS-unsigned.ipa" Payload)
-          ls -la "$GITHUB_WORKSPACE/BiblicalMirage-iOS-unsigned.ipa"
-      - name: Attach to the release
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: gh release upload "app-v${{ github.run_number }}" BiblicalMirage-iOS-unsigned.ipa --clobber
-      - name: Save iOS build log on failure
-        if: failure()
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          mkdir -p "$RUNNER_TEMP/log" && cd "$RUNNER_TEMP/log"
-          git init -q -b ci-log-ios
-          ( [ -f ../ios.log ] && tail -c 300000 ../ios.log || echo "Failed before the build — see the workflow steps." ) > build.log
-          git add build.log
-          git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "iOS build log, run ${{ github.run_number }}"
-          git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" ci-log-ios
