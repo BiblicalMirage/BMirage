@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'dart:io';
 import 'package:bmirage/l10n/strings.dart';
 import 'package:bmirage/screens/families.dart';
+import 'package:bmirage/widgets/pdf_buttons.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 dynamic load(String l, String n) => jsonDecode(File('assets/data/$l/$n.json').readAsStringSync());
@@ -15,6 +16,26 @@ void main() {
       final refs = {for (final i in items) for (final s in i['sides']) ...List<String>.from(s['refs'])};
       final missing = refs.where((r) => verses[r] != null && '${verses[r]['te'] ?? ''}${verses[r]['m'] ?? ''}'.trim().isEmpty).toList();
       expect(missing.length / refs.length, lessThan(.01), reason: missing.take(10).join(', '));
+    });
+
+    test('$l: every question and explicit PDF button points at a file on the site', () {
+      final ids = {
+        'contradictions': ['all', for (final t in load(l, 'contra')['CONTRA']['topics']) '${t['id']}'],
+        'boothulu': ['all', for (final s in load(l, 'boothulu') as List) '${s['id']}'],
+      };
+      final missing = <String>[];
+      ids.forEach((dir, list) {
+        for (final id in list) {
+          for (final kind in ['r', 'both', 'en']) {
+            final url = sectionPdf(l, dir, id, kind);
+            final path = '../docs/${url.replaceFirst('https://biblicalmirage.github.io/BMirage/', '')}';
+            if (!File(path).existsSync()) missing.add(path);
+          }
+        }
+      });
+      expect(ids['contradictions']!.length, greaterThan(20));
+      expect(ids['boothulu']!.length, 7);
+      expect(missing, isEmpty);
     });
 
     test('$l: every family relation has a word', () {

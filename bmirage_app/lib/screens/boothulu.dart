@@ -5,6 +5,7 @@ import '../l10n/strings.dart';
 import '../theme/app_theme.dart';
 import '../theme/tokens.dart';
 import '../widgets/page.dart';
+import '../widgets/pdf_buttons.dart';
 import '../widgets/ui.dart';
 import 'search.dart';
 
@@ -24,6 +25,8 @@ class BoothuluList extends StatelessWidget {
             Expanded(child: Text('18+ · ${S.r(lang, 'checkBible')}', style: T.body(c, regional: true, lang: lang, size: 14))),
           ])),
           const SizedBox(height: 14),
+          SectionPdfButtons(lang: lang, dir: 'boothulu', id: 'all', title: S.r(lang, 'boothulu')),
+          const SizedBox(height: 16),
           for (var i = 0; i < secs.length; i++)
             EntryCard(color: d.amber, lead: '${i + 1}', r: secs[i]['title_te'], en: secs[i]['title_en'], sub: secs[i]['intro_te'], subEn: secs[i]['intro_en'],
                 meta: '${(secs[i]['items'] as List).length} ${S.en('passages')}',
@@ -39,11 +42,14 @@ class BoothuluSection extends StatelessWidget {
   const BoothuluSection({super.key, required this.sec});
   @override
   Widget build(BuildContext context) {
-    final d = DC.of(context);
+    final d = DC.of(context); final lang = AppScope.of(context).lang!;
     final items = List<Map<String, dynamic>>.from(sec['items']);
     return DCPage(
       eyebrow: '${S.en('boothulu')} · ${items.length}', accent: d.amber, title: sec['title_te'], titleEn: sec['title_en'], sub: sec['intro_te'], subEn: sec['intro_en'],
-      slivers: [SliverPadding(padding: const EdgeInsets.symmetric(horizontal: 20), sliver: SliverList.builder(
+      slivers: [
+        if (sec['id'] != null) SliverToBoxAdapter(child: Padding(padding: const EdgeInsets.fromLTRB(20, 0, 20, 14),
+            child: SectionPdfButtons(lang: lang, dir: 'boothulu', id: '${sec['id']}', title: '${sec['title_te']}'))),
+        SliverPadding(padding: const EdgeInsets.symmetric(horizontal: 20), sliver: SliverList.builder(
         itemCount: items.length,
         itemBuilder: (c, i) => EntryCard(color: d.amber, lead: '${i + 1}', meta: pick(items[i]['label_te'], items[i]['label_en']),
             r: items[i]['head_te'], en: items[i]['head_en'], onTap: () => push(c, BoothuluItem(it: items[i]))),

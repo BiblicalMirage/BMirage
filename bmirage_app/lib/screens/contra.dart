@@ -6,6 +6,7 @@ import '../l10n/strings.dart';
 import '../theme/app_theme.dart';
 import '../theme/tokens.dart';
 import '../widgets/page.dart';
+import '../widgets/pdf_buttons.dart';
 import '../widgets/ui.dart';
 import 'search.dart';
 
@@ -96,6 +97,8 @@ class _ContraListState extends State<ContraList> {
         eyebrow: '${S.en('contra')} · ${items.length}', accent: accent,
         title: topic?['title_te'] ?? S.r(lang, 'contra'), titleEn: topic?['title_en'] ?? S.en('contra'), sub: topic?['intro_te'], subEn: topic?['intro_en'],
         slivers: [
+          SliverToBoxAdapter(child: Padding(padding: const EdgeInsets.fromLTRB(20, 0, 20, 14), child: SectionPdfButtons(
+              lang: lang, dir: 'contradictions', id: widget.topicId ?? 'all', title: '${topic?['title_te'] ?? S.r(lang, 'contra')}'))),
           SliverToBoxAdapter(child: Padding(padding: const EdgeInsets.fromLTRB(20, 0, 20, 12), child: TextField(
             onChanged: (v) => setState(() => _q = v),
             style: T.body(c, regional: true, lang: lang, size: 15),

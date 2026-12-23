@@ -6,20 +6,23 @@ import '../l10n/strings.dart';
 import '../theme/app_theme.dart';
 import '../theme/tokens.dart';
 import '../widgets/page.dart';
+import '../widgets/pdf_buttons.dart';
 import '../widgets/ui.dart';
 
-/// Every PDF the site offers, in one place: the hidden gospels (in the reader's language and in English)
-/// and the family storybooks. Each button saves the file to Downloads › BiblicalMirage.
+/// Every PDF the site offers, in one place: the hidden gospels, the contradiction topics, the explicit
+/// passages (each in the reader's language, with English, and in English) and the family storybooks. Each button saves the file to Downloads › BiblicalMirage.
 class PdfLibrary extends StatelessWidget {
   const PdfLibrary({super.key});
-  static Future<(List, Map<String, dynamic>)> _load(String lang) async => (await Repo.catalog(lang), await Repo.family(lang));
+  static Future<(List, Map<String, dynamic>, Map<String, dynamic>, List)> _load(String lang) async =>
+      (await Repo.catalog(lang), await Repo.family(lang), await Repo.contra(lang), await Repo.boothulu(lang));
   @override
   Widget build(BuildContext context) {
     final lang = AppScope.of(context).lang!; final d = DC.of(context);
-    return Loader<(List, Map<String, dynamic>)>(
+    return Loader<(List, Map<String, dynamic>, Map<String, dynamic>, List)>(
       future: _load(lang),
       builder: (c, data) {
-        final (cat, fam) = data;
+        final (cat, fam, contra, explicit) = data;
+        final topics = List<Map<String, dynamic>>.from(contra['topics'] ?? const []);
         final base = Uri.parse(siteBase(lang));
         final books = List<Map<String, dynamic>>.from(fam['chapters'] ?? const []);
         final pdfs = List<String>.from(fam['pdfs'] ?? const []), pdfsEn = List<String>.from(fam['pdfsEn'] ?? const []);
@@ -36,6 +39,14 @@ class PdfLibrary extends StatelessWidget {
             ]),
           ])),
         );
+        Widget section({required String dir, required String id, required String title, String? titleEn, required Color color, String? lead}) => Padding(
+          padding: const EdgeInsets.only(bottom: 12),
+          child: GlassCard(tint: color, padding: const EdgeInsets.fromLTRB(16, 14, 16, 14), child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Bi(r: lead == null ? title : '$lead  $title', en: titleEn == null || lead == null ? titleEn : '$lead  $titleEn', maxLines: 2, gap: 2, style: (reg) => T.title(c, regional: reg, lang: lang, size: 17)),
+            const SizedBox(height: 10),
+            SectionPdfButtons(lang: lang, dir: dir, id: id, title: title),
+          ])),
+        );
         return DCPage(
           eyebrow: 'PDF', title: S.r(lang, 'allPdfs'), titleEn: S.english('allPdfs'), sub: S.r(lang, 'allPdfsSub'), subEn: S.english('allPdfsSub'), accent: d.gold,
           slivers: [SliverPadding(padding: const EdgeInsets.symmetric(horizontal: 20), sliver: SliverList.list(children: [
@@ -45,6 +56,14 @@ class PdfLibrary extends StatelessWidget {
                 row(title: '${g['title_r'] ?? g['te_title'] ?? g['title']}', titleEn: g['title'], color: d.amethyst,
                     regional: g['pdfs']['te'] == null ? null : base.resolve(g['pdfs']['te']).toString(),
                     english: g['pdfs']['en'] == null ? null : base.resolve(g['pdfs']['en']).toString()),
+            SectionHead(S.pair(lang, 'contra')),
+            section(dir: 'contradictions', id: 'all', title: S.r(lang, 'all'), titleEn: S.english('all'), color: d.gold, lead: '∞'),
+            for (final t in topics)
+              section(dir: 'contradictions', id: '${t['id']}', title: '${t['title_te']}', titleEn: t['title_en'], color: dataColor(c, t['color']), lead: t['icon']),
+            SectionHead(S.pair(lang, 'boothulu')),
+            section(dir: 'boothulu', id: 'all', title: S.r(lang, 'all'), titleEn: S.english('all'), color: d.amber, lead: '∞'),
+            for (var i = 0; i < explicit.length; i++)
+              section(dir: 'boothulu', id: '${explicit[i]['id']}', title: '${explicit[i]['title_te']}', titleEn: explicit[i]['title_en'], color: d.amber, lead: '${i + 1}'),
             if (books.isNotEmpty && pb.isNotEmpty) ...[
               SectionHead(S.pair(lang, 'storybooks')),
               for (final b in books)
