@@ -20,6 +20,7 @@ class Repo {
   static Future<List> boothulu(String l) async => List.from(await _load(l, 'boothulu'));
   static Future<Map<String, dynamic>> family(String l) async => Map<String, dynamic>.from(await _load(l, 'family'));
   static Future<List> search(String l) async => List.from(await _load(l, 'search'));
+  static Future<Map<String, dynamic>> kinship(String l) async => Map<String, dynamic>.from(await _load(l, 'kinship'));
 }
 
 /// Bible links that match the website: Bible Gateway (English, KJV) and Sajeeva Vahini (regional).

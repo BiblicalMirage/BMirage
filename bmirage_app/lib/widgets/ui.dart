@@ -9,7 +9,7 @@ import '../theme/tokens.dart';
 
 // ───────────────────────── background ─────────────────────────
 
-/// Desert Cult night sky: soft colour glows, slowly turning eight-point stars and rising gold dust.
+/// Night sky behind every screen: softly twinkling stars. Every motion loops seamlessly over one turn of the controller.
 class StarField extends StatefulWidget {
   final Widget child;
   const StarField({super.key, required this.child});
@@ -20,9 +20,8 @@ class StarField extends StatefulWidget {
 class _StarFieldState extends State<StarField> with SingleTickerProviderStateMixin {
   late final AnimationController _c = AnimationController(vsync: this, duration: const Duration(seconds: 60));
   final _rnd = math.Random(7);
-  late final List<List<double>> _stars = List.generate(7, (_) => [_rnd.nextDouble(), _rnd.nextDouble(), 50 + _rnd.nextDouble() * 110, _rnd.nextDouble() * 6]);
-  late final List<List<double>> _dust = List.generate(46, (_) => [_rnd.nextDouble(), _rnd.nextDouble(), .6 + _rnd.nextDouble() * 1.6, .3 + _rnd.nextDouble(), _rnd.nextDouble() * 6]);
-
+  // stars: x, y, size, phase, twinkle speed
+  late final List<List<double>> _stars = List.generate(40, (_) => [_rnd.nextDouble(), _rnd.nextDouble(), .7 + _rnd.nextDouble() * 1.6, _rnd.nextDouble() * 6.3, 3.0 + _rnd.nextInt(6)]);
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
@@ -40,36 +39,61 @@ class _StarFieldState extends State<StarField> with SingleTickerProviderStateMix
       Positioned.fill(child: ColoredBox(color: d.bg)),
       Positioned.fill(child: DecoratedBox(decoration: BoxDecoration(gradient: RadialGradient(center: const Alignment(-.8, -.9), radius: 1.2, colors: [d.glowA, d.bg.withValues(alpha: 0)])))),
       Positioned.fill(child: DecoratedBox(decoration: BoxDecoration(gradient: RadialGradient(center: const Alignment(.9, .9), radius: 1.1, colors: [d.glowB, d.bg.withValues(alpha: 0)])))),
-      Positioned.fill(child: RepaintBoundary(child: AnimatedBuilder(animation: _c, builder: (_, _) => CustomPaint(painter: _SkyPainter(_c.value, _stars, _dust, d))))),
+      Positioned.fill(child: RepaintBoundary(child: AnimatedBuilder(animation: _c, builder: (_, _) => CustomPaint(painter: _SkyPainter(_c.value, _stars, d))))),
       widget.child,
     ]);
   }
 }
 
 class _SkyPainter extends CustomPainter {
-  final double t; final List<List<double>> stars, dust; final DC d;
-  _SkyPainter(this.t, this.stars, this.dust, this.d);
+  final double t; final List<List<double>> stars; final DC d;
+  _SkyPainter(this.t, this.stars, this.d);
+  static const tau = math.pi * 2;
+
   @override
   void paint(Canvas c, Size s) {
-    final line = Paint()..style = PaintingStyle.stroke..strokeWidth = 1..color = d.starLine;
+    final light = d.dark ? const Color(0xFFFFF1C7) : d.gold;
+    // twinkling stars; the brightest flash a four-point glint
     for (final st in stars) {
+      final v = .5 + .5 * math.sin(t * tau * st[4] + st[3]);
+      final ctr = Offset(st[0] * s.width, st[1] * s.height);
       final r = st[2];
-      final y = ((st[1] + t * .08) % 1.2 - .1) * s.height;
-      c.save(); c.translate(st[0] * s.width, y); c.rotate(st[3] + t * math.pi * .25);
-      for (var k = 0; k < 2; k++) { c.rotate(math.pi / 4 * k); c.drawRect(Rect.fromCenter(center: Offset.zero, width: r, height: r), line); }
-      c.drawCircle(Offset.zero, r * .72, line);
-      c.restore();
-    }
-    final dot = Paint();
-    for (final p in dust) {
-      final y = ((p[1] - t * p[3] * 2) % 1.0) * s.height;
-      final a = (.22 + .22 * math.sin(p[4] + t * 40)).clamp(0.0, 1.0);
-      dot.color = d.dust.withValues(alpha: d.dark ? a : a * .7);
-      c.drawCircle(Offset(p[0] * s.width, y), p[2], dot);
+      c.drawCircle(ctr, r, Paint()..color = light.withValues(alpha: (d.dark ? .25 : .18) + (d.dark ? .6 : .35) * v));
+      if (r > 1.8 && v > .75) {
+        final g = (v - .75) * 4, len = r * 5 * g;
+        final p = Paint()..strokeWidth = .9..color = light.withValues(alpha: .8 * g);
+        c.drawLine(ctr - Offset(len, 0), ctr + Offset(len, 0), p);
+        c.drawLine(ctr - Offset(0, len), ctr + Offset(0, len), p);
+      }
     }
   }
   @override
   bool shouldRepaint(_SkyPainter o) => o.t != t || o.d != d;
+}
+
+/// A desert tent, the app's sign for a marriage (the couple's shared tent).
+class TentIcon extends StatelessWidget {
+  final double size; final Color color;
+  const TentIcon({super.key, this.size = 14, required this.color});
+  static void draw(Canvas c, Offset o, double s, Color col) {
+    final w = s, h = s * .78, base = o.dy + h * .5, top = o.dy - h * .5;
+    c.drawLine(Offset(o.dx, top), Offset(o.dx, top - s * .16), Paint()..strokeWidth = s * .09..strokeCap = StrokeCap.round..color = col);
+    c.drawPath(Path()..moveTo(o.dx, top)..lineTo(o.dx + w * .55, base)..lineTo(o.dx - w * .55, base)..close(), Paint()..color = col);
+    c.drawPath(Path()..moveTo(o.dx, top + h * .38)..lineTo(o.dx + w * .17, base)..lineTo(o.dx - w * .17, base)..close(),
+        Paint()..color = Colors.black.withValues(alpha: .38));
+    c.drawLine(Offset(o.dx - w * .62, base), Offset(o.dx + w * .62, base), Paint()..strokeWidth = s * .08..strokeCap = StrokeCap.round..color = col);
+  }
+  @override
+  Widget build(BuildContext context) => SizedBox(width: size, height: size, child: CustomPaint(painter: _TentPainter(color)));
+}
+
+class _TentPainter extends CustomPainter {
+  final Color color;
+  _TentPainter(this.color);
+  @override
+  void paint(Canvas c, Size s) => TentIcon.draw(c, Offset(s.width / 2, s.height * .56), s.width * .9, color);
+  @override
+  bool shouldRepaint(_TentPainter o) => o.color != color;
 }
 
 // ───────────────────────── brand ─────────────────────────

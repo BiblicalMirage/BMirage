@@ -90,8 +90,8 @@ class _DCPageState extends State<DCPage> {
 
 /// Small rounded label with an icon, in a jewel colour.
 class Badge2 extends StatelessWidget {
-  final String text; final Color color; final IconData? icon;
-  const Badge2(this.text, {super.key, required this.color, this.icon});
+  final String text; final Color color; final IconData? icon; final Widget? leading;
+  const Badge2(this.text, {super.key, required this.color, this.icon, this.leading});
   @override
   Widget build(BuildContext context) {
     final lang = (AppScope.of(context).lang ?? "te");
@@ -99,7 +99,7 @@ class Badge2 extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
       decoration: BoxDecoration(borderRadius: BorderRadius.circular(99), color: color.withValues(alpha: .13), border: Border.all(color: color.withValues(alpha: .4))),
       child: Row(mainAxisSize: MainAxisSize.min, children: [
-        if (icon != null) ...[Icon(icon, size: 14, color: color), const SizedBox(width: 5)],
+        if (leading != null) ...[leading!, const SizedBox(width: 5)] else if (icon != null) ...[Icon(icon, size: 14, color: color), const SizedBox(width: 5)],
         Flexible(child: Text(text, style: T.label(context, lang: lang, size: 12.5, color: DC.of(context).ink, w: 650), maxLines: 1, overflow: TextOverflow.ellipsis)),
       ]),
     );

@@ -34,7 +34,7 @@ Future<void> loadRealFonts() async {
 /// Reads every data file for a language before pumping (the real loads use isolates).
 Future<void> warm(WidgetTester t, String lang) => t.runAsync(() => Future.wait([
       Repo.hub(lang), Repo.catalog(lang), Repo.contra(lang), Repo.verses(lang), Repo.gospels(lang),
-      Repo.pamphlets(lang), Repo.boothulu(lang), Repo.family(lang), Repo.search(lang),
+      Repo.pamphlets(lang), Repo.boothulu(lang), Repo.family(lang), Repo.search(lang), Repo.kinship(lang),
     ]));
 
 AppState stateFor(String lang, {double scale = 1.0, ReadMode mode = ReadMode.both}) =>

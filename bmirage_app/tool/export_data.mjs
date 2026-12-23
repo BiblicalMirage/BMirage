@@ -44,8 +44,25 @@ function withRegional(all, tr) {
   return all;
 }
 
+// Kinship words (anna, bava, mama…) from the website's family tree, so the app's "me" view uses exactly
+// the same words. KW is a literal in assets/family.js; its gen:n=>`…${n}…` functions become "{n}" strings.
+function kinshipWords() {
+  const js = fs.readFileSync(path.join(docs, 'assets', 'family.js'), 'utf8');
+  const lit = (name, end) => {
+    const a = js.indexOf(`const ${name}={`); if (a < 0) throw new Error(`${name} not found in family.js`);
+    const b = js.indexOf(end, a); return js.slice(a + `const ${name}=`.length, b + end.length - 1); // up to the closing brace
+  };
+  const kw = lit('KW', '\n};').replace(/gen:n=>`([^`]*)`/g, (_, t) => 'gen:' + JSON.stringify(t.replace('${n}', '{n}'))).replace(/gen:n=>''/g, "gen:''");
+  const KW = vm.runInNewContext('(' + kw + ')');
+  const UW = vm.runInNewContext('(' + lit('UW', '\n};') + ')');
+  return { KW, UW };
+}
+const KIN = kinshipWords();
+
 for (const [lang, dir] of Object.entries(LANGS)) {
   const d = path.join(docs, dir, 'data');
+  write(lang, 'kinship', { w: KIN.KW[lang], en: KIN.KW.en,
+    ui: Object.fromEntries(['focusW', 'noRel', 'tip'].map(k => [k, { r: KIN.UW[k]?.[lang] ?? '', en: KIN.UW[k]?.en ?? '' }])) });
   let total = 0;
   const w = load(['hub.js', 'catalog.js', 'contra.js', 'pamphlets.js', 'boothulu.js', 'family.js', 'sindex.js']
     .map(f => path.join(d, f)));

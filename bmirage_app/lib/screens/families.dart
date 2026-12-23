@@ -7,6 +7,7 @@ import '../theme/app_theme.dart';
 import '../theme/tokens.dart';
 import '../widgets/page.dart';
 import '../widgets/ui.dart';
+import 'family_tree.dart';
 
 /// Relation words, taken from the website's family tree (each language its own words).
 class Rel {
@@ -96,7 +97,7 @@ class FamilyDetail extends StatelessWidget {
           ])),
         ],
         SectionHead(S.en('familyTree'), color: d.emerald),
-        _Tree(people: people, rels: rels),
+        TreePreview(ch: ch, fam: fam),
         if (rels.isNotEmpty) ...[
           SectionHead('${S.en('relations')} · ${rels.length}'),
           for (final r in rels) _RelCard(r: r, people: people),
@@ -113,77 +114,7 @@ class FamilyDetail extends StatelessWidget {
   }
 }
 
-/// Generations, oldest first. Tap a person for their story.
-class _Tree extends StatelessWidget {
-  final Map<String, Map<String, dynamic>> people; final List<Map<String, dynamic>> rels;
-  const _Tree({required this.people, required this.rels});
-
-  Map<String, int> _gens() {
-    final g = <String, int>{};
-    int gen(String id, [int depth = 0]) {
-      if (g[id] != null) return g[id]!;
-      if (depth > 60) return 0;
-      final p = people[id]!;
-      final ps = [p['father'], p['mother']].whereType<String>().where(people.containsKey).toList();
-      final v = ps.isEmpty ? -1 : ps.map((x) => gen(x, depth + 1)).reduce((a, b) => a > b ? a : b) + 1;
-      return g[id] = v;
-    }
-    for (final id in people.keys) { gen(id); }
-    // people with no parents listed sit beside their partner
-    for (var pass = 0; pass < 3; pass++) {
-      for (final r in rels) {
-        final a = r['a'], b = r['b'];
-        if (g[a] == -1 && (g[b] ?? -1) >= 0) g[a] = g[b]!;
-        if (g[b] == -1 && (g[a] ?? -1) >= 0) g[b] = g[a]!;
-      }
-    }
-    g.updateAll((k, v) => v < 0 ? 0 : v);
-    return g;
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final d = DC.of(context); final lang = AppScope.of(context).lang!;
-    final g = _gens();
-    final maxG = g.values.fold(0, (a, b) => a > b ? a : b);
-    final ids = people.keys.toList();
-    return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-      for (var k = 0; k <= maxG; k++) ...[
-        Padding(padding: const EdgeInsets.only(bottom: 8, top: 4), child: Text('${k + 1}', style: T.label(context, lang: lang, size: 12, color: d.muted, w: 700))),
-        Wrap(spacing: 8, runSpacing: 8, children: [
-          for (final id in ids.where((i) => g[i] == k)) _PersonChip(p: people[id]!, people: people, rels: rels),
-        ]),
-        if (k < maxG) Padding(padding: const EdgeInsets.symmetric(vertical: 6), child: Icon(Icons.south_rounded, size: 18, color: d.line)),
-      ],
-    ]);
-  }
-}
-
-class _PersonChip extends StatelessWidget {
-  final Map<String, dynamic> p; final Map<String, Map<String, dynamic>> people; final List<Map<String, dynamic>> rels;
-  const _PersonChip({required this.p, required this.people, required this.rels});
-  @override
-  Widget build(BuildContext context) {
-    final d = DC.of(context); final lang = AppScope.of(context).lang!;
-    final col = p['sex'] == 'f' ? d.amethyst : d.sapphire;
-    final hurt = rels.any((r) => Rel.violent.contains(r['t']) && (r['a'] == p['id'] || r['b'] == p['id']));
-    return Material(
-      color: col.withValues(alpha: .1),
-      shape: StadiumBorder(side: BorderSide(color: hurt ? d.ruby : col.withValues(alpha: .5), width: hurt ? 1.6 : 1)),
-      child: InkWell(customBorder: const StadiumBorder(), onTap: () => _personSheet(context, p, people, rels), child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-        child: Row(mainAxisSize: MainAxisSize.min, children: [
-          Icon(p['sex'] == 'f' ? Icons.female_rounded : Icons.male_rounded, size: 15, color: col),
-          const SizedBox(width: 5),
-          Text(_n(p), style: T.label(context, lang: lang, size: 13.5, w: 600)),
-          if (hurt) ...[const SizedBox(width: 4), Icon(Icons.report_rounded, size: 14, color: d.ruby)],
-        ]),
-      )),
-    );
-  }
-}
-
-void _personSheet(BuildContext context, Map<String, dynamic> p, Map<String, Map<String, dynamic>> people, List<Map<String, dynamic>> rels) {
+void personSheet(BuildContext context, Map<String, dynamic> p, Map<String, Map<String, dynamic>> people, List<Map<String, dynamic>> rels) {
   final lang = AppScope.read(context).lang!;
   final kids = people.values.where((x) => x['father'] == p['id'] || x['mother'] == p['id']).toList();
   final mine = rels.where((r) => r['a'] == p['id'] || r['b'] == p['id']).toList();
@@ -223,7 +154,8 @@ class _RelCard extends StatelessWidget {
     return Padding(padding: const EdgeInsets.only(bottom: 10), child: GlassCard(tint: Rel.illicit.contains(t) ? col : null, padding: const EdgeInsets.all(14), child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
       Text('${_n(people[r['a']])}  —  ${_n(people[r['b']])}', style: T.title(context, regional: true, lang: lang, size: 17)),
       const SizedBox(height: 6),
-      Badge2(Rel.label(lang, t), color: col, icon: Rel.violent.contains(t) ? Icons.report_rounded : Rel.illicit.contains(t) ? Icons.warning_amber_rounded : Icons.favorite_border_rounded),
+      Badge2(Rel.label(lang, t), color: col, icon: Rel.violent.contains(t) ? Icons.report_rounded : Rel.illicit.contains(t) ? Icons.warning_amber_rounded : Icons.link_rounded,
+          leading: const {'wife', 'betrothed', 'levirate'}.contains(t) ? TentIcon(size: 15, color: col) : null),
       if (r['note'] != null) ...[const SizedBox(height: 8), Bi(r: r['note']['n'], en: r['note']['en'], style: (x) => T.body(context, regional: x, lang: lang, size: 14))],
       if ((r['refs'] as List?)?.isNotEmpty ?? false) ...[const SizedBox(height: 8), Wrap(spacing: 8, runSpacing: 8, children: [for (final x in List<String>.from(r['refs'])) RefChip(x)])],
     ])));
