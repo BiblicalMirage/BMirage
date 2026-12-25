@@ -11,22 +11,27 @@
  },
  "app-v17/BiblicalMirage-iOS-unsigned.ipa": {
   "downloads": 5,
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-25",
   "published": "2026-12-21"
  },
  "app-v17/BiblicalMirage.apk": {
   "downloads": 64,
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-25",
   "published": "2026-12-21"
  },
  "app-v18/BiblicalMirage.apk": {
   "downloads": 16,
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-25",
   "published": "2026-12-23"
  },
  "app-v19/BiblicalMirage.apk": {
-  "downloads": 66,
-  "last_checked": "2026-12-24",
+  "downloads": 74,
+  "last_checked": "2026-12-25",
   "published": "2026-12-23"
+ },
+ "app-v20/BiblicalMirage.apk": {
+  "downloads": 0,
+  "last_checked": "2026-12-25",
+  "published": "2026-12-25"
  }
 }
