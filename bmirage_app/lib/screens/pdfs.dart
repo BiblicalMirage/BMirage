@@ -13,15 +13,18 @@ import '../widgets/ui.dart';
 /// passages (each in the reader's language, with English, and in English) and the family storybooks. Each button saves the file to Downloads › BiblicalMirage.
 class PdfLibrary extends StatelessWidget {
   const PdfLibrary({super.key});
-  static Future<(List, Map<String, dynamic>, Map<String, dynamic>, List)> _load(String lang) async =>
-      (await Repo.catalog(lang), await Repo.family(lang), await Repo.contra(lang), await Repo.boothulu(lang));
+  static Future<(List, Map<String, dynamic>, Map<String, dynamic>, List, Map<String, dynamic>)> _load(String lang) async =>
+      (await Repo.catalog(lang), await Repo.family(lang), await Repo.contra(lang), await Repo.boothulu(lang), await Repo.pamphlets(lang));
   @override
   Widget build(BuildContext context) {
     final lang = AppScope.of(context).lang!; final d = DC.of(context);
-    return Loader<(List, Map<String, dynamic>, Map<String, dynamic>, List)>(
+    return Loader<(List, Map<String, dynamic>, Map<String, dynamic>, List, Map<String, dynamic>)>(
       future: _load(lang),
       builder: (c, data) {
-        final (cat, fam, contra, explicit) = data;
+        final (cat, fam, contra, explicit, pam) = data;
+        final pams = {for (final p in List<Map<String, dynamic>>.from(pam['PAMPHLETS'] ?? const [])) p['id']: p};
+        final pcats = List<Map<String, dynamic>>.from(pam['PCATS'] ?? const []);
+        final pnt = pam['PNT'] as Map<String, dynamic>?;
         final topics = List<Map<String, dynamic>>.from(contra['topics'] ?? const []);
         final base = Uri.parse(siteBase(lang));
         final books = List<Map<String, dynamic>>.from(fam['chapters'] ?? const []);
@@ -60,6 +63,23 @@ class PdfLibrary extends StatelessWidget {
             section(dir: 'contradictions', id: 'all', title: S.r(lang, 'all'), titleEn: S.english('all'), color: d.gold, lead: '∞'),
             for (final t in topics)
               section(dir: 'contradictions', id: '${t['id']}', title: '${t['title_te']}', titleEn: t['title_en'], color: dataColor(c, t['color']), lead: t['icon']),
+            SectionHead(S.pair(lang, 'pamphlets')),
+            for (final cat in pcats)
+              for (final id in List<String>.from(cat['topics'] ?? const []))
+                if (pams[id] != null) Padding(padding: const EdgeInsets.only(bottom: 12), child: GlassCard(
+                  tint: dataColor(c, pams[id]!['color']), padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
+                  child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                    Bi(r: '${cat['icon'] ?? ''}  ${pams[id]!['title_te']}', en: '${cat['icon'] ?? ''}  ${pams[id]!['title_en']}', maxLines: 2, gap: 2,
+                        style: (reg) => T.title(c, regional: reg, lang: lang, size: 17)),
+                    const SizedBox(height: 10),
+                    PamphletPdfButtons(lang: lang, id: id, title: pick(pams[id]!['title_te'], pams[id]!['title_en'])),
+                  ]))),
+            if (pnt != null) Padding(padding: const EdgeInsets.only(bottom: 12), child: GlassCard(tint: d.gold, padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
+              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Bi(r: '📜  ${pnt['title_te']}', en: '📜  ${pnt['title_en']}', maxLines: 2, gap: 2, style: (reg) => T.title(c, regional: reg, lang: lang, size: 17)),
+                const SizedBox(height: 10),
+                PamphletPdfButtons(lang: lang, id: 'nt_original', title: pick(pnt['title_te'], pnt['title_en'])),
+              ]))),
             SectionHead(S.pair(lang, 'boothulu')),
             section(dir: 'boothulu', id: 'all', title: S.r(lang, 'all'), titleEn: S.english('all'), color: d.amber, lead: '∞'),
             for (var i = 0; i < explicit.length; i++)

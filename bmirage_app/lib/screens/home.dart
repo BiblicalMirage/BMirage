@@ -12,6 +12,9 @@ import 'contra.dart';
 import 'families.dart';
 import 'gospels.dart';
 import 'pamphlets.dart';
+import '../data/law_vs_life.dart';
+import 'prophecies.dart';
+import 'simple_contra.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -45,6 +48,8 @@ class _HomeScreenState extends State<HomeScreen> {
                 Text(S.r(lang, 'checkBible'), style: T.body(c, regional: true, lang: lang, size: 15, color: d.muted)),
                 const SizedBox(height: 22),
                 if (featured.isNotEmpty) _QuestionCard(f: featured[qi], onNext: () => setState(() => _q = math.Random().nextInt(featured.length))),
+                const SizedBox(height: 22),
+                const ShowBanner(),
                 const SizedBox(height: 26),
                 Eyebrow(S.en('explore')),
                 const SizedBox(height: 12),
@@ -165,6 +170,8 @@ class _SectionGrid extends StatelessWidget {
     final items = [
       ('gospels', Icons.auto_stories_rounded, d.amethyst, '11', S.r(lang, 'texts'), () => const GospelList()),
       ('contra', Icons.balance_rounded, d.ruby, '${hub['contra'] ?? 707}', S.r(lang, 'questions'), () => const ContraTopics()),
+      ('simpleContra', Icons.compare_arrows_rounded, d.teal, '${(hub['direct'] as int? ?? 353) + LawVsLife.cases.length}', S.r(lang, 'questions'), () => const SimpleContra()),
+      ('failedProph', Icons.visibility_off_outlined, d.emerald, '${FailedProphecies.count}', S.r(lang, 'prophecies'), () => const FailedProphecies()),
       ('families', Icons.account_tree_rounded, d.emerald, '21', S.r(lang, 'chapters'), () => const FamilyList()),
       ('pamphlets', Icons.description_rounded, d.sapphire, '${hub['pamphlets'] ?? 23}', S.r(lang, 'pamphlets'), () => const PamphletList()),
       ('boothulu', Icons.warning_amber_rounded, d.amber, '${hub['boothulu'] ?? 117}', S.r(lang, 'passages'), () => const BoothuluList()),

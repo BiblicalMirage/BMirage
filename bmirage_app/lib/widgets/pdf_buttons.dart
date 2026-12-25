@@ -32,3 +32,25 @@ class SectionPdfButtons extends StatelessWidget {
     ]);
   }
 }
+
+/// Address of a pamphlet PDF, as the site's pdfPath('pamphlets', …) builds it: Telugu and English at the
+/// site root, the other languages in their folder. kind: 'r' regional, 'en' English.
+String pamphletPdf(String lang, String id, String kind) {
+  if (kind == 'en' || lang == 'te') return '${_root}pamphlets/${id}_${kind == 'en' ? 'en' : 'te'}.pdf';
+  return '$_root$lang/pamphlets/${id}_$lang.pdf';
+}
+
+/// The two download buttons for a pamphlet PDF (reader's language, English).
+class PamphletPdfButtons extends StatelessWidget {
+  final String lang, id, title;
+  const PamphletPdfButtons({super.key, required this.lang, required this.id, required this.title});
+  @override
+  Widget build(BuildContext context) {
+    final name = S.ui == 'en' ? S.englishName[lang]! : S.native[lang]!;
+    void get(String kind) => Downloads.pdf(context, pamphletPdf(lang, id, kind), title: '$title · PDF');
+    return Wrap(spacing: 10, runSpacing: 10, children: [
+      GoldButton(text: 'PDF · $name', icon: Icons.download_rounded, onPressed: () => get('r')),
+      LineButton(text: 'PDF · English', icon: Icons.download_rounded, onPressed: () => get('en')),
+    ]);
+  }
+}

@@ -14,6 +14,9 @@ import 'package:bmirage/screens/pamphlets.dart';
 import 'package:bmirage/screens/search.dart';
 import 'package:bmirage/screens/settings.dart';
 import 'package:bmirage/screens/pdfs.dart';
+import 'package:bmirage/screens/prophecies.dart';
+import 'package:bmirage/screens/prophecy_show.dart';
+import 'package:bmirage/screens/simple_contra.dart';
 import 'package:bmirage/l10n/strings.dart';
 import 'package:bmirage/theme/tokens.dart';
 import 'package:flutter/material.dart';
@@ -55,6 +58,9 @@ Future<Map<String, Widget Function()>> screensFor(WidgetTester t, String lang) a
     'search': () => const SearchScreen(),
     'settings': () => const SettingsScreen(),
     'pdfs': () => const PdfLibrary(),
+    'simple-contra': () => const SimpleContra(),
+    'prophecies': () => const FailedProphecies(),
+    'show': () => const ProphecyShowScreen(autoPlay: false),
   };
 }
 
@@ -90,7 +96,7 @@ void main() {
         await warm(t, lang);
         final screens = await screensFor(t, lang);
         final bad = <String>[];
-        for (final name in ['home', 'contra-detail', 'family-detail', 'settings', 'pamphlet', 'explicit-item', 'contra-topics', 'gospel-reader', 'gospel-section', 'pdfs']) {
+        for (final name in ['home', 'contra-detail', 'family-detail', 'settings', 'pamphlet', 'explicit-item', 'contra-topics', 'gospel-reader', 'gospel-section', 'pdfs', 'simple-contra', 'prophecies', 'show']) {
           await t.pumpWidget(harness(screens[name]!(), stateFor(lang, mode: mode), dark: true));
           await settle(t);
           for (var i = 0; i < 4; i++) {

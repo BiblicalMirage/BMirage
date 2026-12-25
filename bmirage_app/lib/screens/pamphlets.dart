@@ -5,6 +5,7 @@ import '../l10n/strings.dart';
 import '../theme/app_theme.dart';
 import '../theme/tokens.dart';
 import '../widgets/page.dart';
+import '../widgets/pdf_buttons.dart';
 import '../widgets/ui.dart';
 
 class PamphletList extends StatelessWidget {
@@ -74,6 +75,8 @@ class PamphletReader extends StatelessWidget {
       eyebrow: '${S.en('pamphlets')} · ${p['num']}', accent: col, title: p['title_te'], titleEn: p['title_en'], sub: p['subtitle_te'], subEn: p['subtitle_en'],
       slivers: [SliverPadding(padding: const EdgeInsets.symmetric(horizontal: 20), sliver: SliverList.list(children: [
         GlassCard(child: Bi(r: p['intro_te'], en: p['intro_en'], gap: 10, style: (r) => T.body(context, regional: r, lang: lang, size: 15.5))),
+        const SizedBox(height: 12),
+        PamphletPdfButtons(lang: lang, id: '${p['id']}', title: pick(p['title_te'], p['title_en'])),
         if (key != null) ...[
           const SizedBox(height: 14),
           VerseBlock(label: _keyLabel(key),
@@ -117,6 +120,8 @@ class PntReader extends StatelessWidget {
     return DCPage(
       eyebrow: '${pick(pnt['kicker_te'], pnt['kicker_en'])} · ${entries.length}', title: pnt['title_te'], titleEn: pnt['title_en'], sub: pnt['intro_te'], subEn: pnt['intro_en'], accent: d.gold,
       slivers: [SliverPadding(padding: const EdgeInsets.symmetric(horizontal: 20), sliver: SliverList.list(children: [
+        PamphletPdfButtons(lang: lang, id: 'nt_original', title: pick(pnt['title_te'], pnt['title_en'])),
+        const SizedBox(height: 8),
         for (final s in secs.keys) ...[
           SectionHead(pick(secs[s]['te'], secs[s]['en']), color: cols[s]),
           for (final e in entries.where((e) => e['sec'] == s)) Padding(padding: const EdgeInsets.only(bottom: 14), child: GlassCard(tint: cols[s], child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [

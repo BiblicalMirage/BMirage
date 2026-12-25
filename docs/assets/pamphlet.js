@@ -24,7 +24,7 @@ function verses(p){
 function cardHTML(t){return `<div class="card pcard" style="--c:${t.color}">
      <a class="top" href="pamphlet_${t.id}.html"><span class="pn">${t.num?String(t.num).padStart(2,'0'):'NT'}</span><h3>${tx(t,'title')}</h3><div class="ps">${tx(t,'subtitle')}</div></a>
      <div class="pbody"><div class="muted" style="font-size:.85em">${t.points?t.points.length+' '+L().pts:(t.count||'')}</div>
-     <div class="pact"><a class="btn" href="pamphlet_${t.id}.html">${L().read} →</a><a class="btn ghost" href="${pdf(t,'te')}" download>⬇ తెలుగు PDF</a><a class="btn ghost" href="${pdf(t,'en')}" download>⬇ English PDF</a></div></div></div>`}
+     <div class="pact"><a class="btn" href="pamphlet_${t.id}.html">${L().read} →</a>${t.nopdf?`<a class="btn ghost" href="javascript:print()">🖨 Print</a>`:`<a class="btn ghost" href="${pdf(t,'te')}" download>⬇ తెలుగు PDF</a><a class="btn ghost" href="${pdf(t,'en')}" download>⬇ English PDF</a>`}</div></div></div>`}
 let pcat=(location.hash.match(/^#cat-(\w+)/)||[])[1]||store.get('pcat','all');
 function renderIndex(){
   document.title='Pamphlets — Biblical Mirage';
@@ -67,7 +67,7 @@ function renderNT(){
   });
   main.innerHTML=`<section class="pcover" style="--c:${t.color}"><div class="series notranslate" translate="no">${lang==='en'?t.kicker_en:t.kicker_te}</div>
      <h1>${tx(t,'title')}</h1><div class="sub">${tx(t,'intro')}</div></section>
-   <div class="ptools">${lsw()}<span style="flex:1"></span><a class="btn" href="${pdf(t,'te')}" download>⬇ తెలుగు PDF</a><a class="btn" href="${pdf(t,'en')}" download>⬇ English PDF</a></div>
+   <div class="ptools">${lsw()}<span style="flex:1"></span>${t.nopdf?`<a class="btn ghost" href="javascript:print()">🖨 Print</a>`:`<a class="btn" href="${pdf(t,'te')}" download>⬇ తెలుగు PDF</a><a class="btn" href="${pdf(t,'en')}" download>⬇ English PDF</a>`}</div>
    ${body}
    <section class="pthink"><h2>${lang==='en'?esc(t.closing_title_en):lang==='te'?esc(t.closing_title_te):esc(t.closing_title_te+' · '+t.closing_title_en)}</h2>${lang==='both'?`<p lang="te">${esc(t.closing_te)}</p><p>${esc(t.closing_en)}</p>`:`<p>${esc(t['closing_'+lang])}</p>`}</section>
    <div class="pnav"><span></span><a class="card" href="pamphlets.html">☰ ${L().all}</a><span></span></div>`;
@@ -84,7 +84,7 @@ function renderTopic(){
      <blockquote>${lang!=='en'?`<p lang="te">“${esc(t.key.te.v.map(x=>x[1]).join(' '))}” <b>— ${esc(t.key.te.ref)}</b></p>`:''}${lang!=='te'?`<p>“${esc(t.key.en.v.map(x=>x[1]).join(' '))}” <b>— ${esc(t.key.en.ref)}</b></p>`:''}</blockquote>
    </section>
    <div class="ptools">${lsw()}<span style="flex:1"></span>
-     <a class="btn" href="${pdf(t,'te')}" download>⬇ తెలుగు PDF</a><a class="btn" href="${pdf(t,'en')}" download>⬇ English PDF</a><button class="btn ghost" id="say">🔊 ${L().listen}</button></div>
+     ${t.nopdf?`<a class="btn ghost" href="javascript:print()">🖨 Print</a>`:`<a class="btn" href="${pdf(t,'te')}" download>⬇ తెలుగు PDF</a><a class="btn" href="${pdf(t,'en')}" download>⬇ English PDF</a>`}<button class="btn ghost" id="say">🔊 ${L().listen}</button></div>
    <div class="card pintro">${tx(t,'intro')}</div>
    ${t.points.map((p,k)=>`<article class="card ppt" id="p${k+1}">
      <div class="ph"><span class="pnum">${k+1}</span><h2>${tx(p,'head')}</h2><button class="ibtn" data-copy="p${k+1}" title="${L().copy}">🔗</button></div>

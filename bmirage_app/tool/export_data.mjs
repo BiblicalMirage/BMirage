@@ -66,7 +66,9 @@ for (const [lang, dir] of Object.entries(LANGS)) {
   let total = 0;
   const w = load(['hub.js', 'catalog.js', 'contra.js', 'pamphlets.js', 'boothulu.js', 'family.js', 'sindex.js']
     .map(f => path.join(d, f)));
-  total += write(lang, 'hub', w.HUB || {});
+  // direct contradictions (two passages that cannot both be true) for the home card
+  const direct = ((w.CONTRA || {}).items || []).filter(i => i.k === 'contradiction' && (i.sides || []).length === 2).length;
+  total += write(lang, 'hub', { ...(w.HUB || {}), direct });
   const gtr = readJson(path.join(I18N, `gospels_${lang}.json`)) || {};
   for (const e of w.CATALOG || []) {
     const t = gtr[e.slug]; if (!t) continue;
