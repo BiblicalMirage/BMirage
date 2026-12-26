@@ -266,6 +266,13 @@
     <xhtml:link rel="alternate" hreflang="ta" href="https://biblicalmirage.github.io/BMirage/ta/pamphlet_short_contradictions.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://biblicalmirage.github.io/BMirage/pamphlet_short_contradictions.html"/>
     <priority>0.7</priority></url>
+  <url><loc>https://biblicalmirage.github.io/BMirage/pamphlet_short_law.html</loc>
+    <xhtml:link rel="alternate" hreflang="te" href="https://biblicalmirage.github.io/BMirage/pamphlet_short_law.html"/>
+    <xhtml:link rel="alternate" hreflang="kn" href="https://biblicalmirage.github.io/BMirage/kn/pamphlet_short_law.html"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://biblicalmirage.github.io/BMirage/hi/pamphlet_short_law.html"/>
+    <xhtml:link rel="alternate" hreflang="ta" href="https://biblicalmirage.github.io/BMirage/ta/pamphlet_short_law.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://biblicalmirage.github.io/BMirage/pamphlet_short_law.html"/>
+    <priority>0.7</priority></url>
   <url><loc>https://biblicalmirage.github.io/BMirage/pamphlet_short_relations.html</loc>
     <xhtml:link rel="alternate" hreflang="te" href="https://biblicalmirage.github.io/BMirage/pamphlet_short_relations.html"/>
     <xhtml:link rel="alternate" hreflang="kn" href="https://biblicalmirage.github.io/BMirage/kn/pamphlet_short_relations.html"/>
@@ -601,6 +608,13 @@
     <xhtml:link rel="alternate" hreflang="hi" href="https://biblicalmirage.github.io/BMirage/hi/pamphlet_short_contradictions.html"/>
     <xhtml:link rel="alternate" hreflang="ta" href="https://biblicalmirage.github.io/BMirage/ta/pamphlet_short_contradictions.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://biblicalmirage.github.io/BMirage/pamphlet_short_contradictions.html"/>
+    <priority>0.7</priority></url>
+  <url><loc>https://biblicalmirage.github.io/BMirage/kn/pamphlet_short_law.html</loc>
+    <xhtml:link rel="alternate" hreflang="te" href="https://biblicalmirage.github.io/BMirage/pamphlet_short_law.html"/>
+    <xhtml:link rel="alternate" hreflang="kn" href="https://biblicalmirage.github.io/BMirage/kn/pamphlet_short_law.html"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://biblicalmirage.github.io/BMirage/hi/pamphlet_short_law.html"/>
+    <xhtml:link rel="alternate" hreflang="ta" href="https://biblicalmirage.github.io/BMirage/ta/pamphlet_short_law.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://biblicalmirage.github.io/BMirage/pamphlet_short_law.html"/>
     <priority>0.7</priority></url>
   <url><loc>https://biblicalmirage.github.io/BMirage/kn/pamphlet_short_relations.html</loc>
     <xhtml:link rel="alternate" hreflang="te" href="https://biblicalmirage.github.io/BMirage/pamphlet_short_relations.html"/>
@@ -938,6 +952,13 @@
     <xhtml:link rel="alternate" hreflang="ta" href="https://biblicalmirage.github.io/BMirage/ta/pamphlet_short_contradictions.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://biblicalmirage.github.io/BMirage/pamphlet_short_contradictions.html"/>
     <priority>0.7</priority></url>
+  <url><loc>https://biblicalmirage.github.io/BMirage/hi/pamphlet_short_law.html</loc>
+    <xhtml:link rel="alternate" hreflang="te" href="https://biblicalmirage.github.io/BMirage/pamphlet_short_law.html"/>
+    <xhtml:link rel="alternate" hreflang="kn" href="https://biblicalmirage.github.io/BMirage/kn/pamphlet_short_law.html"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://biblicalmirage.github.io/BMirage/hi/pamphlet_short_law.html"/>
+    <xhtml:link rel="alternate" hreflang="ta" href="https://biblicalmirage.github.io/BMirage/ta/pamphlet_short_law.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://biblicalmirage.github.io/BMirage/pamphlet_short_law.html"/>
+    <priority>0.7</priority></url>
   <url><loc>https://biblicalmirage.github.io/BMirage/hi/pamphlet_short_relations.html</loc>
     <xhtml:link rel="alternate" hreflang="te" href="https://biblicalmirage.github.io/BMirage/pamphlet_short_relations.html"/>
     <xhtml:link rel="alternate" hreflang="kn" href="https://biblicalmirage.github.io/BMirage/kn/pamphlet_short_relations.html"/>
@@ -1274,6 +1295,13 @@
     <xhtml:link rel="alternate" hreflang="ta" href="https://biblicalmirage.github.io/BMirage/ta/pamphlet_short_contradictions.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://biblicalmirage.github.io/BMirage/pamphlet_short_contradictions.html"/>
     <priority>0.7</priority></url>
+  <url><loc>https://biblicalmirage.github.io/BMirage/ta/pamphlet_short_law.html</loc>
+    <xhtml:link rel="alternate" hreflang="te" href="https://biblicalmirage.github.io/BMirage/pamphlet_short_law.html"/>
+    <xhtml:link rel="alternate" hreflang="kn" href="https://biblicalmirage.github.io/BMirage/kn/pamphlet_short_law.html"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://biblicalmirage.github.io/BMirage/hi/pamphlet_short_law.html"/>
+    <xhtml:link rel="alternate" hreflang="ta" href="https://biblicalmirage.github.io/BMirage/ta/pamphlet_short_law.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://biblicalmirage.github.io/BMirage/pamphlet_short_law.html"/>
+    <priority>0.7</priority></url>
   <url><loc>https://biblicalmirage.github.io/BMirage/ta/pamphlet_short_relations.html</loc>
     <xhtml:link rel="alternate" hreflang="te" href="https://biblicalmirage.github.io/BMirage/pamphlet_short_relations.html"/>
     <xhtml:link rel="alternate" hreflang="kn" href="https://biblicalmirage.github.io/BMirage/kn/pamphlet_short_relations.html"/>
@@ -1344,8 +1372,4 @@
     <xhtml:link rel="alternate" hreflang="ta" href="https://biblicalmirage.github.io/BMirage/ta/thomas.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://biblicalmirage.github.io/BMirage/thomas.html"/>
     <priority>0.7</priority></url>
-<url><loc>https://biblicalmirage.github.io/BMirage/pamphlet_short_law.html</loc></url>
-<url><loc>https://biblicalmirage.github.io/BMirage/kn/pamphlet_short_law.html</loc></url>
-<url><loc>https://biblicalmirage.github.io/BMirage/hi/pamphlet_short_law.html</loc></url>
-<url><loc>https://biblicalmirage.github.io/BMirage/ta/pamphlet_short_law.html</loc></url>
 </urlset>
