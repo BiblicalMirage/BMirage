@@ -89,7 +89,7 @@ function renderTopic(){
    ${t.points.map((p,k)=>`<article class="card ppt" id="p${k+1}">
      <div class="ph"><span class="pnum">${k+1}</span><h2>${tx(p,'head')}</h2><button class="ibtn" data-copy="p${k+1}" title="${L().copy}">🔗</button></div>
      ${verses(p)}
-     <div class="pq"><b>❓ ${lang==='both'?'கேள்வி · Question':L().q}</b>${lang==='both'?`<p lang="te">${esc(p.q_te)}</p><p>${esc(p.q_en)}</p>`:`<p>${esc(p['q_'+lang])}</p>`}</div>
+     <div class="pq"><b>${p.qlbl_en?'⚠ '+esc(lang==='en'?p.qlbl_en:lang==='te'?p.qlbl_te:p.qlbl_te+' · '+p.qlbl_en):'❓ '+(lang==='both'?'கேள்வி · Question':L().q)}</b>${lang==='both'?`<p lang="te">${esc(p.q_te)}</p><p>${esc(p.q_en)}</p>`:`<p>${esc(p['q_'+lang])}</p>`}</div>
    </article>`).join('')}
    <section class="pthink"><h2>${lang==='both'?'சிந்தியுங்கள்! · Think about it!':L().think}</h2>${lang==='both'?`<p lang="te">${esc(t.think_te)}</p><p>${esc(t.think_en)}</p>`:`<p>${esc(t['think_'+lang])}</p>`}</section>
    <div class="pnav">${prev?`<a class="card" href="pamphlet_${prev.id}.html">← ${esc(prev['title_'+(lang==='en'?'en':'te')])}</a>`:'<span></span>'}<a class="card" href="pamphlets.html">☰ ${L().all}</a>${next?`<a class="card" href="pamphlet_${next.id}.html">${esc(next['title_'+(lang==='en'?'en':'te')])} →</a>`:'<span></span>'}</div>

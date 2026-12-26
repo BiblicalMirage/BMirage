@@ -129,7 +129,7 @@ void main() {
         await warm(t, lang);
         final data = (await t.runAsync(() => Repo.pamphlets(lang)))!;
         final ps = [for (final p in List<Map<String, dynamic>>.from(data['PAMPHLETS'])) if (p['category'] == 'short') p];
-        expect(ps.map((p) => p['id']).toSet(), {'short_contradictions', 'short_relations'});
+        expect(ps.map((p) => p['id']).toSet(), {'short_contradictions', 'short_law', 'short_relations'});
         expect((data['PCATS'] as List).first['id'], 'short');
         final problems = <String>[];
         for (final p in ps) {
