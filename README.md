@@ -1,10 +1,10 @@
 # Biblical Mirage app downloads
 
-Last checked: 2026-12-25 (UTC). Counts every download of the release files, including
+Last checked: 2026-12-26 (UTC). Counts every download of the release files, including
 updates installed from inside the app, so it is downloads, not unique people.
 GitHub gives only totals: no names, places or devices.
 
-**All time: 168 Android (APK) · 5 iPhone (.ipa)**
+**All time: 190 Android (APK) · 5 iPhone (.ipa)**
 
 ## Per release
 
@@ -16,12 +16,14 @@ GitHub gives only totals: no names, places or devices.
 | app-v17 | 2026-12-21 | BiblicalMirage.apk | 64 |
 | app-v16 | 2026-12-21 | BiblicalMirage.apk | 2 |
 | app-v15 | 2026-12-21 | BiblicalMirage.apk | 2 |
-| app-v20 | 2026-12-25 | BiblicalMirage.apk | 10 |
+| app-v21 | 2026-12-26 | BiblicalMirage.apk | 0 |
+| app-v20 | 2026-12-25 | BiblicalMirage.apk | 32 |
 
 ## Downloads per day (all files)
 
 | Day | New downloads | Running total |
 |---|---|---|
+| 2026-12-26 | 22 | 195 |
 | 2026-12-25 | 18 | 173 |
 | 2026-12-24 | 32 | 155 |
 | 2026-12-23 | 66 | 123 |
