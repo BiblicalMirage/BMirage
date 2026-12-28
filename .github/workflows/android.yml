@@ -7,7 +7,9 @@ name: Android app
 on:
   push:
     branches: [main]
-    paths: ['docs/**/data/**', 'bmirage_app/**', '.github/workflows/android.yml']
+    # Only app changes publish a new release (and so the in-app update prompt).
+    # Website-only pushes never do; new site content reaches the app with its next change.
+    paths: ['bmirage_app/**', '.github/workflows/android.yml']
   workflow_dispatch:
 
 permissions:
