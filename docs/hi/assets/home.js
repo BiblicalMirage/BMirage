@@ -12,6 +12,7 @@ function hubTiles(){
   return [
    t('#library','h-gos','📚','गुप्त सुसमाचार','Hidden Gospels',C.length,'ग्रंथ','texts','',`${tot('verses').toLocaleString()} verses left out of the Bible — Thomas, Judas, Mary, Philip and more.`),
    t('contradictions.html','h-con','⚔','बाइबिल के विरोधाभास','Bible Contradictions',H.contra||'—','प्रश्न','questions','',`${H.contra_topics||24} topics: A vs B verses, old & new translations, the 1881 page, a logical question. 🎤 voice search.`),
+   t('direct.html','h-dir','⚡',({te:'నేరుగా వైరుధ్యాలు',kn:'ನೇರ ವಿರೋಧಾಭಾಸಗಳು',hi:'सीधे विरोधाभास',ta:'நேரடி முரண்பாடுகள்'})[RL]||'నేరుగా వైరుధ్యాలు','Direct Contradictions',387,({te:'వైరుధ్యాలు',kn:'ವಿರೋಧಾಭಾಸಗಳು',hi:'विरोधाभास',ta:'முரண்பாடுகள்'})[RL]||'వైరుధ్యాలు','contradictions','','34 commands the Bible itself breaks + 353 verse-vs-verse contradictions, every verse in full, explained in detail, with print-ready A4 pamphlets.'),
    t('pamphlets.html','h-pam','📄','पर्चे','Pamphlets',H.pamphlets||'—','पर्चे','pamphlets','','Short Bible-question leaflets to read online or download as PDF in Hindi, English or both.'),
    t('boothulu.html','h-boo','🔞','बाइबिल की अश्लीलताएँ','Bible Ashleelta',H.boothulu||117,'भाग','passages','','Explicit passages from the old Hindi Bible (1851 / 1879) with the original printed pages and the modern text.'),
    t('guide.html','h-gui','❓','कैसे इस्तेमाल करें','How to use',7,'चरण','steps','','New here? A two-minute guide to language, fonts, search, sharing and checking verses.')

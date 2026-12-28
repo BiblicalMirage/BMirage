@@ -12,6 +12,7 @@ function hubTiles(){
   return [
    t('#library','h-gos','📚','இரகசிய நற்செய்திகள்','Hidden Gospels',C.length,'நூல்கள்','texts','',`${tot('verses').toLocaleString()} verses left out of the Bible — Thomas, Judas, Mary, Philip and more.`),
    t('contradictions.html','h-con','⚔','பைபிள் முரண்பாடுகள்','Bible Contradictions',H.contra||'—','கேள்விகள்','questions','',`${H.contra_topics||24} topics: A vs B verses, old & new translations, the 1881 page, a logical question. 🎤 voice search.`),
+   t('direct.html','h-dir','⚡',({te:'నేరుగా వైరుధ్యాలు',kn:'ನೇರ ವಿರೋಧಾಭಾಸಗಳು',hi:'सीधे विरोधाभास',ta:'நேரடி முரண்பாடுகள்'})[RL]||'నేరుగా వైరుధ్యాలు','Direct Contradictions',387,({te:'వైరుధ్యాలు',kn:'ವಿರೋಧಾಭಾಸಗಳು',hi:'विरोधाभास',ta:'முரண்பாடுகள்'})[RL]||'వైరుధ్యాలు','contradictions','','34 commands the Bible itself breaks + 353 verse-vs-verse contradictions, every verse in full, explained in detail, with print-ready A4 pamphlets.'),
    t('pamphlets.html','h-pam','📄','துண்டுப் பிரசுரங்கள்','Pamphlets',H.pamphlets||'—','துண்டுப் பிரசுரங்கள்','pamphlets','','Short Bible-question leaflets to read online or download as PDF in Tamil, English or both.'),
    t('boothulu.html','h-boo','🔞','பைபிள் ஆபாசங்கள்','Bible Aabaasam',H.boothulu||117,'பகுதிகள்','passages','','Explicit passages from the old Tamil Bible (1914) with the original printed pages and the modern text.'),
    t('guide.html','h-gui','❓','எப்படிப் பயன்படுத்துவது','How to use',7,'படிகள்','steps','','New here? A two-minute guide to language, fonts, search, sharing and checking verses.')

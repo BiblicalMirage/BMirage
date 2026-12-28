@@ -63,6 +63,13 @@
     <xhtml:link rel="alternate" hreflang="ta" href="https://biblicalmirage.github.io/BMirage/ta/contradictions.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://biblicalmirage.github.io/BMirage/contradictions.html"/>
     <priority>0.7</priority></url>
+  <url><loc>https://biblicalmirage.github.io/BMirage/direct.html</loc>
+    <xhtml:link rel="alternate" hreflang="te" href="https://biblicalmirage.github.io/BMirage/direct.html"/>
+    <xhtml:link rel="alternate" hreflang="kn" href="https://biblicalmirage.github.io/BMirage/kn/direct.html"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://biblicalmirage.github.io/BMirage/hi/direct.html"/>
+    <xhtml:link rel="alternate" hreflang="ta" href="https://biblicalmirage.github.io/BMirage/ta/direct.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://biblicalmirage.github.io/BMirage/direct.html"/>
+    <priority>0.7</priority></url>
   <url><loc>https://biblicalmirage.github.io/BMirage/family.html</loc>
     <xhtml:link rel="alternate" hreflang="te" href="https://biblicalmirage.github.io/BMirage/family.html"/>
     <xhtml:link rel="alternate" hreflang="kn" href="https://biblicalmirage.github.io/BMirage/kn/family.html"/>
@@ -405,6 +412,13 @@
     <xhtml:link rel="alternate" hreflang="hi" href="https://biblicalmirage.github.io/BMirage/hi/contradictions.html"/>
     <xhtml:link rel="alternate" hreflang="ta" href="https://biblicalmirage.github.io/BMirage/ta/contradictions.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://biblicalmirage.github.io/BMirage/contradictions.html"/>
+    <priority>0.7</priority></url>
+  <url><loc>https://biblicalmirage.github.io/BMirage/kn/direct.html</loc>
+    <xhtml:link rel="alternate" hreflang="te" href="https://biblicalmirage.github.io/BMirage/direct.html"/>
+    <xhtml:link rel="alternate" hreflang="kn" href="https://biblicalmirage.github.io/BMirage/kn/direct.html"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://biblicalmirage.github.io/BMirage/hi/direct.html"/>
+    <xhtml:link rel="alternate" hreflang="ta" href="https://biblicalmirage.github.io/BMirage/ta/direct.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://biblicalmirage.github.io/BMirage/direct.html"/>
     <priority>0.7</priority></url>
   <url><loc>https://biblicalmirage.github.io/BMirage/kn/family.html</loc>
     <xhtml:link rel="alternate" hreflang="te" href="https://biblicalmirage.github.io/BMirage/family.html"/>
@@ -749,6 +763,13 @@
     <xhtml:link rel="alternate" hreflang="ta" href="https://biblicalmirage.github.io/BMirage/ta/contradictions.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://biblicalmirage.github.io/BMirage/contradictions.html"/>
     <priority>0.7</priority></url>
+  <url><loc>https://biblicalmirage.github.io/BMirage/hi/direct.html</loc>
+    <xhtml:link rel="alternate" hreflang="te" href="https://biblicalmirage.github.io/BMirage/direct.html"/>
+    <xhtml:link rel="alternate" hreflang="kn" href="https://biblicalmirage.github.io/BMirage/kn/direct.html"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://biblicalmirage.github.io/BMirage/hi/direct.html"/>
+    <xhtml:link rel="alternate" hreflang="ta" href="https://biblicalmirage.github.io/BMirage/ta/direct.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://biblicalmirage.github.io/BMirage/direct.html"/>
+    <priority>0.7</priority></url>
   <url><loc>https://biblicalmirage.github.io/BMirage/hi/family.html</loc>
     <xhtml:link rel="alternate" hreflang="te" href="https://biblicalmirage.github.io/BMirage/family.html"/>
     <xhtml:link rel="alternate" hreflang="kn" href="https://biblicalmirage.github.io/BMirage/kn/family.html"/>
@@ -1091,6 +1112,13 @@
     <xhtml:link rel="alternate" hreflang="hi" href="https://biblicalmirage.github.io/BMirage/hi/contradictions.html"/>
     <xhtml:link rel="alternate" hreflang="ta" href="https://biblicalmirage.github.io/BMirage/ta/contradictions.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://biblicalmirage.github.io/BMirage/contradictions.html"/>
+    <priority>0.7</priority></url>
+  <url><loc>https://biblicalmirage.github.io/BMirage/ta/direct.html</loc>
+    <xhtml:link rel="alternate" hreflang="te" href="https://biblicalmirage.github.io/BMirage/direct.html"/>
+    <xhtml:link rel="alternate" hreflang="kn" href="https://biblicalmirage.github.io/BMirage/kn/direct.html"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://biblicalmirage.github.io/BMirage/hi/direct.html"/>
+    <xhtml:link rel="alternate" hreflang="ta" href="https://biblicalmirage.github.io/BMirage/ta/direct.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://biblicalmirage.github.io/BMirage/direct.html"/>
     <priority>0.7</priority></url>
   <url><loc>https://biblicalmirage.github.io/BMirage/ta/family.html</loc>
     <xhtml:link rel="alternate" hreflang="te" href="https://biblicalmirage.github.io/BMirage/family.html"/>

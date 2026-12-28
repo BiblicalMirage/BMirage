@@ -457,6 +457,7 @@ p.en2{color:var(--muted)}
 .hub:hover .go{transform:translateX(4px);opacity:1}
 .h-gos{--g:linear-gradient(140deg,#7a3d8f,#4b2160)}
 .h-con{--g:linear-gradient(140deg,#b42318,#6e1410)}
+.h-dir{--g:linear-gradient(140deg,#c2410c,#7c2d12)}
 .h-pam{--g:linear-gradient(140deg,#1d6b8a,#0f3d5a)}
 .h-boo{--g:linear-gradient(140deg,#5a1414,#2b0a0a)}
 .h-gui{--g:linear-gradient(140deg,#8a5a14,#5a3a0a)}
