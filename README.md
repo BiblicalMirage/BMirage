@@ -16,6 +16,7 @@ GitHub gives only totals: no names, places or devices.
 | app-v17 | 2026-12-21 | BiblicalMirage.apk | 64 |
 | app-v16 | 2026-12-21 | BiblicalMirage.apk | 2 |
 | app-v15 | 2026-12-21 | BiblicalMirage.apk | 2 |
+| app-v22 | 2026-12-28 | BiblicalMirage.apk | 0 |
 | app-v21 | 2026-12-26 | BiblicalMirage.apk | 39 |
 | app-v20 | 2026-12-25 | BiblicalMirage.apk | 33 |
 
