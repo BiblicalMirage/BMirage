@@ -40,6 +40,7 @@ dependencies:
   workmanager: ^0.10.10
   flutter_local_notifications: ^23.2.0
   ota_update: ^7.1.0
+  lottie: ^3.8.2
 
 dev_dependencies:
   flutter_test:
@@ -64,6 +65,7 @@ flutter:
     - assets/data/kn/
     - assets/data/hi/
     - assets/data/ta/
+    - assets/narration/
   fonts:
     - family: Cormorant
       fonts: [{asset: assets/fonts/CormorantGaramond.ttf}]

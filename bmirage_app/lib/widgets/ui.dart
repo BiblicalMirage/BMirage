@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
+import 'share.dart';
 import '../data/app_state.dart';
 import '../data/repo.dart';
 import '../l10n/strings.dart';
@@ -227,6 +228,7 @@ void showRefSheet(BuildContext context, String ref) {
       const SizedBox(height: 16),
       if (reg != null) _LinkTile(icon: Icons.translate_rounded, title: 'Sajeeva Vahini', sub: S.native[lang]!, onTap: () => openUrl(reg)),
       _LinkTile(icon: Icons.public_rounded, title: 'Bible Gateway', sub: 'English · KJV', onTap: () => openUrl(BibleLinks.gateway(ref))),
+      ShareRow(text: () => '$ref\n${reg == null ? '' : '$reg\n'}${BibleLinks.gateway(ref)}'),
     ]),
   )));
 }

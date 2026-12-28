@@ -17,6 +17,7 @@ import 'package:bmirage/screens/pdfs.dart';
 import 'package:bmirage/screens/prophecies.dart';
 import 'package:bmirage/screens/prophecy_show.dart';
 import 'package:bmirage/screens/simple_contra.dart';
+import 'package:bmirage/screens/videos.dart';
 import 'package:bmirage/l10n/strings.dart';
 import 'package:bmirage/theme/tokens.dart';
 import 'package:flutter/material.dart';
@@ -57,6 +58,7 @@ Future<Map<String, Widget Function()>> screensFor(WidgetTester t, String lang) a
     'storybook': () => StoryBook(book: Map<String, dynamic>.from(chs[0]['book']), emoji: '🌳'),
     'search': () => const SearchScreen(),
     'settings': () => const SettingsScreen(),
+    'videos': () => const VideosScreen(),
     'pdfs': () => const PdfLibrary(),
     'simple-contra': () => const SimpleContra(),
     'prophecies': () => const FailedProphecies(),
@@ -73,7 +75,7 @@ void main() {
       for (final w in S.nav[lang]!) {
         final tp = TextPainter(textDirection: TextDirection.ltr, textScaler: const TextScaler.linear(1.3),
             text: TextSpan(text: w, style: TextStyle(fontFamily: Fonts.ui, fontFamilyFallback: Fonts.sansFallback(lang), fontSize: 11.5, fontWeight: FontWeight.w700)))..layout();
-        if (tp.width > 340 / 5 - 6) fails.add('$lang "$w" ${tp.width.toStringAsFixed(1)}pt');
+        if (tp.width > 340 / S.nav[lang]!.length - 6) fails.add('$lang "$w" ${tp.width.toStringAsFixed(1)}pt');
       }
     }
     expect(fails, isEmpty);

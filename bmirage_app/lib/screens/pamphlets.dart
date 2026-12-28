@@ -6,6 +6,7 @@ import '../theme/app_theme.dart';
 import '../theme/tokens.dart';
 import '../widgets/page.dart';
 import '../widgets/pdf_buttons.dart';
+import '../widgets/share.dart';
 import '../widgets/ui.dart';
 
 class PamphletList extends StatelessWidget {
@@ -96,6 +97,13 @@ class PamphletReader extends StatelessWidget {
           const SizedBox(height: 10),
           Wrap(spacing: 8, runSpacing: 8, children: [for (final r in List<String>.from(pts[i]['refs'] ?? const [])) RefChip(r)]),
           VerseGroups(verses: pts[i]['verses'] == null ? null : Map<String, dynamic>.from(pts[i]['verses'])),
+          const SizedBox(height: 6),
+          ShareRow(color: col, subject: pick(pts[i]['head_te'], pts[i]['head_en']), text: () => [
+            '${i + 1}. ${pick(pts[i]['head_te'], pts[i]['head_en'])}', '',
+            pick(pts[i]['q_te'], pts[i]['q_en']), '',
+            List<String>.from(pts[i]['refs'] ?? const []).join(' · '), '',
+            '${pick(p['title_te'], p['title_en'])} — ${siteLink(lang)}pamphlet_${p['id']}.html',
+          ].join('\n')),
         ]))),
         if ('${p['think_te']}${p['think_en']}'.trim().isNotEmpty) GlassCard(tint: d.gold, child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Icon(Icons.lightbulb_outline_rounded, color: d.gold), const SizedBox(width: 12),

@@ -15,6 +15,7 @@ import 'pamphlets.dart';
 import '../data/law_vs_life.dart';
 import 'prophecies.dart';
 import 'simple_contra.dart';
+import 'videos.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -168,6 +169,7 @@ class _SectionGrid extends StatelessWidget {
   Widget build(BuildContext context) {
     final lang = AppScope.of(context).lang!; final d = DC.of(context);
     final items = [
+      ('videos', Icons.smart_display_rounded, d.gold, '${hub['contra_topics'] ?? (hub['topics'] as List?)?.length ?? 24}', S.r(lang, 'topics'), () => const VideosScreen()),
       ('gospels', Icons.auto_stories_rounded, d.amethyst, '11', S.r(lang, 'texts'), () => const GospelList()),
       ('contra', Icons.balance_rounded, d.ruby, '${hub['contra'] ?? 707}', S.r(lang, 'questions'), () => const ContraTopics()),
       ('simpleContra', Icons.compare_arrows_rounded, d.teal, '${(hub['direct'] as int? ?? 353) + LawVsLife.cases.length}', S.r(lang, 'questions'), () => const SimpleContra()),
@@ -181,7 +183,7 @@ class _SectionGrid extends StatelessWidget {
       final w = (box.maxWidth - 12 * (cols - 1)) / cols;
       return Wrap(spacing: 12, runSpacing: 12, children: [
         for (final it in items)
-          SizedBox(width: it.$1 == 'boothulu' && cols == 2 ? box.maxWidth : w, child: GlassCard(
+          SizedBox(width: (it.$1 == 'boothulu' || it.$1 == 'videos') && cols == 2 ? box.maxWidth : w, child: GlassCard(
             tint: it.$3, padding: const EdgeInsets.fromLTRB(16, 16, 16, 14),
             onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => it.$6())),
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [

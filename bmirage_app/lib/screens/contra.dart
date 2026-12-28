@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import '../data/app_state.dart';
 import '../data/repo.dart';
 import '../l10n/strings.dart';
@@ -7,8 +6,10 @@ import '../theme/app_theme.dart';
 import '../theme/tokens.dart';
 import '../widgets/page.dart';
 import '../widgets/pdf_buttons.dart';
+import '../widgets/share.dart';
 import '../widgets/ui.dart';
 import 'search.dart';
+import 'simple_contra.dart' show cardText, quoteText;
 
 /// Kinds of question, with words in each language.
 class Kinds {
@@ -188,11 +189,10 @@ class _Detail extends StatelessWidget {
       eyebrow: topic == null ? null : pick(topic['title_te'], topic['title_en']), accent: kc,
       title: it['title_te'], titleEn: it['title_en'],
       actions: [
-        IconButton(tooltip: S.en('share'), icon: Icon(Icons.copy_rounded, color: d.muted), onPressed: () {
-          final refs = sides.expand((s) => List<String>.from(s['refs'])).join(', ');
-          Clipboard.setData(ClipboardData(text: '${it['title_te']}\n${it['q_te']}\n$refs\n— Biblical Mirage'));
-          ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('✓')));
-        }),
+        IconButton(tooltip: S.r(lang, 'copy'), icon: Icon(Icons.copy_rounded, color: d.muted),
+            onPressed: () => copyText(context, cardText(it, false, verses, lang))),
+        IconButton(tooltip: S.r(lang, 'share'), icon: Icon(Icons.share_rounded, color: d.muted),
+            onPressed: () => shareText(context, cardText(it, false, verses, lang), subject: pick(it['title_te'], it['title_en']))),
         IconButton(tooltip: 'Bookmark', onPressed: () => st.toggleMark(id),
             icon: Icon(marked ? Icons.bookmark_rounded : Icons.bookmark_border_rounded, color: marked ? d.gold : d.muted)),
       ],
@@ -219,6 +219,8 @@ class _Detail extends StatelessWidget {
           const SizedBox(height: 14),
           Bi(r: it['tr_te'], en: it['tr_en'], style: (r) => T.body(context, regional: r, lang: lang, size: 13.5, color: d.muted)),
         ],
+        const SizedBox(height: 14),
+        ShareRow(text: () => cardText(it, false, verses, lang), subject: pick(it['title_te'], it['title_en'])),
         const SizedBox(height: 18),
         Text(S.r(lang, 'checkBible'), style: T.body(context, regional: true, lang: lang, size: 13.5, color: d.muted)),
       ]))],
@@ -263,6 +265,7 @@ class _SideCard extends StatelessWidget {
         if (verses[r] != null) ...[
           const SizedBox(height: 12),
           VerseBlock(label: r, r: '${verses[r]['te'] ?? ''}'.trim().isNotEmpty ? verses[r]['te'] : verses[r]['m'], en: verses[r]['en']),
+          Align(alignment: Alignment.centerRight, child: ShareIcons(text: () => quoteText(r, lang, verses))),
         ],
     ]));
   }

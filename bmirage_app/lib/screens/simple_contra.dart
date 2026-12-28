@@ -8,9 +8,12 @@ import '../l10n/strings.dart';
 import '../theme/app_theme.dart';
 import '../theme/tokens.dart';
 import '../widgets/page.dart';
+import '../widgets/share.dart';
+import '../widgets/story.dart';
 import '../widgets/ui.dart';
 import 'contra.dart';
 import 'pamphlets.dart';
+import 'topic_show.dart';
 
 /// The direct contradictions (two passages that cannot both be true), one card at a time:
 /// passage A against passage B, swipe for the next. Uses the contradictions data.
@@ -206,6 +209,10 @@ class _Card extends StatelessWidget {
               Icon(Icons.bolt_rounded, color: d.amber, size: 20), const SizedBox(width: 6),
               Expanded(child: Text(S.pair(lang, law ? 'lawBroken' : 'bothCant'), style: T.label(c, lang: lang, size: 14, color: d.amber, w: 700))),
             ]),
+            const SizedBox(height: 8),
+            if (!law && hasStory(it['id'] as String?)) Padding(padding: const EdgeInsets.only(bottom: 10), child: GoldButton(text: S.r(lang, 'watch'), icon: Icons.smart_display_rounded,
+                onPressed: () => push(c, TopicShowScreen(topicId: it['t'] as String, startId: it['id'] as String, autoPlay: true)))),
+            ShareRow(text: () => cardText(it, law, verses, lang), subject: pick(it['title_te'], it['title_en'])),
             if (!law) Align(alignment: Alignment.centerRight, child: TextButton.icon(onPressed: () => push(c, ContraDetail(item: it)),
                 icon: Icon(Icons.menu_book_rounded, size: 16, color: d.gold),
                 label: Text(S.r(lang, 'readVerses'), style: T.label(c, lang: lang, size: 13.5, color: d.gold, w: 650)))),
@@ -279,32 +286,66 @@ String refLabel(String ref, String lang) {
   return i < 0 ? ref : '${names[i]} ${m.group(2)}';
 }
 
+/// "Genesis 20:2" in the reading language, with the English reference beside it.
+String refLine(String ref, String lang) => S.ui == 'en' ? ref : '${refLabel(ref, lang)}  ·  $ref';
+
+/// The text of one verse in the reading language (English text in English mode), without quotes.
+String verseText(String ref, String lang, Map<String, dynamic> verses) {
+  final law = LawVerses.text[ref];
+  final v = verses[ref] as Map<String, dynamic>?;
+  String txt;
+  if (S.ui == 'en') {
+    txt = law?['en'] ?? '${v?['en'] ?? ''}';
+  } else {
+    final reg = '${v?['te'] ?? ''}'.trim().isNotEmpty ? '${v!['te']}' : '${v?['m'] ?? ''}';
+    txt = law?[lang] ?? reg;
+    if (txt.trim().isEmpty) txt = law?['en'] ?? '${v?['en'] ?? ''}';
+  }
+  txt = txt.trim();
+  if (!ref.contains('-') && !ref.contains(',')) txt = txt.replaceFirst(RegExp(r'^\d+\s+'), '');
+  return txt.replaceAll(RegExp(r'^[“"]+|[”"]+$'), '').trim();
+}
+
+/// One verse for copying / sharing: "“…”\n— Reference".
+String quoteText(String ref, String lang, Map<String, dynamic> verses) {
+  final t = verseText(ref, lang, verses);
+  return '${t.isEmpty ? '' : '“$t”\n'}— ${refLine(ref, lang)}\n${siteLink(lang)}';
+}
+
+/// A whole contradiction card as plain text: title, both sides with their verses, the verdict, the web link.
+String cardText(Map<String, dynamic> it, bool law, Map<String, dynamic> verses, String lang) {
+  final b = StringBuffer(pick(it['title_te'], it['title_en']))..writeln()..writeln();
+  final sides = List<Map<String, dynamic>>.from(it['sides']);
+  for (var i = 0; i < sides.length; i++) {
+    final head = law ? S.r(lang, i == 0 ? 'ruleSays' : 'butDid') : S.r(lang, i == 0 ? 'sideA' : 'sideB');
+    b.writeln('${law ? (i == 0 ? '📜' : '⚠') : 'AB'[i]} $head: ${pick(sides[i]['te'], sides[i]['en'])}');
+    for (final r in List<String>.from(sides[i]['refs'] ?? const [])) {
+      final t = verseText(r, lang, verses);
+      if (t.isNotEmpty) b.writeln('“$t”');
+      b.writeln('— ${refLine(r, lang)}');
+    }
+    b.writeln();
+  }
+  if (law || isDirect(it)) b.writeln('⚡ ${S.r(lang, law ? 'lawBroken' : 'bothCant')}');
+  final ex = pick(it['ex_te'], it['ex_en']);
+  if (ex.isNotEmpty) b..writeln()..writeln('💡 $ex');
+  final q = pick(it['q_te'], it['q_en']);
+  if (q.isNotEmpty) b..writeln()..writeln('❓ $q');
+  b..writeln()..write(law || isDirect(it) ? siteLink(lang, '${it['id']}') : '${siteLink(lang)}contradictions.html#i=${it['id']}');
+  return b.toString();
+}
+
 /// The verse itself, in quotes, with its reference — in the reading language
 /// (English text in English mode). Tap for the Bible links.
 class _Quote extends StatelessWidget {
   final String ref; final Map<String, dynamic> verses; final Color color;
   const _Quote({required this.ref, required this.verses, required this.color});
-  static String _clean(String ref, String t) {
-    t = t.trim();
-    if (!ref.contains('-') && !ref.contains(',')) t = t.replaceFirst(RegExp(r'^\d+\s+'), '');
-    return t.replaceAll(RegExp(r'^[“"]+|[”"]+$'), '').trim();
-  }
   @override
   Widget build(BuildContext context) {
     final lang = AppScope.of(context).lang!; final d = DC.of(context);
     final english = S.ui == 'en';
-    final law = LawVerses.text[ref];
-    final v = verses[ref] as Map<String, dynamic>?;
-    String txt;
-    if (english) {
-      txt = law?['en'] ?? '${v?['en'] ?? ''}';
-    } else {
-      final reg = '${v?['te'] ?? ''}'.trim().isNotEmpty ? '${v!['te']}' : '${v?['m'] ?? ''}';
-      txt = law?[lang] ?? reg;
-      if (txt.trim().isEmpty) txt = law?['en'] ?? '${v?['en'] ?? ''}';
-    }
-    txt = _clean(ref, txt);
-    final label = english ? ref : '${refLabel(ref, lang)}  ·  $ref';
+    final txt = verseText(ref, lang, verses);
+    final label = refLine(ref, lang);
     return Semantics(button: true, label: ref, child: InkWell(
       borderRadius: BorderRadius.circular(12), onTap: () => showRefSheet(context, ref),
       child: Container(
@@ -318,6 +359,7 @@ class _Quote extends StatelessWidget {
           Row(children: [
             Icon(Icons.menu_book_rounded, size: 14, color: d.gold), const SizedBox(width: 6),
             Expanded(child: Text(label, style: T.label(context, lang: lang, size: 12.5, color: d.gold, w: 700))),
+            ShareIcons(text: () => quoteText(ref, lang, verses)),
           ]),
         ]),
       ),
