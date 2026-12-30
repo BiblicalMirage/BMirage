@@ -11,7 +11,7 @@
   --bg:#f6f1e7; --panel:#fffdf8; --ink:#2a2420; --muted:#6f645a; --line:#e3d9c8;
   --accent:#8a5a14; --accent-soft:#f1e3c6; --gold:#c9962b;
   --hl-gold:#fbe7a6; --hl-green:#cfeccf; --hl-rose:#f7d0d6;
-  --book:#2f6f5e; --echo:#7a6a9a; --lost:#a39a90;
+  --book:#2f6f5e; --echo:#7a6a9a; --lost:#7a7066;
   --judas:#c0392b; --judas-soft:#fbe3df; --jesus:#2c5d8f; --disc:#6b7a3a;
   --shadow:0 1px 3px rgba(60,40,10,.08),0 6px 20px rgba(60,40,10,.06);
   --serif:'Cormorant Garamond',Georgia,serif; --sans:'Inter',system-ui,sans-serif; --fs:1;
@@ -83,7 +83,7 @@ header.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--b
 .toc .c{margin-left:auto;font-size:.75em;color:var(--muted)}
 .chapter{margin-bottom:46px;scroll-margin-top:80px}
 .ch-head{display:flex;align-items:flex-end;gap:16px;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:14px}
-.ch-num{font-family:var(--serif);font-size:3em;line-height:.9;color:var(--gold);font-weight:700}
+.ch-num{font-family:var(--serif);font-size:3em;line-height:.9;color:var(--accent);font-weight:700}
 .ch-head h2{font-family:var(--serif);font-size:1.9em;margin:0;line-height:1.1}
 .ch-head .sub{color:var(--muted);font-size:.9em}
 .ch-intro{font-family:var(--serif);font-style:italic;font-size:1.2em;color:var(--muted);margin:0 0 16px}
@@ -104,7 +104,7 @@ body.judasmark .verse.jd .vtext{background:linear-gradient(transparent 62%,var(-
 .who.judas{background:var(--judas)} .who.jesus{background:var(--jesus)} .who.disciples{background:var(--disc)} .who.narrator{background:var(--muted)}
 .vtext{font-family:var(--serif);font-size:1.32em;line-height:1.45;cursor:pointer}
 .verse.lost .vtext{color:var(--lost);font-style:italic}
-.keytag{font-family:var(--sans);font-size:.55em;font-weight:600;color:var(--gold);letter-spacing:.08em;text-transform:uppercase;display:block;margin-bottom:2px}
+.keytag{font-family:var(--sans);font-size:.55em;font-weight:600;color:var(--accent);letter-spacing:.08em;text-transform:uppercase;display:block;margin-bottom:2px}
 .vact{display:flex;gap:2px;align-items:center}
 .vact button{border:0;background:none;padding:5px;border-radius:8px;color:var(--muted);font-size:1.05em;line-height:1}
 .vact button:hover{background:var(--accent-soft);color:var(--ink)}
