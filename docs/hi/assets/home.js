@@ -40,7 +40,7 @@ $('#main').innerHTML=`
   <h1>Biblical <span>Mirage</span></h1>
   <p class="lead">Hidden gospels, Bible contradictions, the old Hindi Bible (1851 / 1879) and question pamphlets — in Hindi and English. Every verse links to Bible Gateway and Sajeeva Vahini so you can check it yourself.</p>
   <p class="lead tef notranslate" translate="no">बाइबिल में शामिल न किए गए सुसमाचार, बाइबिल के विरोधाभास, पुरानी हिन्दी बाइबिल (1851/1879), प्रश्नों के पर्चे — हिन्दी & अंग्रेज़ी में। हर पद को खुद जाँचें।</p>
-  <div class="hubgrid">${hubTiles()}</div>
+  <div class="hubgrid">${hubTiles()}</div><!--bd--><a class="bdban" href="blood.html"><span class="bi" aria-hidden="true">🩸</span><span class="bt"><b class="notranslate" translate="no">खून और काम-वासना · Blood &amp; Desire</b><span>बाइबिल में सेक्स और हिंसा — एनिमेटेड कहानी, अध्याय और पद के साथ। · Sex and violence in the Bible — the animated story, chapter and verse.</span></span><span class="bg">खोलें →</span></a><!--/bd-->
   <div class="qotd card" id="qotd"></div>
   <div class="stats">
     <div class="card stat"><div class="n">${C.length}</div><div class="l">texts</div></div>

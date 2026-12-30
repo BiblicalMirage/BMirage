@@ -40,7 +40,7 @@ $('#main').innerHTML=`
   <h1>Biblical <span>Mirage</span></h1>
   <p class="lead">Hidden gospels, Bible contradictions, the old Tamil Bible (1914) and question pamphlets — in Tamil and English. Every verse links to Bible Gateway and Sajeeva Vahini so you can check it yourself.</p>
   <p class="lead tef notranslate" translate="no">பைபிளில் சேர்க்கப்படாத நற்செய்திகள், பைபிள் முரண்பாடுகள், பழைய தமிழ் பைபிள் (1914), கேள்விப் பிரசுரங்கள் — தமிழ் & ஆங்கிலத்தில். ஒவ்வொரு வசனத்தையும் நீங்களே சரிபாருங்கள்.</p>
-  <div class="hubgrid">${hubTiles()}</div>
+  <div class="hubgrid">${hubTiles()}</div><!--bd--><a class="bdban" href="blood.html"><span class="bi" aria-hidden="true">🩸</span><span class="bt"><b class="notranslate" translate="no">இரத்தமும் இச்சையும் · Blood &amp; Desire</b><span>பைபிளில் பாலுறவும் வன்முறையும் — அசைவூட்டக் கதை, அதிகாரமும் வசனமும். · Sex and violence in the Bible — the animated story, chapter and verse.</span></span><span class="bg">திற →</span></a><!--/bd-->
   <div class="qotd card" id="qotd"></div>
   <div class="stats">
     <div class="card stat"><div class="n">${C.length}</div><div class="l">texts</div></div>

@@ -40,7 +40,7 @@ $('#main').innerHTML=`
   <h1>Biblical <span>Mirage</span></h1>
   <p class="lead">Hidden gospels, Bible contradictions, the Old Kannada Bible (1831) and question pamphlets — in Kannada and English. Every verse links to Bible Gateway and Sajeeva Vahini so you can check it yourself.</p>
   <p class="lead tef notranslate" translate="no">ಬೈಬಲ್‌ನಲ್ಲಿ ಸೇರಿಸದ ಸುವಾರ್ತೆಗಳು, ಬೈಬಲ್ ವಿರೋಧಾಭಾಸಗಳು, ಹಳೆಯ ಕನ್ನಡ ಬೈಬಲ್ (1831), ಪ್ರಶ್ನೆಗಳ ಕರಪತ್ರಗಳು — ಕನ್ನಡ & ಇಂಗ್ಲಿಷ್‌ನಲ್ಲಿ. ಪ್ರತಿ ವಚನವನ್ನು ನೀವೇ ಪರಿಶೀಲಿಸಿ.</p>
-  <div class="hubgrid">${hubTiles()}</div>
+  <div class="hubgrid">${hubTiles()}</div><!--bd--><a class="bdban" href="blood.html"><span class="bi" aria-hidden="true">🩸</span><span class="bt"><b class="notranslate" translate="no">ರಕ್ತ ಮತ್ತು ಕಾಮ · Blood &amp; Desire</b><span>ಬೈಬಲ್‌ನಲ್ಲಿ ಲೈಂಗಿಕತೆ ಮತ್ತು ಹಿಂಸೆ — ಅನಿಮೇಟೆಡ್ ಕಥೆ, ಅಧ್ಯಾಯ ಮತ್ತು ವಚನದೊಂದಿಗೆ. · Sex and violence in the Bible — the animated story, chapter and verse.</span></span><span class="bg">ತೆರೆಯಿರಿ →</span></a><!--/bd-->
   <div class="qotd card" id="qotd"></div>
   <div class="stats">
     <div class="card stat"><div class="n">${C.length}</div><div class="l">texts</div></div>

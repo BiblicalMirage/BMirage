@@ -40,7 +40,7 @@ $('#main').innerHTML=`
   <h1>Biblical <span>Mirage</span></h1>
   <p class="lead">Hidden gospels, Bible contradictions, the 1881 Telugu Bible and question pamphlets — in Telugu and English. Every verse links to Bible Gateway and Sajeeva Vahini so you can check it yourself.</p>
   <p class="lead tef notranslate" translate="no">బైబిల్‌లో చేర్చని సువార్తలు, బైబిల్ వైరుధ్యాలు, 1881 తెలుగు బైబిల్, ప్రశ్నల కరపత్రాలు — తెలుగు & ఇంగ్లీషులో. ప్రతి వచనాన్ని మీరే సరిచూసుకోండి.</p>
-  <div class="hubgrid">${hubTiles()}</div>
+  <div class="hubgrid">${hubTiles()}</div><!--bd--><a class="bdban" href="blood.html"><span class="bi" aria-hidden="true">🩸</span><span class="bt"><b class="notranslate" translate="no">రక్తం &amp; కామం · Blood &amp; Desire</b><span>బైబిలులో సెక్స్, హింస — యానిమేషన్ కథ, అధ్యాయం, వచనంతో. · Sex and violence in the Bible — the animated story, chapter and verse.</span></span><span class="bg">తెరవండి →</span></a><!--/bd-->
   <div class="qotd card" id="qotd"></div>
   <div class="stats">
     <div class="card stat"><div class="n">${C.length}</div><div class="l">texts</div></div>
