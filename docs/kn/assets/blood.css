@@ -92,12 +92,12 @@
 
 /* ---------- bars ---------- */
 .bd .x-bars{display:flex;flex-direction:column;gap:8px;margin-top:16px}
-.bd .x-bar{display:grid;grid-template-columns:minmax(150px,34%) 1fr 92px;gap:12px;align-items:center}
+.bd .x-bar{display:grid;grid-template-columns:minmax(150px,34%) 1fr minmax(92px,auto);gap:12px;align-items:center}
 .bd .x-bar .x-l{font-size:.92em;line-height:1.3}
 .bd .x-bar .x-track{height:22px;background:var(--panel2);border-radius:0 8px 8px 0}
 .bd .x-bar .x-fill{height:100%;width:var(--w);border-radius:0 8px 8px 0;background:linear-gradient(90deg,var(--bd-rose),var(--bd-red));transform-origin:left;transform:scaleX(0);transition:transform 1.2s cubic-bezier(.2,.7,.2,1) var(--d,0s)}
 .bd .x-in .x-bar .x-fill{transform:scaleX(1)}
-.bd .x-bar .x-num{text-align:right}
+.bd .x-bar .x-num{text-align:right;white-space:nowrap}
 
 /* ---------- columns ---------- */
 .bd .x-cols{display:grid;grid-template-columns:repeat(8,1fr);gap:10px;align-items:end;height:260px;margin-top:20px;padding:0 4px;border-bottom:2px solid var(--line)}
@@ -241,7 +241,7 @@
   .bd .x-hero{padding:36px 20px 24px;border-radius:18px}
   .bd .x-acts,.bd .x-tally,.bd .x-words,.bd .x-cmp,.bd .x-steps{grid-template-columns:1fr}
   .bd .x-beats{grid-template-columns:1fr}
-  .bd .x-bar{grid-template-columns:1fr 70px}
+  .bd .x-bar{grid-template-columns:1fr auto}
   .bd .x-bar .x-l{grid-column:1/-1}
   .bd .x-cols{height:200px;gap:4px}
   .bd .x-collab{gap:4px;font-size:.68em}
